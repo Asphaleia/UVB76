@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "About",
+  "Verification",
+  "What the build checks, and what it cannot check.",
+  "Build checks · last built " ~ stats.build_iso,
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner doc">
+
+    <aside class="doc__rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#checks">What the build checks</a></li>
+          <li><a href="#limits">What this does not establish</a></li>
+          <li><a href="#reproduce">Reproduce</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="doc__body prose">
+
+      <section id="checks" aria-labelledby="checks-title">
+        <p class="label">01 · Invariants</p>
+        <h2 id="checks-title">What the build checks</h2>
+        <p>The build is a consistency check, not a fact-check. It compares the rendered pages with the committed CSVs and stops if the site and the data disagree. A passing build does not make a historical claim true.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Checks performed by the build</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Record IDs contiguous</th><td><span class="pass">PASS</span></td><td class="mono">UVB-0001 … UVB-{{ '%04d'|format(counts.messages) }} · {{ counts.messages|num }} rows</td></tr>
+              <tr><th scope="row">Counts agree across pages</th><td><span class="pass">PASS</span></td><td>{{ counts.messages|num }} messages · {{ counts.observations|num }} observations · {{ counts.codeWords|num }} code words · {{ counts.signals }} signals</td></tr>
+              <tr><th scope="row">Year pages generated</th><td><span class="pass">PASS</span></td><td>{{ archive_years|length }} pages, one per year with messages</td></tr>
+              <tr><th scope="row">Source URLs present</th><td><span class="pass">PASS</span></td><td>{{ counts.sourceUrls }} distinct URLs; {{ counts.merged }} merged records retained</td></tr>
+              <tr><th scope="row">Local assets resolve</th><td><span class="pass">PASS</span></td><td>Every internal <span class="mono">href</span> and <span class="mono">src</span> is checked at build time</td></tr>
+              <tr><th scope="row">No external requests</th><td><span class="pass">PASS</span></td><td>No remote script, stylesheet, font or image; fonts are self-hosted</td></tr>
+              <tr><th scope="row">Deterministic output</th><td><span class="pass">PASS</span></td><td><span class="mono">python tools/v2/build.py --check</span> compares bytes; no clock reads</td></tr>
+              <tr><th scope="row">One h1 and a canonical URL</th><td><span class="pass">PASS</span></td><td>Each page has a unique title, one h1, a meta description and a canonical link</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--alert">
+          <span class="callout__label">What a passing build means</span>
+          <p>The pages match the committed data. It does not establish that a source is correct, that a transcript is complete, or that the station's purpose has been identified.</p>
+        </div>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <p class="label">02 · Limits</p>
+        <h2 id="limits-title">What this does not establish</h2>
+        <ul>
+          <li><strong>Any audio recording.</strong> The archive hosts none and has not authenticated any tape, including the disputed 1976 recording.</li>
+          <li><strong>The station's official purpose.</strong> No Russian government document explains it. The December 2024 Duma statement denies a Perimeter link without describing the function.</li>
+          <li><strong>The current transmitter site.</strong> Naro-Fominsk is a monitor attribution; Povarovo is documented only as an abandoned site with physical remains.</li>
+          <li><strong>The meaning of any code word.</strong> The lexicon indexes the spoken forms and decodes none of them.</li>
+          <li><strong>The authenticity of the 2011 Povarovo logbooks.</strong> The site visit is documented; the logbook entries are a claim, not a verified archive.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <p class="label">03 · Reproduce</p>
+        <h2 id="reproduce-title">Run the build</h2>
+        <pre class="code-block"><code>python -m pip install -r tools/requirements.txt
+python tools/v2/build.py            # render pages, data, CSS, sitemap
+python tools/v2/build.py --check    # render in memory, compare bytes
+python -m http.server 8000          # inspect the result</code></pre>
+        <p>A green <span class="mono">--check</span> prints <span class="mono">OK — N files match</span> and exits 0. Any missing or differing file is listed and the command exits 1.</p>
+        <div class="link-row">
+          <a class="text-link" href="{{ config.repo_url }}/blob/main/tools/v2/build.py" target="_blank" rel="noopener">Read the builder<span aria-hidden="true"> ↗</span></a>
+          <a class="text-link text-link--quiet" href="{{ base }}about/methodology/">Methodology {{ arrow() }}</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

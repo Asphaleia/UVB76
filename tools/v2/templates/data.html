@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "Archive",
+  "Data",
+  "The committed CSVs, the dictionary that defines every column, and the gaps in coverage. Every number on this site is computed from these files.",
+  datasets|length ~ " CSV files · " ~ counts.messages|num ~ " messages · " ~ counts.observations|num ~ " observations · " ~ counts.codeWords|num ~ " code words",
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner doc">
+
+    <aside class="doc__rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#datasets">The files</a></li>
+          <li><a href="#limits">Coverage by year</a></li>
+          <li><a href="#dictionary">Data dictionary</a></li>
+          <li><a href="#conventions">Conventions</a></li>
+          <li><a href="#machine">Machine-readable</a></li>
+          <li><a href="#cite">Cite</a></li>
+          <li><a href="#licence">Licence</a></li>
+          <li><a href="#rebuild">Rebuild</a></li>
+          <li><a href="#sources">Source index</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="doc__body prose">
+
+      <section id="datasets" aria-labelledby="datasets-title">
+        <p class="label">01 · Download</p>
+        <h2 id="datasets-title">What is in the box</h2>
+        <p>Eight CSV files. Four are the public tables; four are the source layers and the station-event log, kept so the merge can be checked. Every count on this site is computed from these files at build time.</p>
+
+        <div class="dataset-grid">
+          {% for file in datasets[:4] %}
+          <div class="dataset">
+            <p class="dataset__name">{{ file.name }}</p>
+            <p class="dataset__num">{{ file.rows|num }} <span>rows</span></p>
+            <p class="dataset__meta">{{ file.columns }} columns · {{ file.size }} · updated <span class="nowrap">{{ stats.build_iso }}</span></p>
+            <p class="dataset__dl"><a href="{{ base }}{{ file.href }}">Download CSV ↓</a></p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <p class="label">Provenance and source layers</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Source-layer files with row and column counts</caption>
+            <thead><tr><th scope="col">File</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Fields</th><th scope="col" class="num">Size</th><th scope="col">Download</th></tr></thead>
+            <tbody>
+              {% for file in datasets[4:] %}
+              <tr>
+                <th scope="row" class="mono">{{ file.name }}</th>
+                <td class="num">{{ file.rows|num }}</td>
+                <td class="num">{{ file.columns }}</td>
+                <td class="num">{{ file.size }}</td>
+                <td><a href="{{ base }}{{ file.href }}">↓ CSV</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout__label">Reconciliation</span>
+          <p>The three split files hold <strong>{{ split_total|num }} source rows</strong>; <span class="mono">voice_messages_all.csv</span> holds <strong>{{ counts.messages|num }} merged records</strong>, {{ counts.merged }} of which carry a <span class="mono">MERGED SOURCE</span> note. The {{ split_total - counts.messages }}-row difference is de-duplication across layers. Filter counts on <span class="mono">/archive/</span> count merged records by primary layer — Priyom 2,832 · supplemental 35 · recent 103 — not source rows.</p>
+        </div>
+      </section>
+
+      <section id="limits" aria-labelledby="coverage-title">
+        <p class="label">02 · Coverage</p>
+        <h2 id="coverage-title">Coverage by year</h2>
+        <p>Archived rows per year, with the busiest month where there is one. These are rows in the archive, not station totals: 2025 holds 24 of 357 reported messages, and 2026 holds 68 of 364 dated posts.</p>
+        <div class="table-wrap">
+          <table class="data-table year-table">
+            <caption class="sr-only">Messages, observations and busiest month by year</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col" class="num">Messages</th><th scope="col" class="num">Observations</th><th scope="col">Busiest month</th><th scope="col" class="bar-cell">Messages</th></tr></thead>
+            <tbody>
+              {% for item in year_summaries %}
+              <tr>
+                <th scope="row" class="mono">{{ item.year }}</th>
+                <td class="num">{% if item.messages %}{{ item.messages|num }}{% else %}0{% endif %}</td>
+                <td class="num">{% if item.observations %}{{ item.observations|num }}{% else %}0{% endif %}</td>
+                <td>{% if item.busiest_month %}{{ item.busiest_month }} · {{ item.busiest_month_count }}{% else %}<span class="mono">—</span>{% endif %}</td>
+                <td class="bar-cell">{% if item.messages %}<span class="bar" style="width: {{ (item.messages / summary.max.messages * 100)|round(0) }}%" aria-hidden="true"></span>{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="aside-note">1994–1996 contain station events only. 1998, 2004, 2005, 2007 and 2008 carry no messages. The bar is scaled to the busiest year in the archive (2015, 344 messages), so a short bar means a thin year, not a quiet station.</p>
+      </section>
+
+      <section id="dictionary" aria-labelledby="dictionary-title">
+        <p class="label">03 · Schema</p>
+        <h2 id="dictionary-title">Data dictionary</h2>
+        <p>Every column in every published file. The tables open in place; the conventions that apply to all eight files follow.</p>
+
+        <div class="schema">
+          <details open>
+            <summary><span class="schema__name">voice_messages_all.csv</span><span class="schema__meta">{{ counts.messages|num }} rows · {{ message_fields|length }} columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">The master table. One row per unique message, sorted by date and time, with sequential IDs assigned after sorting.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption class="sr-only">Columns in voice_messages_all.csv</caption>
+                  <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    {% for name, kind, meaning in message_fields %}
+                    <tr><th scope="row" class="mono">{{ name }}</th><td>{{ kind }}</td><td>{{ meaning }}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">observations_all.csv</span><span class="schema__meta">{{ counts.observations|num }} rows · 11 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">The timeline: every message plus every non-message event. A superset of the message table.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption class="sr-only">Columns in observations_all.csv</caption>
+                  <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="mono">obs_id</th><td>string</td><td><span class="mono">OBS-00001</span> …</td></tr>
+                    <tr><th scope="row" class="mono">date</th><td>ISO date</td><td>UTC.</td></tr>
+                    <tr><th scope="row" class="mono">time_utc</th><td>HH:MM</td><td>UTC; often blank for station events.</td></tr>
+                    <tr><th scope="row" class="mono">kind</th><td>enum</td><td><span class="mono">voice_message</span>, <span class="mono">station_event</span>, <span class="mono">silence</span>, <span class="mono">test</span>, <span class="mono">music</span>, <span class="mono">signal_anomaly</span>, <span class="mono">pirate</span>, <span class="mono">morse</span>, <span class="mono">phone_call</span>, <span class="mono">callsign_change</span>, <span class="mono">jamming</span>, <span class="mono">other</span>.</td></tr>
+                    <tr><th scope="row" class="mono">callsign_group</th><td>enum</td><td>As in the message table, or <span class="mono">unknown</span>.</td></tr>
+                    <tr><th scope="row" class="mono">transcript_or_event</th><td>string</td><td>The transcript for <span class="mono">voice_message</span> rows; the event description otherwise; a note excerpt where the source has no transcript.</td></tr>
+                    <tr><th scope="row" class="mono">frequency_khz</th><td>number</td><td>As logged.</td></tr>
+                    <tr><th scope="row" class="mono">confidence</th><td>enum</td><td>As logged.</td></tr>
+                    <tr><th scope="row" class="mono">source_url</th><td>URL</td><td>Provenance.</td></tr>
+                    <tr><th scope="row" class="mono">source_layer</th><td>enum</td><td><span class="mono">priyom</span>, <span class="mono">supplemental</span>, <span class="mono">recent</span>.</td></tr>
+                    <tr><th scope="row" class="mono">notes</th><td>string</td><td>Event-log context or source note.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">code_words.csv</span><span class="schema__meta">{{ counts.codeWords|num }} rows · 8 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">The spoken lexicon. One row per word form, not per occurrence.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption class="sr-only">Columns in code_words.csv</caption>
+                  <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="mono">word</th><td>string</td><td>Code word as written, uppercase, in its most frequent form.</td></tr>
+                    <tr><th scope="row" class="mono">script</th><td>enum</td><td><span class="mono">latin</span>, <span class="mono">cyrillic</span>, <span class="mono">mixed</span>.</td></tr>
+                    <tr><th scope="row" class="mono">occurrences</th><td>integer</td><td>Number of unique messages containing the word.</td></tr>
+                    <tr><th scope="row" class="mono">first_date</th><td>ISO date</td><td>First occurrence.</td></tr>
+                    <tr><th scope="row" class="mono">last_date</th><td>ISO date</td><td>Last occurrence.</td></tr>
+                    <tr><th scope="row" class="mono">example_transcript</th><td>string</td><td>Full transcript of the earliest occurrence.</td></tr>
+                    <tr><th scope="row" class="mono">example_source_url</th><td>URL</td><td>Source for that transcript.</td></tr>
+                    <tr><th scope="row" class="mono">variants</th><td>string</td><td>Other written forms seen, <span class="mono">|</span>-separated (e.g. <span class="mono">PENSION | PYENSION</span>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">signals.csv</span><span class="schema__meta">{{ counts.signals }} rows · 7 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">The signal taxonomy: markers, traffic formats, audio incidents, RF artefacts and related stations.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption class="sr-only">Columns in signals.csv</caption>
+                  <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="mono">signal_type</th><td>string</td><td>Stable identifier, e.g. <span class="mono">marker_buzz_1982_2010</span>, <span class="mono">voice_monolith</span>, <span class="mono">silence_outage</span>.</td></tr>
+                    <tr><th scope="row" class="mono">description</th><td>string</td><td>What the signal is, with dates and disputed points.</td></tr>
+                    <tr><th scope="row" class="mono">first_observed</th><td>string</td><td>Free text, because many entries are approximate (<span class="mono">by 1982-01</span>, <span class="mono">c. 1990</span>, <span class="mono">ongoing (2026)</span>).</td></tr>
+                    <tr><th scope="row" class="mono">last_observed</th><td>string</td><td>Free text, as above.</td></tr>
+                    <tr><th scope="row" class="mono">example_dates</th><td>string</td><td>Semicolon-separated dates of documented instances.</td></tr>
+                    <tr><th scope="row" class="mono">source_url</th><td>URL</td><td>Primary source for the entry.</td></tr>
+                    <tr><th scope="row" class="mono">confidence</th><td>enum</td><td><span class="mono">high</span>, <span class="mono">medium</span>, <span class="mono">low</span> — evidence strength for the entry as a whole, not for a single date.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">voice_messages_priyom.csv</span><span class="schema__meta">2,832 rows · 10 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">Raw Priyom harvest, before merging. Same logical fields as the master table minus the normalised columns:</p>
+              <p class="mono">date, time_utc, callsign, frequency_khz, transcript, translation_en, message_type, source_url, confidence, notes</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">voice_messages_supplemental.csv</span><span class="schema__meta">86 rows · 10 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">Raw ENIGMA 2000 / Numbers &amp; Oddities / UTDX harvest, 1997–2016. Same columns as the Priyom layer. 51 of these rows were merged into Priyom rows and 35 became new messages.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">voice_messages_recent.csv</span><span class="schema__meta">143 rows · 10 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">Raw 2020–2026 harvest from Telegram, Reddit and press. Same columns. 103 voice rows became messages, 22 were merged, 18 non-voice rows became observations only.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="schema__name">priyom_station_events.csv</span><span class="schema__meta">{{ counts.stationEvents }} rows · 7 columns</span></summary>
+            <div class="schema__body">
+              <p class="schema__note">Priyom's station-event log: non-message activity, 1994–2021. The dataset ends on 8 November 2021.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption class="sr-only">Columns in priyom_station_events.csv</caption>
+                  <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row" class="mono">date</th><td>ISO date</td><td>UTC.</td></tr>
+                    <tr><th scope="row" class="mono">time_utc</th><td>HH:MM</td><td>UTC; often absent.</td></tr>
+                    <tr><th scope="row" class="mono">callsign</th><td>string</td><td>Callsign as logged, often <span class="mono">unknown</span>.</td></tr>
+                    <tr><th scope="row" class="mono">frequency_khz</th><td>number</td><td>Frequency of the event.</td></tr>
+                    <tr><th scope="row" class="mono">event</th><td>string</td><td>The event text.</td></tr>
+                    <tr><th scope="row" class="mono">source_url</th><td>URL</td><td>Priyom page.</td></tr>
+                    <tr><th scope="row" class="mono">confidence</th><td>enum</td><td>As logged.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="conventions" aria-labelledby="conventions-title">
+        <p class="label">04 · Conventions</p>
+        <h2 id="conventions-title">Reading the files</h2>
+
+        <h3>Encoding</h3>
+        <p>UTF-8. <span class="mono">voice_messages_recent.csv</span> carries a BOM and quotes every field; read with <span class="mono">encoding="utf-8-sig"</span> and it disappears. The other seven files are plain unquoted UTF-8 except where a field itself needs quoting. Line endings are LF; quoting follows RFC 4180 where used.</p>
+
+        <h3>Dates and times</h3>
+        <p>Dates are ISO <span class="mono">YYYY-MM-DD</span>, times <span class="mono">HH:MM</span>, both UTC unless a note says otherwise. Moscow time is UTC+3 and appears in notes as <span class="mono">MSK</span>. Blank time means the source gave none — it does not mean midnight.</p>
+
+        <h3>Never-corrected transcripts</h3>
+        <p>OCR damage, uncertain characters and Latin/Cyrillic variants are preserved. <span class="mono">transcript</span> is what the source printed, not what the station probably said. Where a second source reads the same transmission differently, the primary is in <span class="mono">transcript</span> and the variant is in <span class="mono">notes</span>.</p>
+
+        <h3><span class="mono">MERGED SOURCE:</span></h3>
+        <p>Appended to <span class="mono">notes</span> when a row from another layer describes the same transmission. Format:</p>
+        <pre class="code-block"><code>MERGED SOURCE: supplemental | 1997-12-24 21:58 | http://… | confidence=confirmed | source time: 21:58</code></pre>
+        <p>The primary row keeps its layer, URL and confidence; the secondary row is not lost.</p>
+
+        <h3>Pipe separators</h3>
+        <p><span class="mono">notes</span> uses <span class="mono"> | </span> between source clauses and <span class="mono"> || </span> before a merged-source block. <span class="mono">variants</span> uses <span class="mono"> | </span> between word forms.</p>
+
+        <h3>Callsign groups</h3>
+        <p>The group is normalised from the callsign as logged, using the published era boundaries. <span class="mono">other</span> means a side callsign on 4625 kHz (KZJT/LNR4, V6BY, TsZhAP, ULVN, Katok-68 and similar), not the station's main collective callsign. <span class="mono">unknown</span> means the source gives no callsign.</p>
+
+        <h3>Code words</h3>
+        <p>The lexicon indexes what was spoken. It does not decode anything. Latin and Cyrillic spellings are merged only when their transliteration skeletons match exactly (<span class="mono">OZORA</span> / <span class="mono">ОЗОРА</span>); otherwise they are separate rows linked through <span class="mono">variants</span>.</p>
+
+        <h3>Counts</h3>
+        <p><span class="mono">occurrences</span> counts unique messages, not repeats within a message. Summing the column gives 3,325 word–message pairs across 2,181 distinct words.</p>
+      </section>
+
+      <section id="machine" aria-labelledby="machine-title">
+        <p class="label">05 · Machine-readable</p>
+        <h2 id="machine-title">For scripts and agents</h2>
+        <ul>
+          <li><span class="mono">assets/v2/data/meta.js</span> — counts, facets, date range and station state, as a local script payload.</li>
+          <li><span class="mono">assets/v2/data/messages.js</span> — the full message index the archive's search reads.</li>
+          <li><span class="mono">assets/v2/data/code-words.js</span> and <span class="mono">summary.js</span> — the lexicon and the activity series.</li>
+          <li><a href="{{ base }}sitemap.xml">sitemap.xml</a> — every indexable page, with its build date.</li>
+          <li><a href="{{ base }}llms.txt">llms.txt</a> — the page list and data files in plain text.</li>
+          <li><a href="{{ config.repo_url }}/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff<span aria-hidden="true"> ↗</span></a> — the citation, machine-readable.</li>
+        </ul>
+        <p>The Data page's JSON-LD block carries a <span class="mono">Dataset</span> description with the licence, temporal coverage, spatial coverage and download URLs.</p>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="label">06 · Citation</p>
+        <h2 id="cite-title">Cite this archive</h2>
+        <blockquote class="citation">UVB-76 Archive contributors ({{ stats.build_iso[:4] }}). UVB-76 (The Buzzer) message and observation archive, 1997–2026. <span class="mono">{{ site_url }}/data/</span> (accessed {{ stats.build_display }}).</blockquote>
+        <p>The dataset identifier for this build is <span class="mono">uvb76-archive-{{ stats.build_iso }}</span>. A DOI is not assigned yet; cite the URL and the access date.</p>
+        <pre class="code-block"><code>@misc{uvb76archive2026,
+  title        = {UVB-76 / "The Buzzer" Archive, 1997--2026},
+  author       = &#123;&#123;UVB-76 Archive contributors&#125;&#125;,
+  year         = {2026},
+  version      = {1.0.0},
+  url          = { {{- site_url -}} /},
+  note         = {CC BY-NC-SA 4.0}
+}</code></pre>
+      </section>
+
+      <section id="licence" aria-labelledby="licence-title">
+        <p class="label">07 · Licence</p>
+        <h2 id="licence-title">What you may do</h2>
+        <p>Data and prose are licensed <strong>CC BY-NC-SA 4.0</strong> — attribution, non-commercial, share-alike. The build code is <strong>MIT</strong>.</p>
+        <p>“Non-commercial” here means what the licence says: not primarily intended for commercial advantage. Mirroring the CSVs with attribution is fine. Derivatives must carry the same licence and credit the archive and its sources.</p>
+        <p><a href="{{ config.license.data_and_prose_url }}" target="_blank" rel="noopener">Read the licence<span aria-hidden="true"> ↗</span></a> · <a href="{{ config.repo_url }}/blob/main/LICENSE-CODE" target="_blank" rel="noopener">MIT code licence<span aria-hidden="true"> ↗</span></a></p>
+      </section>
+
+      <section id="rebuild" aria-labelledby="rebuild-title">
+        <p class="label">08 · Rebuild</p>
+        <h2 id="rebuild-title">Reproduce this site</h2>
+        <pre class="code-block"><code>python -m pip install -r tools/requirements.txt
+python tools/v2/build.py           # render pages, data, CSS, sitemap
+python tools/v2/build.py --check   # compare bytes, write nothing
+python -m http.server 8000         # inspect the result locally</code></pre>
+        <p>Python 3.10+ with Jinja2. No Node, no network access and no external services are required. The build reads <span class="mono">data/*.csv</span>, <span class="mono">tools/v2/templates/</span> and <span class="mono">tools/site_config.json</span>; it writes UTF-8 with LF newlines and never reads the clock.</p>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-title">
+        <p class="label">09 · Provenance</p>
+        <h2 id="sources-title">Source index</h2>
+        <p>Every row carries its own <span class="mono">source_url</span>: {{ counts.sourceUrls }} distinct URLs across the tables. The full bibliography — what each source family supplied and how far to trust it — is on the <a href="{{ base }}about/sources/">Sources page</a>.</p>
+        <p>The <span class="mono">source_url</span> column of each CSV is the complete per-URL index; no separate link table is published.</p>
+        <p><a href="{{ base }}about/sources/">The bibliography {{ arrow() }}</a></p>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

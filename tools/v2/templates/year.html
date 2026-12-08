@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, ev, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "Archive",
+  page.year|string,
+  "Every UVB-76 message logged in " ~ page.year ~ ", reproduced as logged with its callsign, certainty and source. This page is static: no JavaScript, no pagination.",
+  page.year_data.messages|num ~ " messages · " ~ page.year_data.first ~ " → " ~ page.year_data.last ~ " · all times UTC",
+  page.breadcrumbs,
+  base
+) }}
+
+<section class="section section--tight" aria-labelledby="year-summary">
+  <div class="section__inner">
+    <div class="year-summary">
+      <h2 class="sr-only" id="year-summary">Year summary</h2>
+      <p class="year-summary__line"><strong>{{ page.year_data.messages|num }} messages</strong>{% if page.year_data.busiest_month %} · busiest month: {{ page.year_data.busiest_month }}, {{ page.year_data.busiest_month_count }} messages{% endif %} · {{ page.year_data.confirmed }} confirmed</p>
+      <p class="year-summary__range mono">{{ page.year_data.first }} → {{ page.year_data.last }} · all times UTC</p>
+
+      <dl class="year-facts">
+        <div><dt>Messages</dt><dd>{{ page.year_data.messages|num }}</dd></div>
+        <div><dt>Confirmed</dt><dd>{{ page.year_data.confirmed|num }}</dd></div>
+        <div><dt>Busiest month</dt><dd>{% if page.year_data.busiest_month %}{{ page.year_data.busiest_month }} · {{ page.year_data.busiest_month_count|num }}{% else %}—{% endif %}</dd></div>
+        <div><dt>First record</dt><dd class="mono">{{ page.year_data.first }}</dd></div>
+        <div><dt>Last record</dt><dd class="mono">{{ page.year_data.last }}</dd></div>
+        <div><dt>In the archive</dt><dd><a href="{{ base }}archive/?year={{ page.year }}">Open {{ page.year }} with search and filters {{ arrow() }}</a></dd></div>
+      </dl>
+
+      {% if page.year == 2025 %}
+      <p class="note"><span class="note__label">Coverage</span> This archive holds {{ page.year_data.messages }} of the roughly 357 transmissions reported for 2025 by Russian press. Coverage for 2025–26 is being backfilled; rows are added as sources are verified.</p>
+      {% elif page.year == 2026 %}
+      <p class="note"><span class="note__label">Coverage</span> 2026 is a partial year and holds selected rows, not the station's total. The last message is {{ stats.last }}.</p>
+      {% endif %}
+
+      <nav class="year-nav" aria-label="Year navigation">
+        {% if page.prev_year %}<a class="text-link" href="{{ base }}archive/{{ page.prev_year }}/" rel="prev">← {{ page.prev_year }}</a>{% else %}<span></span>{% endif %}
+        <a class="text-link text-link--quiet" href="{{ base }}archive/">All years</a>
+        {% if page.next_year %}<a class="text-link" href="{{ base }}archive/{{ page.next_year }}/" rel="next">{{ page.next_year }} →</a>{% else %}<span></span>{% endif %}
+      </nav>
+    </div>
+
+    <nav class="year-index" aria-label="Every year with messages">
+      <p class="year-index__label label">Years <span class="year-index__count">{{ archive_years|length }} pages</span></p>
+      <ul class="year-index__list">
+        {% for row in archive_years %}
+        <li>
+          <a href="{{ base }}archive/{{ row.year }}/"{% if row.year == page.year %} aria-current="page"{% endif %}>
+            <span class="year-index__year">{{ row.year }}</span>
+            <span class="year-index__n mono">{{ row.messages|num }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="year-index__note">{{ no_message_years|join(", ") }} carry no archived messages; they have no year page.</p>
+    </nav>
+
+    <div class="table-wrap table-wrap--records">
+      <table class="data-table data-table--records year-records">
+        <caption class="sr-only">Messages logged in {{ page.year }}, in date order</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Callsign</th>
+            <th scope="col">Transcript</th>
+            <th scope="col">Type</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Source</th>
+            <th scope="col"><span class="sr-only">Record</span></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for m in year_messages %}
+          <tr id="{{ m.id }}" class="year-row">
+            <th scope="row" class="cell-date"><time datetime="{{ m.date }}">{{ m.date }}</time><span class="cell-sub mono">{{ m.time ~ " UTC" if m.time else "time not logged" }}</span></th>
+            <td class="cell-call">{{ m.group }}</td>
+            <td class="cell-text">
+              {% if m.transcript %}<span class="transcript"{% if m.cyr %} lang="ru"{% endif %}>{{ m.transcript }}</span>{% else %}<span class="transcript transcript--empty">No transcript in source</span>{% endif %}
+              {% if m.translation %}<span class="translation">{{ m.translation }}</span>{% endif %}
+            </td>
+            <td class="cell-type">{{ m.type }}</td>
+            <td class="cell-ev">{{ ev(m.conf_label, m.conf_class) }}</td>
+            <td class="cell-src">{% if m.source_url %}<a href="{{ m.source_url }}" target="_blank" rel="noopener noreferrer">{{ m.source_domain }}<span class="sr-only"> (opens in a new tab)</span></a>{% else %}—{% endif %}</td>
+            <td class="cell-open"><a class="year-open" href="{{ base }}archive/?id={{ m.id }}" aria-label="Open {{ m.id }} in the archive">Open</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note-inline">Transcripts are reproduced exactly as logged, including OCR errors and uncertain characters. Nothing is corrected or invented. Where sources disagree, the primary reading is in the transcript and the other is kept in the record's notes. Each row also has a permanent anchor: <span class="mono">{{ base }}archive/{{ page.year }}/#{{ year_messages[0].id }}</span>.</p>
+
+    <div class="link-row">
+      <a class="text-link" href="{{ base }}archive/?year={{ page.year }}">Open {{ page.year }} in the archive {{ arrow() }}</a>
+      <a class="text-link text-link--quiet" href="{{ base }}archive/">Search all {{ counts.messages|num }} messages {{ arrow() }}</a>
+      <a class="text-link text-link--quiet" href="{{ base }}data/voice_messages_all.csv">Download the CSV</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

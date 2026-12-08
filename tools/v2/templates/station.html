@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, ev, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "Profile",
+  "The station",
+  "A Russian military HF station on 4625 kHz, logged by shortwave listeners since the 1970s and by this archive since December 1997. It has used five collective callsigns, has never identified itself as “UVB-76”, and has never been officially explained.",
+  counts.messages|num ~ " messages · " ~ stats.first ~ " → " ~ stats.last ~ " · observations from " ~ stats.obs_first ~ " · all times UTC",
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner doc">
+
+    <aside class="doc__rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#status"><span class="toc__num">01</span>Status</a></li>
+          <li><a href="#what"><span class="toc__num">02</span>What it is</a></li>
+          <li><a href="#the-name"><span class="toc__num">03</span>The name</a></li>
+          <li><a href="#eras"><span class="toc__num">04</span>Five callsigns</a></li>
+          <li><a href="#how-to-listen"><span class="toc__num">05</span>Listening</a></li>
+          <li><a href="#chronology"><span class="toc__num">06</span>Chronology</a></li>
+          <li><a href="#why"><span class="toc__num">07</span>Why it exists</a></li>
+          <li><a href="#unresolved"><span class="toc__num">08</span>What is unresolved</a></li>
+          <li><a href="#next"><span class="toc__num">09</span>Where next</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="doc__body prose">
+
+      <section id="status" aria-labelledby="status-title">
+        <div class="status-box">
+          <h2 class="sr-only" id="status-title">Current status</h2>
+          <p class="status-box__main"><span class="led" aria-hidden="true"></span><strong>{{ stats.status }}</strong> · NZhTI · 4625 kHz USB</p>
+          <p class="status-box__line">Marker changed on <strong>14 March 2026</strong> · last log <strong>{{ stats.last_display }}</strong> at {{ stats.last_time }} UTC. A period of <span class="nowrap">≈ 3.38 s</span> was measured in October 2026.</p>
+          <dl class="status-facts">
+            <div><dt>Frequency</dt><dd>4625.0 kHz</dd></div>
+            <div><dt>Mode</dt><dd>USB (J3E)</dd></div>
+            <div><dt>Callsign</dt><dd>NZhTI · <span lang="ru">НЖТИ</span></dd></div>
+            <div><dt>Last message</dt><dd>{{ stats.last_display }}</dd></div>
+          </dl>
+          <p class="status-box__line status-box__line--dim">The station's state is a dated fact, not telemetry. This page is rebuilt from the last committed row; the receiver strip above carries the same date.</p>
+        </div>
+      </section>
+
+      <section id="what" aria-labelledby="what-title">
+        <p class="label">What it is</p>
+        <h2 id="what-title">A channel marker, and a voice</h2>
+        <p>UVB-76 is a Russian military HF station on 4625 kHz. For most of its life it has transmitted a short, rough buzz at intervals of a few seconds. At irregular intervals the buzz stops and a live Russian operator reads a callsign and groups of letters and digits. Listeners have logged those transmissions since the 1970s; the structured record in this archive begins on 24 December 1997, and its observations begin on 6 May 1994.</p>
+        <p>The frequency never changes with the season or the time of day. That is unusual for a utility station, and it is one reason monitors read the channel as regional rather than global: at 4.625 MHz, daytime groundwave reaches a few hundred kilometres and nighttime skywave a few thousand. The signal is strongest in western Russia and Europe; North American listeners usually need a winter night and a good antenna, or a European WebSDR.</p>
+        <p>This archive publishes what was heard and where it was published. It does not decode the messages, does not host audio, and does not claim to know what the station is for. Every claim below carries an evidence grade, and the grades are defined before they are used.</p>
+
+        <div class="table-wrap">
+          <table class="data-table spec-table">
+            <caption class="sr-only">Station specification</caption>
+            <tbody>
+              <tr><th scope="row">Frequency</th><td>4625.0 kHz, fixed</td></tr>
+              <tr><th scope="row">Mode</th><td>USB (J3E). H3E, R3E and A3E have also been observed.</td></tr>
+              <tr><th scope="row">Bandwidth</th><td>≈ 2.8–3.4 kHz, the width of a speech channel</td></tr>
+              <tr><th scope="row">Band</th><td>64.8 m; between the 80 m and 60 m amateur bands</td></tr>
+              <tr><th scope="row">First heard</th><td>Reported since the 1970s; the earliest surviving marker recording is from January 1982</td></tr>
+              <tr><th scope="row">First archived message</th><td>24 December 1997 · <span class="mono">18008 BROMAL 7427 9914</span></td></tr>
+              <tr><th scope="row">Current callsign</th><td>NZhTI (<span lang="ru">НЖТИ</span>), since 30 December 2020</td></tr>
+              <tr><th scope="row">Status</th><td>Active · last logged message {{ stats.last_display }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="the-name" aria-labelledby="name-title">
+        <p class="label">Names</p>
+        <h2 id="name-title">The name</h2>
+        <p>“UVB-76” is not the station's name. Russian collective callsigns are read letter by letter, and the call used before September 2010 was UZB-76 (<span lang="ru">УЗБ-76</span>). Non-Slavic listeners heard the Cyrillic <span lang="ru">З</span> as <span lang="ru">В</span> and wrote “UVB-76”. The earliest published log — ENIGMA 2000 #8, reproducing Jan Michalski's log — prints UVB-76; later re-listenings by native Russian speakers and Priyom's FAQ render it UZB-76. The audio is lost, so both readings stay in the record.</p>
+        <p>The error has an afterlife. Because the popular name was never the station's self-identification, the station's actual identity has to be reconstructed from the callsigns used in traffic. The archive keeps the name readers arrive with and records the callsign actually logged on every row.</p>
+        <p>Russian listeners call the station <span lang="ru">Жужжалка</span> — <em>Zhuzhzhalka</em>, “the hummer”. ENIGMA 2000 files it as S28, which is a catalogue number, not a callsign. English-language media settled on “The Buzzer”.</p>
+
+        <dl class="name-list">
+          <div><dt>UVB-76</dt><dd>The common English name: a Western rendering of UZB-76. The station has never used it.</dd></div>
+          <div><dt>UZB-76 · <span lang="ru">УЗБ-76</span></dt><dd>The call heard in voice traffic from 1997 to 2010. The archive's first era.</dd></div>
+          <div><dt><span lang="ru">Жужжалка</span></dt><dd>Russian listener nickname, “the hummer”.</dd></div>
+          <div><dt>S28</dt><dd>ENIGMA 2000 catalogue designator — a monitoring index number, not a callsign.</dd></div>
+          <div><dt>The Buzzer</dt><dd>English listener nickname, standard in media.</dd></div>
+        </dl>
+      </section>
+
+      <section id="eras" aria-labelledby="eras-title">
+        <p class="label">Names</p>
+        <h2 id="eras-title">Five callsigns</h2>
+        <p>The station has used five main collective callsigns. The boundaries are conventions, not observed switches: a new callsign can appear in the log days before its official date, and a few transition rows straddle a boundary. Each row below opens the matching filter in the archive.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Callsign eras, dates and archived message counts</caption>
+            <thead>
+              <tr><th scope="col">Era</th><th scope="col">Dates</th><th scope="col" class="num">Messages</th><th scope="col">Open in the archive</th></tr>
+            </thead>
+            <tbody>
+            {% for era in eras %}
+              <tr>
+                <th scope="row">{{ era.name }} <span class="ru" lang="ru">{{ era.name_ru }}</span>{% if era.current %} <span class="cell-sub">current</span>{% endif %}</th>
+                <td>{{ era.label }}</td>
+                <td class="num">{{ era.messages|num }}</td>
+                <td><a href="{{ base }}archive/?era={{ era.name|urlencode }}">{{ era.messages|num }} messages {{ arrow() }}</a></td>
+              </tr>
+            {% endfor %}
+              <tr>
+                <th scope="row">Other</th>
+                <td>Side callsigns on 4625 kHz, mixed or unattributed</td>
+                <td class="num">{{ stats.other|num }}</td>
+                <td><a href="{{ base }}archive/?era=other">Open {{ arrow() }}</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Unknown</th>
+                <td>No callsign recorded by the source</td>
+                <td class="num">{{ stats.unknown|num }}</td>
+                <td><a href="{{ base }}archive/?era=unknown">Open {{ arrow() }}</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aside-note">Counts are rows whose recorded <span class="mono">callsign_group</span> matches the era — not a claim that every message in the window used that call. The 2019 change is the clearest example: two ZhUOZ rows postdate the ANVF start and are kept as logged.</p>
+      </section>
+
+      <section id="how-to-listen" aria-labelledby="listen-title">
+        <p class="label">Listening</p>
+        <h2 id="listen-title">How to hear it</h2>
+        <p>The channel is audible most of the day in Europe and strong at night. You do not need a large station: a general-coverage receiver, a 2.4–3 kHz filter and a wire antenna will do, and a WebSDR will do without any radio at all.</p>
+
+        <div class="listen-grid">
+          <div class="listen-item">
+            <h3>Use a WebSDR first</h3>
+            <p>The University of Twente WebSDR and northern European KiwiSDRs cover 4–5 MHz. Tune 4625.0 kHz in USB; a European receiver hears the station far more often than a North American one.</p>
+          </div>
+          <div class="listen-item">
+            <h3>Best reception</h3>
+            <p>Western Russia and Europe, after dark. In North America it is a winter-night catch and often needs a better antenna or a remote European receiver. Weekday daytime in Moscow is the best bet for voice traffic.</p>
+          </div>
+          <div class="listen-item">
+            <h3>Why USB</h3>
+            <p>Some transmissions are carrierless. In AM they sound hollow or distorted; in USB they resolve. A 2.4–3 kHz filter is the compromise — wider admits adjacent Morse and utility QRM.</p>
+          </div>
+          <div class="listen-item">
+            <h3>No audio here</h3>
+            <p>This site hosts no recordings. A recording is not the record: the archive keeps transcripts and sources, and a live stream would imply a continuity the station does not have.</p>
+          </div>
+        </div>
+
+        <p class="note-inline">External: <a href="https://priyom.org/military-stations/russia/the-buzzer" target="_blank" rel="noopener">Priyom — The Buzzer<span aria-hidden="true"> ↗</span></a> · <a href="https://www.sigidwiki.com/wiki/The_Buzzer_(ZhUOZ_MDZhB_UZB76)" target="_blank" rel="noopener">Sigidwiki — signal identification<span aria-hidden="true"> ↗</span></a> · <a href="{{ base }}about/faq/#why-4625-khz">Why 4625 kHz</a></p>
+      </section>
+
+      <section id="chronology" aria-labelledby="chron-title">
+        <p class="label">Chronology</p>
+        <h2 id="chron-title">Turning points</h2>
+        <p>Twenty-seven dates that change how the station is read. Each carries an evidence grade; the grades are defined in the next section.</p>
+
+        {% set turning = [
+          ["1970s", "", "First listener reports", "The station is heard and reported by shortwave listeners. The exact first year is disputed; 1976 is the most common claim.", "d"],
+          ["2 Aug 1976", "1976-08-02", "A disputed early recording", "German Wikipedia cites a voice message — 66 65 23 45 POYaRAF 02 17 45 17. It has not been independently authenticated.", "d"],
+          ["Jan 1982", "1982-01", "Earliest surviving marker recording", "Recorded by Ary Boender. The buzz is already the station's signature.", "b"],
+          ["c. 1990", "", "The pip becomes a buzz", "The short high-pitched pip gives way to the continuous buzz. Some accounts put the change in 1992.", "c"],
+          ["24 Dec 1997", "1997-12-24", "First well-documented voice message", "18008 BROMAL 7427 9914, callsign UZB-76. ENIGMA 2000 prints 21:00 UTC; the recording and Priyom give 21:58.", "b"],
+          ["3 Nov 2001", "2001-11-03", "Open microphone", "A room conversation is transmitted: “I am 143. Not receiving the generator… it comes from the hardware room.”", "b"],
+          ["16 Jan 2003", "2003-01-16", "Marker variant", "The buzz briefly becomes higher and longer, about 20 tones a minute, then reverts.", "c"],
+          ["5 Jun 2010", "2010-06-05", "Twenty-four hours of silence", "The buzz stops for about a day and resumes on 6 June.", "b"],
+          ["Jun 2010", "2010-06", "Top-of-hour signal ends", "Priyom and English Wikipedia date the end to June 2010; German Wikipedia says after April 2009.", "c"],
+          ["7 Sep 2010", "2010-09-07", "Callsign changes to MDZhB", "The first of four changes in fifteen years, in the same month as the reported transmitter move.", "b"],
+          ["Nov 2010", "2010-11", "The buzz lengthens", "The tone grows from about 0.8 s to about 1.2 s; the “25 per minute” era ends.", "c"],
+          ["25 Jan 2013", "2013-01-25", "The last Komanda", "MDZhB MDZhB OB'YAVLENA KOMANDA 135 — the only widely documented command message.", "b"],
+          ["9 Aug 2015", "2015-08-09", "Kerro Massiv dropped", "Priyom reports the signal is no longer transmitted from Kerro; it is re-attributed to Naro-Fominsk.", "c"],
+          ["15 Oct 2015", "2015-10-15", "A parallel on 6998 kHz", "An identical signal is observed in parallel. IARUMS logs it daily from 17 October.", "b"],
+          ["28 Dec 2015", "2015-12-28", "Callsign changes to ZhUOZ", "A ZhUOZ message had already been logged on 15 December.", "c"],
+          ["1 Mar 2019", "2019-03-01", "Callsign changes to ANVF", "Priyom says “early 2019”. Two ZhUOZ rows postdate the boundary and are kept as logged.", "c"],
+          ["30 Dec 2020", "2020-12-30", "Callsign changes to NZhTI", "The current era. The first NZhTI message in this archive is dated 7 January 2021.", "c"],
+          ["Jan 2022", "2022-01", "Pirates take the frequency", "Music, memes and spectrogram images. A temporary marker variant runs from 4 to 27 January.", "b"],
+          ["Feb 2024", "2024-02", "The district is dissolved", "The Western Military District is dissolved; Priyom reassigns the network to the Leningrad Military District.", "c"],
+          ["3–4 May 2024", "2024-05-03", "Pirate jamming, and a reply", "A jamming attempt draws a counter-transmission. A pirate speaks to the operator, who answers in buzzes.", "b"],
+          ["11 Dec 2024", "2024-12-11", "Twenty-four messages in a day", "Press called it the most verbose broadcast; the same log holds 27 messages on 18 September 2024.", "b"],
+          ["18 Dec 2024", "2024-12-18", "The Duma statement", "Andrei Kartapolov says the station is not part of Perimeter but has “its own function and a fairly important task”.", "a"],
+          ["8 Sep 2025", "2025-09-08", "OTEL messages, amplified", "NZhTI/OTEL traffic is widely reported, and Russian state media amplify the doomsday narrative.", "b"],
+          ["30–31 Dec 2025", "2025-12-30", "New Year hijacks", "Swan Lake, Soviet cartoon songs, Russian rap and Western pop on the channel.", "b"],
+          ["14 Mar 2026", "2026-03-14", "The marker changes again", "Priyom reports a longer, steadier buzz.", "c"],
+          ["2–15 Oct 2026", "2026-10-02", "Message clusters continue", "Projectorlan logs NZhTI clusters on 2, 8 and 15 October.", "b"],
+          ["Oct 2026", "2026-10", "The cadence is measured", "A detailed measurement finds a period of ≈ 3.38 s, or about 17.75 tones a minute.", "b"]
+        ] %}
+
+        <ol class="chron">
+          {% for date_label, iso, title, note, grade in turning %}
+          <li class="chron__item">
+            <span class="chron__date">{% if iso %}<time datetime="{{ iso }}">{{ date_label }}</time>{% else %}{{ date_label }}{% endif %}</span>
+            <span>
+              <span class="chron__title">{{ title }}</span>
+              <span class="chron__note">{{ note }}</span>
+            </span>
+            <span class="grade grade--{{ grade }} chron__grade" title="Evidence grade {{ grade|upper }}">{{ grade|upper }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <details class="more">
+          <summary>
+            <span class="more__title">Every logged event</span>
+            <span class="more__hint">90 events · 1994–2021</span>
+          </summary>
+          <div class="more__body">
+            <p class="aside-note" id="event-note">The 90-event dataset is Priyom's station-event log. It ends on <strong>8 November 2021</strong>; after that date the record is messages only — a gap in harvesting, not a quiet station. The 27 turning points above are editorial and run to December 2026.</p>
+
+            <div class="chron-tools" data-chron-tools role="group" aria-label="Filter events by kind">
+              <button type="button" data-filter="all" aria-pressed="true">All <span class="n">90</span></button>
+              <button type="button" data-filter="marker" aria-pressed="false">Marker <span class="n">27</span></button>
+              <button type="button" data-filter="message" aria-pressed="false">Message <span class="n">11</span></button>
+              <button type="button" data-filter="silence" aria-pressed="false">Silence <span class="n">11</span></button>
+              <button type="button" data-filter="test" aria-pressed="false">Test <span class="n">10</span></button>
+              <button type="button" data-filter="other" aria-pressed="false">Other station <span class="n">10</span></button>
+              <button type="button" data-filter="audio" aria-pressed="false">Audio <span class="n">8</span></button>
+              <button type="button" data-filter="signal" aria-pressed="false">Signal <span class="n">13</span></button>
+            </div>
+            <p class="note-inline" data-event-count aria-live="polite">90 of 90 events</p>
+
+            {% set kind_labels = {"marker": "Marker", "message": "Message", "silence": "Silence", "test": "Test", "other": "Other station", "audio": "Audio", "signal": "Signal"} %}
+            {% set station_events = [
+              ["1994-05-06", "signal", "Harmonics on 9250 (=4625 * 2) and 13875 kHz (=4625 * 3)", "reported"],
+              ["1994-06-21", "signal", "Broadcast on 5310 kHz", "reported"],
+              ["1994-06-25", "signal", "Same as above", "reported"],
+              ["1994-09-01", "signal", "Broadcast on 5211 kHz on 12:00-18:00 UTC", "reported"],
+              ["1997-12-24", "message", "First known voice message: Ya - UZB-76, Ya - UZB -76. 180 08 BROMAL 74 27 99 14. Boris Roman Olga Mikhail Anna Leonid 7 4 2 7 9 9 1 4. This is the most known translation, as recording is lost.", "reported"],
+              ["1999-07-01", "signal", "Strong background noise on 20:45 UTC and two weeks after", "reported"],
+              ["1999-07-05", "silence", "21:30-21:48 UTC: No carrier", "reported"],
+              ["2000-12-24", "message", "Message at 9:30 UTC: UZB -76 UZB -76 74 148 ANTIMONAT 26 37 06 31 .", "reported"],
+              ["2000-12-24", "message", "Message at 9:45 UTC: UZB -76 UZB -76 61 21 ANTIMONAT 26 37 09 31 . Maybe first numbers are checksum.", "reported"],
+              ["2000-12-25", "test", "8:50 UTC: Maintenance - 1 kHz tone, 0.1 s of female voice (mistakenly switched on microphone?). 09:00 UTC: back of the buzzer.", "reported"],
+              ["2001-03-16", "signal", "Different modulation: suppressed carrier (Dynamic Carrier Suppression) between buzzer pauses. Listeners believed that there are three transmitters - main, backup and with DCS.", "reported"],
+              ["2002-07-05", "signal", "Now every day on 07:00-07:50 UTC, when backup transmitter is in operation, 2nd (9250 kHz) and 3rd (13875 kHz) harmonics are audible.", "reported"],
+              ["2002-09-15", "signal", "4:57-5:06 UTC: Blank carrier, no buzzer. 5:03-5:06 UTC: 0.1-0.5 s data bursts, unidentified mode. 6:00-6:06 UTC: No carrier. 6:06-6:28 UTC: Blank carrier, no buzzer.", "reported"],
+              ["2002-09-30", "test", "7:00-7:30 UTC: Several pauses up to 6 minutes. Audio tone is audible in background.", "reported"],
+              ["2002-10-02", "signal", "15:05 UTC: Spectrogram shows that length of pauses between neighbouring audio signals changes rapidly.", "reported"],
+              ["2002-10-24", "silence", "8:32-8:57 UTC: Blank carrier, no buzzer.", "reported"],
+              ["2002-10-25", "silence", "2:17-4:34 UTC: Blank carrier, no buzzer.", "reported"],
+              ["2002-10-25", "silence", "7:00-7:50 UTC: No carrier.", "reported"],
+              ["2002-12-01", "message", "Message at 7:51 UTC: UZB -76 UZB -76 01 213 SKIF 38 87 23 95 .", "reported"],
+              ["2002-12-03", "test", "Maintenance at 7:00-7:50 UTC: transmitter no. 2 in operation, pauses, 1 kHz tone, microphone test - Allo, allo .", "reported"],
+              ["2002-12-06", "message", "Message at 4:03 UTC: UZB -76 UZB -76 28 138 KARIAMA 77 56 01 51 AGGRADACIYa 05 51 55 97 GLAShATEL' 76 78 55 08 . First message with more than one word.", "reported"],
+              ["2002-12-09", "message", "Message at 4:18 UTC: UZB -76 UZB -76 62 691 IZAFET 36 93 82 70 . Message was very distorted.", "reported"],
+              ["2002-12-20", "message", "Message at 15:43 UTC: UZB -76 UZB -76 45 359 DELMEZON 37 49 63 35 .", "reported"],
+              ["2003-01-16", "marker", "Buzzer changes its sound - buzz is now 1.25 s, pause is 1.45 s and higher pitch. That was slight change, because later buzzer has back to its original sound.", "reported"],
+              ["2003-01-21", "signal", "Data burst on 7:51 UTC. Probably Russian MS5 12-tone radio modem with 1440 bd speed.", "reported"],
+              ["2003-03-01", "message", "Message at 7:30 UTC: UZB -76 UZB -76 60 130 VATRUH 58 89 54 54 .", "reported"],
+              ["2003-03-21", "message", "Message at 6:28 UTC: UZB -76 UZB -76 95 695 TREZVENNIK 16 24 54 27 TVORAIN 16 24 02 30 .", "reported"],
+              ["2003-03-24", "message", "Message at 3:51 UTC: UZB -76 UZB -76 01 705 BRAMIRKA 18 49 70 39 . Last message from UVB-76 in 2003.", "reported"],
+              ["2006-02-21", "message", "Message at 7:57 UTC: 05 529 FELAK 17 09 08 98 TEPEPShchIK 95 59 95 59 TPLEABF 95 25 25 9 . Like December 9, 2002 message it was also distorted.", "reported"],
+              ["2011-10-26", "signal", "Logged by Webweasel, Inaudible | Inaudible", "unverified"],
+              ["2013-12-02", "other", "Other military station on the same frequency. Transcript: Кубань-97, я Дуга-78, приём", "reported"],
+              ["2013-12-02", "other", "Other military station on the same frequency. Transcript: Амур-66, я Сажень-74, слышу вас хорошо, как вы меня? Амур-66, я Сажень-74,примите команду: ЗЫБ ЗКП ЗОЕ ЩЫТ4, повторяю: ЗЫБ ЗКП ЗОЕ ЩЫТ4. Как поняли, приём.", "unverified"],
+              ["2014-10-05", "signal", "logged by Argonn/Avare", "reported"],
+              ["2015-03-02", "marker", "Generator power failure", "reported"],
+              ["2015-03-15", "marker", "Generator breakdown, possible message channel failure.", "reported"],
+              ["2015-03-16", "marker", "Generator breakdown, possible message channel failure.", "reported"],
+              ["2015-03-21", "marker", "Marker generator breakdown. Another transmitter can be heard weak on background", "unverified"],
+              ["2015-03-24", "marker", "Marker generator breakdown", "reported"],
+              ["2015-04-05", "silence", "Marker down, possible monolith signal sending failure due to relay channel misfunctioning", "reported"],
+              ["2015-04-06", "silence", "Marker down, possible monolith signal sending failure due to relay channel misfunctioning", "reported"],
+              ["2015-04-13", "marker", "Marker generator power failure", "reported"],
+              ["2015-04-29", "marker", "Generator power failure", "reported"],
+              ["2015-04-30", "marker", "Generator power failure", "reported"],
+              ["2015-05-23", "marker", "Short breakdown in Kerro transmitter, Naro-Fominsk site can be heard weak", "unverified"],
+              ["2015-05-24", "marker", "Generaror power failure", "reported"],
+              ["2015-06-04", "marker", "Short breakdown on Kerro tx site (Irtysh)", "reported"],
+              ["2015-06-04", "marker", "Short breakdown on Kerro tx site (Irtysh)", "reported"],
+              ["2015-06-07", "marker", "Marker generator power failure", "reported"],
+              ["2015-06-07", "marker", "Short breakdown on Kerro tx site (Irtysh)", "reported"],
+              ["2015-08-09", "silence", "Short breakdown with no signal sent", "reported"],
+              ["2015-08-12", "silence", "Failed signal sending, just silence", "reported"],
+              ["2015-08-12", "silence", "Failed signal sending, just silence", "reported"],
+              ["2015-09-06", "other", "Other russian military station over buzzer. Possible relay link channel separation failure", "reported"],
+              ["2015-09-24", "audio", "Beautiful Mark Bernes song \"Zhuravli\" played on S28", "reported"],
+              ["2015-09-25", "test", "Some voice tests after failed line fix", "reported"],
+              ["2015-10-06", "audio", "Some background talkings", "reported"],
+              ["2015-11-12", "test", "Failed attempt of sendigng control signal", "reported"],
+              ["2015-11-13", "signal", "network tx sites switching", "reported"],
+              ["2015-11-24", "test", "Test count under marker", "reported"],
+              ["2015-12-22", "audio", "Phone channel is mistakenly set on top of buzzer channel", "unverified"],
+              ["2015-12-22", "audio", "Phone channel is mistakenly set on top of buzzer channel", "unverified"],
+              ["2015-12-28", "other", "Traffic of another station logged on the Buzzer activity page: KATOK-65 /КАТОК-65 50800 NIShA 32237844 | Katok on S28!!!", "reported"],
+              ["2016-02-17", "other", "Same signal is read to some other network with urgency category \"Vozduh\" (Air). Can be heard due to bad mic / channel separation", "reported"],
+              ["2016-02-18", "test", "Multiply test counts (possibly channels separation tuning)", "reported"],
+              ["2016-03-02", "other", "Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 75398 OBODOK 92138764 | Female says \"repeat the command\" after the signal. Codeword maybe decoded wrong due to low signal level", "reported"],
+              ["2016-03-02", "other", "Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 93144 POLOVIK 96249070 | Female says \"repeat the command\" after the signal", "reported"],
+              ["2016-03-02", "other", "Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 43542 NAVTARYeN 21924858", "reported"],
+              ["2016-04-22", "test", "Test tones while attempting to fix the tx", "reported"],
+              ["2017-01-13", "marker", "Channel separation failure on relay line. This could only be heard from Naro-Fominsk site. Male voice in the recording saying \"Could not hear you at all. Please give me the generator\"", "reported"],
+              ["2017-03-16", "marker", "Some noise on 4625 while marker was off", "reported"],
+              ["2017-05-10", "other", "Channels separation failure resulted in leaking signal to Katok frequency 4224, see /military-stations/russia/katok-65/2017/may", "reported"],
+              ["2019-02-06", "marker", "Marker generator breakdown", "reported"],
+              ["2019-02-09", "other", "Goose marker over Buzzer", "reported"],
+              ["2019-02-21", "marker", "ЖУОЗ ЖУОЗ сбой сбой сбой", "reported"],
+              ["2019-02-27", "marker", "Accident?", "unverified"],
+              ["2019-03-06", "marker", "Leonid... sboj sboj sboj", "reported"],
+              ["2019-03-12", "test", "Tone and counting", "reported"],
+              ["2019-05-10", "test", "800Hz tone on one TX, the other still operating. Logged by Argonn,", "reported"],
+              ["2019-06-07", "marker", "Classic breakdown, logged by Argonn", "reported"],
+              ["2019-06-17", "silence", "Marker off, noise, marker on. Logged by Argonn", "reported"],
+              ["2019-06-26", "marker", "Classic breakdown, logged by Argonn", "reported"],
+              ["2019-09-11", "marker", "very noisy marker, logged by Argonn", "unverified"],
+              ["2020-01-02", "marker", "Breakdown, diesel generator hum in the background. Logged by Argonn", "reported"],
+              ["2020-01-07", "audio", "Someone transmitting moans between buzzes. Logged by Argonn", "reported"],
+              ["2020-01-16", "marker", "Problems with marker, with technicians talking in a background, full recording. Logged by Argonn", "reported"],
+              ["2020-01-16", "audio", "Excerpt of the above, voices only. Logged by Argonn", "reported"],
+              ["2020-01-16", "silence", "Marker off. Logged by Argonn", "reported"],
+              ["2020-01-27", "marker", "Brief power loss to a marker generator. Logged by Argonn", "reported"],
+              ["2021-04-15", "audio", "Operators heard in the clear: The free communication of the operators of the transmitting radio centers seems to be a mistake.", "reported"],
+              ["2021-11-08", "audio", "Beatbox. Logged by ssemkaz.", "unverified"],
+            ] %}
+
+            <ol class="events" data-event-list>
+              {% for date, kind, text, conf in station_events %}
+              <li class="event" data-kind="{{ kind }}">
+                <time class="event__date" datetime="{{ date }}">{{ date|date_short }}</time>
+                <span class="event__kind">{{ kind_labels[kind] }}</span>
+                <span class="event__text">{{ text }}</span>
+                <span class="event__conf">{{ ev(conf|capitalize, "ev--" ~ conf) }}</span>
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="why" aria-labelledby="why-title">
+        <p class="label">Purpose</p>
+        <h2 id="why-title">Why it exists</h2>
+        <p>No Russian government source has explained the station. What follows is the reading the public record supports, the story it does not, and the one official statement on the file. Grades are attached to each claim.</p>
+
+        <p class="label">Evidence grades</p>
+        <dl class="grade-key">
+          <div><dt>A</dt><dd>Official statement or document. None confirms the station's purpose.</dd></div>
+          <div><dt>B</dt><dd>Physical or documentary evidence: recordings, site visits, recovered equipment, dated logs.</dd></div>
+          <div><dt>C</dt><dd>Monitor consensus: repeated direction-finding and reception reports, agreed dates, no document.</dd></div>
+          <div><dt>D</dt><dd>Press report, single-source claim or theory.</dd></div>
+        </dl>
+
+        <h3>A command network <span class="grade grade--c" title="Evidence grade C">C</span></h3>
+        <p>The best-supported reading is a district-level military command network: 4625 kHz carries circular, pre-formatted orders to a group of receiving stations, and the buzz holds the channel open between them. The clues line up — a fixed regional frequency, an AM-compatible mode a duty officer can copy on simple equipment, a small set of collective callsigns, and a standard message format.</p>
+        <p>The 2010 callsign change and the reported transmitter move coincide with the creation of the Western Military District. Priyom's current assessment, after the 2024 reform, places the network under the Leningrad Military District. None of that is an official confirmation, and the exact recipient list is unknown.</p>
+
+        <h3>A channel marker <span class="grade grade--c" title="Evidence grade C">C</span></h3>
+        <p>The buzz is not dead air. It keeps the frequency occupied and easy to find on an analogue receiver, and its disappearance is immediately noticeable during poor propagation. Listeners use it to tune; the station uses it to hold a channel that recipients monitor. This is a function, not an explanation of the messages — and it is why attempts to find hidden data in the buzz have failed.</p>
+
+        <h3>The Dead Hand story <span class="grade grade--d" title="Evidence grade D">D</span></h3>
+        <p>The famous story holds that the buzz is a dead man's switch: if it stops, Russia reads a decapitation strike and retaliates. The record does not support it.</p>
+        <ul>
+          <li>On <strong>5 June 2010</strong> the buzz stopped for about 24 hours and resumed on 6 June. No launch followed.</li>
+          <li>Outages are routine and logged: 1999, 2002, 2017, 2019 and 2020 all contain marker-off or carrier-off events in this archive's own event list.</li>
+          <li><strong>Perimeter</strong>, the real retaliatory system, communicates by very-low-frequency radio, not HF, and is semiautomated with safeguards — not a single radio switch.</li>
+          <li>Wired's 2025 investigation concluded there is “no way” UVB-76 has a role in launching nuclear weapons.</li>
+          <li>The Duma defence committee chair denied a Perimeter link in December 2024 (below).</li>
+        </ul>
+        <p>The story survives because it is a good story, and because Russian state media amplified it in 2025. That is a media phenomenon, not evidence about the station's function.</p>
+
+        <h3>The December 2024 Duma statement <span class="grade grade--a" title="Evidence grade A">A</span></h3>
+        <p>On 18 December 2024, Andrei Kartapolov, chair of the State Duma's defence committee, told <em>Parlamentskaya Gazeta</em> that UVB-76 has “no connection” to Perimeter or the nuclear shield, but “does have its own function and a fairly important task”. He described the recent messages as a check of its operability.</p>
+        <p>It is the only named-official statement in the archive. It denies the doomsday role and acknowledges a military function. It does not describe the function — and a denial is not an explanation.</p>
+      </section>
+
+      <section id="unresolved" aria-labelledby="unresolved-title">
+        <p class="label">Open questions</p>
+        <h2 id="unresolved-title">What is unresolved</h2>
+        <p>These are the places where a careless profile would overstate certainty. Each is paired with the evidence that would settle it.</p>
+
+        <div class="openq">
+          <div class="openq__item">
+            <h3 class="openq__q">What do the code words mean?</h3>
+            <p class="openq__a">No public source has decoded a Monolith message. The words are Russian nouns, often obscure or archaic, and the first letters sometimes spell names; whether the literal meaning matters is unknown. The archive indexes 2,181 spoken forms and decodes none of them.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> a codebook, a documented key, or an authenticated account from inside the network.</p>
+          </div>
+          <div class="openq__item">
+            <h3 class="openq__q">Where is the transmitter today?</h3>
+            <p class="openq__a">Naro-Fominsk is the best-supported site, but it is a monitor inference. The control hub — reported as “Vulkan”, “Sudak” or Agalatovo — and the transmitter site may be different places. The station also switches between transmitters, so a signal heard in Europe may come from a different site than one heard in Moscow.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> an official statement, a dated photograph of an antenna farm in service, or a bearings campaign with a published method.</p>
+          </div>
+          <div class="openq__item">
+            <h3 class="openq__q">Why 4625 kHz?</h3>
+            <p class="openq__a">The frequency sits between the 80 m and 60 m amateur bands, outside the international broadcast, amateur, maritime, aeronautical and time-signal allocations. The fixed low frequency implies a regional network, but the choice has never been explained.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> a frequency-allocation document or a network plan naming the channel.</p>
+          </div>
+          <div class="openq__item">
+            <h3 class="openq__q">What changed on 14 March 2026?</h3>
+            <p class="openq__a">Priyom reports that the marker became longer and more stable. A measurement of a 27 October 2026 capture found a period of ≈ 3.38 s, slower than the historic “about 25 per minute”. Both figures are in the record; the operational reason for the change is not.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> a transmitter log, a maintenance record, or an operator statement.</p>
+          </div>
+          <div class="openq__item">
+            <h3 class="openq__q">Is the 1976 voice recording authentic?</h3>
+            <p class="openq__a">German Wikipedia cites a recording dated 2 August 1976. English Wikipedia and Priyom treat 24 December 1997 as the first well-documented voice message. The 1976 tape may be authentic, a re-creation, or a different station; it has not been independently authenticated and is not counted as a row here.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> the tape's provenance and an independent technical examination.</p>
+          </div>
+          <div class="openq__item">
+            <h3 class="openq__q">Are the 2021 and 2023 Swan Lake plays station tests or pirates?</h3>
+            <p class="openq__a">The 2010 <em>Swan Lake</em> excerpt is associated with maintenance. Later plays, in August 2021 and June 2023, are less clear: the public record does not establish whether the station or a pirate was transmitting.</p>
+            <p class="openq__settle"><strong>What would settle it:</strong> a monitor recording with transmitter or site evidence, not just audio.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="next" aria-labelledby="next-title">
+        <p class="label">Where next</p>
+        <h2 id="next-title">Follow the record</h2>
+        <div class="xref">
+          <a href="{{ base }}sites/">
+            <span class="xref__label">Sites</span>
+            <span class="xref__title">Where it transmits</span>
+            <span class="xref__meta">4 claims · 1 documented · no official list</span>
+          </a>
+          <a href="{{ base }}signals/">
+            <span class="xref__label">Signals</span>
+            <span class="xref__title">What it sounds like</span>
+            <span class="xref__meta">{{ counts.signals }} types · 7 families · dates and evidence</span>
+          </a>
+          <a href="{{ base }}about/sources/">
+            <span class="xref__label">Sources</span>
+            <span class="xref__title">What this page rests on</span>
+            <span class="xref__meta">Priyom · ENIGMA 2000 · press · {{ counts.sourceUrls }} URLs</span>
+          </a>
+        </div>
+        <p class="aside-note">The station profile is editorial synthesis. Dates in the chronology come from the sources listed in the bibliography; message counts come from the committed CSVs. Where the two disagree, the row and its note win. <a href="{{ base }}about/methodology/">How the archive is built {{ arrow() }}</a></p>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var tools = document.querySelector('[data-chron-tools]');
+  var list = document.querySelector('[data-event-list]');
+  if (!tools || !list) return;
+  var rows = list.querySelectorAll('[data-kind]');
+  var count = document.querySelector('[data-event-count]');
+  tools.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-filter]');
+    if (!button) return;
+    var kind = button.getAttribute('data-filter');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i += 1) {
+      var match = kind === 'all' || rows[i].getAttribute('data-kind') === kind;
+      rows[i].hidden = !match;
+      if (match) shown += 1;
+    }
+    var buttons = tools.querySelectorAll('button');
+    for (var j = 0; j < buttons.length; j += 1) {
+      buttons[j].setAttribute('aria-pressed', String(buttons[j] === button));
+    }
+    if (count) count.textContent = shown + ' of ' + rows.length + ' events';
+  });
+})();
+</script>
+{% endblock %}

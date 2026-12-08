@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{% set y2025 = (year_summaries | selectattr("year", "equalto", 2025) | list | first) %}
+{% set y2026 = (year_summaries | selectattr("year", "equalto", 2026) | list | first) %}
+{{ page_head(
+  "Project",
+  "About this archive",
+  "This is an independent archive: hobbyist monitoring logs, merged, de-duplicated and cited. It is not an official record, and no government has confirmed anything in it.",
+  "Version " ~ config.version ~ " · last built " ~ stats.build_iso ~ " · build " ~ build_id,
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner">
+
+    <div class="prose doc__body">
+
+      <section aria-labelledby="what-title">
+        <p class="label">What this is</p>
+        <h2 id="what-title">What this is, and what it is not</h2>
+        <p>The archive collects published monitoring logs of the Russian military HF station on 4625 kHz, merges duplicate rows, keeps the source URL on every record, and renders the result as a static site. It exists so that a claim about the station can be checked against a dated row rather than a memory.</p>
+        <p>It is <strong>not official</strong>: no government has confirmed the station's purpose, its current site or the meaning of its messages. It is <strong>not decoded</strong>: the transcripts are published as logged. It is <strong>not complete</strong>: {{ y2025.messages if y2025 else 24 }} of the roughly 357 messages reported for 2025 are here, the 90-event dataset ends in November 2021, and five years carry no messages at all. Those gaps are stated on the pages where they matter.</p>
+        <p>What it is: a record with a source on every row, an evidence grade on every historical claim, and a build that can be reproduced from the committed CSVs.</p>
+      </section>
+
+      <section aria-labelledby="numbers-title">
+        <p class="label">What is in it</p>
+        <h2 id="numbers-title">The holdings</h2>
+        <div class="number-row">
+          <a href="{{ base }}archive/"><strong>{{ counts.messages|num }}</strong><span>Messages</span></a>
+          <a href="{{ base }}station/#chronology"><strong>{{ counts.observations|num }}</strong><span>Observations</span></a>
+          <a href="{{ base }}archive/code-words/"><strong>{{ counts.codeWords|num }}</strong><span>Code words</span></a>
+          <a href="{{ base }}signals/"><strong>{{ counts.signals }}</strong><span>Signal types</span></a>
+          <a href="{{ base }}station/#chronology"><strong>{{ counts.stationEvents }}</strong><span>Station events</span></a>
+        </div>
+        <p class="aside-note">Observations are a superset of messages: {{ counts.observations|num }} observation rows contain the {{ counts.messages|num }} messages plus silences, tests, jams and station events. The two totals are not two counts of the same thing.</p>
+      </section>
+
+      <section aria-labelledby="built-title">
+        <p class="label">How it is built</p>
+        <h2 id="built-title">Harvest, merge, verify, publish</h2>
+        <ol>
+          <li><strong>Harvest.</strong> Rows are taken from published monitoring logs and press, with the exact source URL kept. Six source families are represented; Priyom supplies the bulk of the message record.</li>
+          <li><strong>Merge.</strong> Duplicate logs of the same transmission are merged conservatively. The primary reading stays in the transcript; the other source's URL, time and reading are kept in <span class="mono">notes</span>. {{ counts.merged }} records carry that provenance.</li>
+          <li><strong>Verify.</strong> Counts, IDs, dates, links and encoding are checked at build time. The checks are listed on the <a href="{{ base }}about/verification/">verification page</a>, and the full method is in the <a href="{{ base }}about/methodology/">methodology</a>.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="check-title">
+        <p class="label">Reference</p>
+        <h2 id="check-title">Check the work</h2>
+        <p>These are the pages that exist to be argued with. Each one states what it does not know.</p>
+        <div class="hub-grid">
+          <a class="hub-card" href="{{ base }}about/methodology/">
+            <span class="hub-card__label">Method</span>
+            <span class="hub-card__title">How the archive is built</span>
+            <span class="hub-card__text">What counts as a message, how duplicates are merged, where coverage is thin, and how to rebuild the site.</span>
+            <span class="hub-card__meta">9 sections · rules, tables, commands</span>
+          </a>
+          <a class="hub-card" href="{{ base }}about/sources/">
+            <span class="hub-card__label">Sources</span>
+            <span class="hub-card__title">The bibliography</span>
+            <span class="hub-card__text">Six source families, what each supplied, what it is good for, and where the sources disagree.</span>
+            <span class="hub-card__meta">{{ counts.sourceUrls }} distinct URLs · accessed {{ stats.build_iso }}</span>
+          </a>
+          <a class="hub-card" href="{{ base }}about/verification/">
+            <span class="hub-card__label">Checks</span>
+            <span class="hub-card__title">Verification</span>
+            <span class="hub-card__text">The automated invariants, what they do not establish, and how to reproduce the build.</span>
+            <span class="hub-card__meta">Build checks · limits</span>
+          </a>
+          <a class="hub-card" href="{{ base }}about/faq/">
+            <span class="hub-card__label">Answers</span>
+            <span class="hub-card__title">Questions</span>
+            <span class="hub-card__text">Is it the Dead Hand? Can the messages be decoded? Why 4625 kHz? Direct answers, each linked to the page that owns it.</span>
+            <span class="hub-card__meta">{{ faq|length }} questions</span>
+          </a>
+          <a class="hub-card" href="{{ base }}about/glossary/">
+            <span class="hub-card__label">Reference</span>
+            <span class="hub-card__title">Glossary</span>
+            <span class="hub-card__text">Marker, Monolith, Uzor, Komanda, callsign eras, site names and the vocabulary of the method, defined once.</span>
+            <span class="hub-card__meta">{{ glossary|length }} groups · linked where possible</span>
+          </a>
+          <a class="hub-card" href="{{ base }}data/">
+            <span class="hub-card__label">Data</span>
+            <span class="hub-card__title">Download the record</span>
+            <span class="hub-card__text">Eight CSV files, the dictionary that defines every column, coverage by year, citation and licence.</span>
+            <span class="hub-card__meta">{{ datasets|length }} files · CSV</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="gaps-title">
+        <p class="label">Coverage</p>
+        <h2 id="gaps-title">Coverage and gaps</h2>
+        <ul>
+          <li><strong>Messages begin on {{ stats.first_display }}.</strong> That is the first well-documented voice message, not the first time the station was heard.</li>
+          <li><strong>Observations begin on {{ stats.obs_first_display }}.</strong> The first four years of the structured record contain station events only.</li>
+          <li><strong>{{ missing_years|join(", ") }} carry no rows at all.</strong> 1998, 2004, 2005, 2007 and 2008 carry no messages; that is a source gap, not proof of silence.</li>
+          <li><strong>2025 and 2026 are selections.</strong> {{ y2025.messages if y2025 else 24 }} archived for 2025 against 357 reported; {{ y2026.messages if y2026 else 68 }} for 2026 to 3 December against 364 dated posts. Priyom's monthly pages stop in December 2024.</li>
+          <li><strong>Station events stop on 8 November 2021.</strong> After that date the record is messages only — a harvesting gap, not a quiet station.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="corrections-title">
+        <p class="label">Corrections</p>
+        <h2 id="corrections-title">Something wrong?</h2>
+        <p>Open an issue with the record ID and the source. Corrections are logged, not quietly applied: where a row changes, the old reading stays in <span class="mono">notes</span>.</p>
+        <p>{{ counts.merged }} records combine two or more source rows. The primary reading stays in the transcript and the other is kept in <span class="mono">notes</span> under <span class="mono">MERGED SOURCE:</span>, so a disagreement is visible rather than averaged away.</p>
+        <p><a href="{{ config.repo_url }}/issues" target="_blank" rel="noopener">Report a correction on GitHub<span aria-hidden="true"> ↗</span></a></p>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <p class="label">Citation and licence</p>
+        <h2 id="cite-title">Use it, and say where it came from</h2>
+        <blockquote class="citation">UVB-76 Archive contributors ({{ stats.build_iso[:4] }}). UVB-76 (The Buzzer) message and observation archive, 1997–2026. <span class="mono">{{ site_url }}/</span> (accessed {{ stats.build_display }}).</blockquote>
+        <p>Data and prose are <a href="{{ config.license.data_and_prose_url }}" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the build code is MIT. Attribution, non-commercial use and share-alike. The full citation block, dataset identifier and licence notes are on the <a href="{{ base }}data/#cite">Data page</a>.</p>
+      </section>
+
+      <section aria-labelledby="build-title">
+        <p class="label">Build</p>
+        <h2 id="build-title">This version</h2>
+        <dl class="name-list">
+          <div><dt>Version</dt><dd>{{ config.version }} · build <span class="mono">{{ build_id }}</span></dd></div>
+          <div><dt>Last built</dt><dd>{{ stats.build_iso }} (no clock reads; the date is a config value)</dd></div>
+          <div><dt>Source</dt><dd>CSV data in <span class="mono">data/</span>; templates in <span class="mono">tools/v2/templates/</span></dd></div>
+          <div><dt>Changelog</dt><dd><a href="{{ config.repo_url }}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md<span aria-hidden="true"> ↗</span></a></dd></div>
+        </dl>
+        <p class="aside-note">The v2 build is deterministic: the same CSVs, CSS and config produce the same bytes. <span class="mono">python tools/v2/build.py --check</span> compares the rendered output against what is committed.</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

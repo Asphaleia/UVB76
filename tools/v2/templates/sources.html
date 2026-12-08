@@ -1,0 +1,414 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "About",
+  "Sources",
+  "Six source families. What each contributed, and where it disagrees.",
+  counts.sourceUrls ~ " distinct source URLs across the archive · all accessed " ~ stats.build_iso,
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner doc">
+
+    <aside class="doc__rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#reading">How to read this</a></li>
+          <li><a href="#priyom">Priyom.org</a></li>
+          <li><a href="#enigma">ENIGMA 2000</a></li>
+          <li><a href="#numbers">Numbers &amp; Oddities</a></li>
+          <li><a href="#recent">Recent monitoring</a></li>
+          <li><a href="#press">Press</a></li>
+          <li><a href="#reference">Reference works</a></li>
+          <li><a href="#not-redistributed">Not redistributed</a></li>
+          <li><a href="#citation">Citation practice</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="doc__body prose">
+
+      <section id="reading" aria-labelledby="reading-title">
+        <p class="label">01 · Orientation</p>
+        <h2 id="reading-title">How to read this bibliography</h2>
+        <p>Every row in the archive carries the URL it was read from. This page is the bibliography behind those URLs: what each source family supplied, when it was accessed, and how far it should be trusted. All URLs were accessed on <strong>{{ stats.build_iso }}</strong>.</p>
+        <p>Sources are grouped by family, in rough order of how much of the archive each one carries. The reliability note is not a verdict on the publisher — it says what the source is good for <em>in this archive</em>. A tabloid that reports a message correctly is still a correct report; a wiki with 2,832 rows can still be wrong in row 1,204.</p>
+        <div class="callout">
+          <span class="callout__label">Three things true across all six</span>
+          <ul>
+            <li><strong>None of them is official.</strong> No Russian government source has confirmed the station's purpose, callsign structure or transmitter sites.</li>
+            <li><strong>Message-level records are transcriptions by hobbyists</strong>, not recordings published with a transcript. OCR errors and uncertain characters are preserved rather than corrected.</li>
+            <li><strong>Where two sources disagree, both readings are kept</strong> — the primary in <span class="mono">transcript</span>, the other in <span class="mono">notes</span>.</li>
+          </ul>
+        </div>
+
+        <p class="label">Source layers in the data</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Source layers and merged record counts</caption>
+            <thead><tr><th scope="col">Layer</th><th scope="col">What it holds</th><th scope="col" class="num">Merged records</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="mono">priyom</th><td>The primary monitoring log</td><td class="num">2,832</td></tr>
+              <tr><th scope="row" class="mono">supplemental</th><td>ENIGMA 2000, Numbers &amp; Oddities, UTDX</td><td class="num">35</td></tr>
+              <tr><th scope="row" class="mono">recent</th><td>Telegram, Reddit, press, 2023–2026</td><td class="num">103</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aside-note">Filter counts on the archive count merged records by primary layer, not raw source rows. The three split files hold {{ split_total|num }} source rows; the merged master holds {{ counts.messages|num }}, {{ counts.merged }} of them with a second source in <span class="mono">notes</span>.</p>
+
+        <p class="label">Evidence grades used in the prose</p>
+        <dl class="grade-key">
+          <div><dt>A</dt><dd>Official statement or document. None confirms the station's purpose.</dd></div>
+          <div><dt>B</dt><dd>Physical or documentary evidence: recordings, site visits, recovered equipment, dated logs.</dd></div>
+          <div><dt>C</dt><dd>Monitor consensus: repeated direction-finding and reception reports, agreed dates, no document.</dd></div>
+          <div><dt>D</dt><dd>Press report, single-source claim or theory.</dd></div>
+        </dl>
+      </section>
+
+      <section id="priyom" aria-labelledby="priyom-title">
+        <p class="label">02 · Primary layer</p>
+        <h2 id="priyom-title">Priyom.org</h2>
+        <p>Number Stations Wiki (ENIGMA ID S28). The backbone of the archive: 2,832 of {{ counts.messages|num }} messages and {{ counts.stationEvents }} station events. Priyom.org publishes its content under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>; the data and prose derived from it here are shared under the same licence.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">Priyom.org sources</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">The Buzzer — main page</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/military-stations/russia/the-buzzer" target="_blank" rel="noopener">the-buzzer</a></td>
+                <td data-label="What it supplied">Identity, callsign-era table, sites, district assignment, 14 March 2026 marker change</td>
+                <td data-label="Reliability">Curated secondary source, one editorial voice, cites recordings and monitors. Good for dates and names; not independent corroboration.</td>
+              </tr>
+              <tr>
+                <th scope="row">The Buzzer — Pre2010</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/military-stations/russia/the-buzzer/pre2010" target="_blank" rel="noopener">pre2010</a></td>
+                <td data-label="What it supplied">26 messages 1997–2009 and 33 “events noted” entries, including the 1997 first message and the 2001 open microphone</td>
+                <td data-label="Reliability">Transcription of Jan Michalski's log and other monitors. No per-message frequency on this page; times sometimes differ from the contemporaneous bulletins.</td>
+              </tr>
+              <tr>
+                <th scope="row">Monthly activity pages, 2010–2024</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/military-stations/russia/the-buzzer/2010" target="_blank" rel="noopener">2010 … 2024</a> … <span class="mono">/2024/december</span> (110 pages)</td>
+                <td data-label="What it supplied">2,300+ logged messages and station events, month by month</td>
+                <td data-label="Reliability">The densest message-level record available. OCR-damaged readings and occasional duplicated lines are present; pages stop at December 2024.</td>
+              </tr>
+              <tr>
+                <th scope="row">FAQ</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">faq</a></td>
+                <td data-label="What it supplied">UVB/UZB naming, network identity, Monolith/zone explanation, “station's callsign is not given in any transmissions”</td>
+                <td data-label="Reliability">Editorial statement of the wiki's position. Useful precisely because it states its interpretation plainly.</td>
+              </tr>
+              <tr>
+                <th scope="row"><em>The Buzzer Primer</em> (PDF, 2012)</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/media/57653/the_buzzer_primer.pdf" target="_blank" rel="noopener">the_buzzer_primer.pdf</a></td>
+                <td data-label="What it supplied">History, message typology, duplicate behaviour, 1982 recording, top-of-hour signal, mode details</td>
+                <td data-label="Reliability">25-page self-published primer. Strong on technical description, weaker on dates; several of its dates are contradicted by later logs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Blog: Kerro no longer used</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/blog/buzzer-is-not-transmitted-from-kerro-anymore,-new-military-marker-on-4525-usb" target="_blank" rel="noopener">blog: Kerro dropped</a></td>
+                <td data-label="What it supplied">9 August 2015 end of Kerro transmissions</td>
+                <td data-label="Reliability">Announcement post, single source, later repeated by the main page.</td>
+              </tr>
+              <tr>
+                <th scope="row">Related-station pages (Pip, Squeaky Wheel, Goose, Alarm, Air Horn, Katok-65)</th>
+                <td data-label="Link" class="url-cell"><a href="https://priyom.org/military-stations/russia/the-pip" target="_blank" rel="noopener">the-pip and siblings</a> and siblings</td>
+                <td data-label="What it supplied">Six context entries in <span class="mono">signals.csv</span></td>
+                <td data-label="Reliability">Same wiki; useful for network context, not for UVB-76 traffic.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="enigma" aria-labelledby="enigma-title">
+        <p class="label">03 · Contemporaneous bulletins</p>
+        <h2 id="enigma-title">ENIGMA 2000</h2>
+        <p>Bimonthly PDF newsletter of the UK number-station monitoring group. 18 rows cite issues directly; with Numbers &amp; Oddities it forms the 86-row supplemental layer.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">ENIGMA 2000 sources</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Issue 8 (Jan 2002)</th>
+                <td data-label="Link" class="url-cell"><a href="http://signalshed.com/newsletters/En08.pdf" target="_blank" rel="noopener">En08.pdf</a></td>
+                <td data-label="What it supplied">Reproduces Jan Michalski's geocities.com/uvb76 site verbatim, including the “Events noted” log: 1997-12-24 BROMAL, 1999-06-23 control messages, 2000-12-24 times, 2001-11-03 open microphone</td>
+                <td data-label="Reliability">Contemporaneous and close to the events, but a hand transcription of someone else's log; prints 21:00 UTC for the first message, where the surviving recording and Priyom's primer give 21:58. Mystery Signals gives 25 December.</td>
+              </tr>
+              <tr>
+                <th scope="row">Issues 60, 65, 66, 67, 70, 81a</th>
+                <td data-label="Link" class="url-cell"><a href="http://signalshed.com/newsletters/En60.pdf" target="_blank" rel="noopener">En60.pdf … En81a.pdf</a> … <span class="mono">En81a.pdf</span></td>
+                <td data-label="What it supplied">2010–2014 messages relayed from monitors (Ary Boender and others)</td>
+                <td data-label="Reliability">Single-monitor logs. Times are usually UTC but the newsletter does not always say which clock a contributor used.</td>
+              </tr>
+              <tr>
+                <th scope="row">Issues 91, 92, 93</th>
+                <td data-label="Link" class="url-cell"><a href="http://signalshed.com/newsletters/En91.pdf" target="_blank" rel="noopener">En91.pdf … En93.pdf</a> … <span class="mono">En93.pdf</span></td>
+                <td data-label="What it supplied">2015 messages, including the new 6998 kHz parallel channel</td>
+                <td data-label="Reliability">Dense and careful for 2015; overlaps Priyom almost completely, which is why only 35 supplemental rows survive de-duplication.</td>
+              </tr>
+              <tr>
+                <th scope="row">Newsletter index</th>
+                <td data-label="Link" class="url-cell"><a href="http://www.signalshed.com/nletter01.html" target="_blank" rel="noopener">newsletter index</a></td>
+                <td data-label="What it supplied">Issue list and mirrors for issues 1–100</td>
+                <td data-label="Reliability">Index only. Some issues are served from a second mirror at numbersoddities.nl.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aside-note">The 1997 first-message time is 21:00 UTC in ENIGMA 2000 #8 (Jan Michalski's log); 21:58 in the surviving recording and Priyom's primer. The date is given as 24 December by most sources and 25 December by Mystery Signals.</p>
+      </section>
+
+      <section id="numbers" aria-labelledby="numbers-title">
+        <p class="label">04 · Contemporaneous bulletins</p>
+        <h2 id="numbers-title">Numbers &amp; Oddities</h2>
+        <p><em>“The Spooks Newsletter”</em>, edited by Ary Boender (NL), monthly, free. Logs are drawn from the Spooks mailing list, UDXF and HFUnderground.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">Numbers &amp; Oddities sources</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Newsletter archive</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.numbersoddities.nl/no-newsletters.html" target="_blank" rel="noopener">no-newsletters.html</a></td>
+                <td data-label="What it supplied">1995–2010 yearly ZIPs and individual PDFs from #160</td>
+                <td data-label="Reliability">Primary archive. Old individual PDFs (#1–#100) are not served; only the yearly ZIPs work, which is why several <span class="mono">source_url</span> values point at a <span class="mono">.zip</span>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Yearly archives</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.numbersoddities.nl/2001.zip" target="_blank" rel="noopener">2001.zip … 2010.zip</a> · <span class="mono">2002.zip</span> · <span class="mono">2003.zip</span> · <span class="mono">2010.zip</span></td>
+                <td data-label="What it supplied">1997–2010 messages and times, including the 2003 run that dominates the supplemental layer</td>
+                <td data-label="Reliability">Contemporaneous monthly logs. <strong>Carries a consistent ~3-hour offset for some 2003 rows</strong> (Priyom 06:03, N&amp;O 09:03); the offset is recorded in <span class="mono">notes</span> and never silently applied.</td>
+              </tr>
+              <tr>
+                <th scope="row">Individual issues</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.numbersoddities.nl/N%26O-162.pdf" target="_blank" rel="noopener">N&O-162.pdf</a> and later</td>
+                <td data-label="What it supplied">2024–2025 messages</td>
+                <td data-label="Reliability">Hand-transcribed from contributors; issue #162 is the most-cited single file in the recent layer.</td>
+              </tr>
+              <tr>
+                <th scope="row">Missing issues</th>
+                <td data-label="Link" class="url-cell">—</td>
+                <td data-label="What it supplied">#150 returns 404; #156–#159 (Sep–Dec 2010) are not served</td>
+                <td data-label="Reliability">A real gap: the September 2010 callsign change and the last UZB-76 message (2010-09-10 TREKATOR) have no N&amp;O witness here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="recent" aria-labelledby="recent-title">
+        <p class="label">05 · Recent layer</p>
+        <h2 id="recent-title">Telegram and recent monitoring, 2023–2026</h2>
+        <p>Priyom's per-month pages stop at December 2024. The 2025–2026 message record comes from the Telegram channel Russian media cite by name, cross-checked against press where press exists.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">Recent monitoring sources</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">«УВБ-76 логи» (<span class="mono">@uvb76logs</span>)</th>
+                <td data-label="Link" class="url-cell"><a href="https://t.me/s/uvb76logs" target="_blank" rel="noopener">t.me/s/uvb76logs</a></td>
+                <td data-label="What it supplied">Continuous log 2023-06-13 → 2026-12-03; 940 posts crawled, 364 dated message posts in 2026 alone. The archive indexes 68 selected 2026 messages (73 observation rows), not the full run. Every cited row links to a stable post permalink (<span class="mono">t.me/uvb76logs/&lt;id&gt;</span>)</td>
+                <td data-label="Reliability">Fast and complete for 2025–2026, but a <strong>single channel</strong>: one logger's log, not independent corroboration. Media cite it, which makes it look more authoritative than it is. Times are MSK and are converted to UTC.</td>
+              </tr>
+              <tr>
+                <th scope="row">r/uvb76</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.reddit.com/r/uvb76/" target="_blank" rel="noopener">r/uvb76</a> (threads <span class="mono">1vx3t5d</span>, <span class="mono">1xup3i8</span>, <span class="mono">1yb2swt</span>, <span class="mono">1utsu15</span>)</td>
+                <td data-label="What it supplied">Double-callsign sightings, interference reports, outages, pirate audio</td>
+                <td data-label="Reliability">Community reports, often single-observer. Used only where the claim is specific and dated; marked <span class="mono">unverified</span> where uncorroborated.</td>
+              </tr>
+              <tr>
+                <th scope="row">r/RBI Morse thread</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.reddit.com/r/RBI/comments/h12oiz/uvb76_morse_code_conclusion_and_thank_you/" target="_blank" rel="noopener">r/RBI thread</a></td>
+                <td data-label="What it supplied">The 2020 Morse episode and its resolution as an adjacent Navy channel</td>
+                <td data-label="Reliability">One thread, but technically detailed and consistent with the HFUnderground analysis. <span class="mono">signals.csv</span> grades it low.</td>
+              </tr>
+              <tr>
+                <th scope="row">TAFS</th>
+                <td data-label="Link" class="url-cell"><a href="https://tafs.uz/en/2026/11/05/uvb-76-radio-station-transmitted-a-new-code-podpukhly" target="_blank" rel="noopener">tafs.uz</a></td>
+                <td data-label="What it supplied">2026 message reporting and code-word glosses</td>
+                <td data-label="Reliability">News aggregator; repeats the Telegram log with translation. Useful for the Russian-language reading of a code word, not for times.</td>
+              </tr>
+              <tr>
+                <th scope="row">Voennoe Delo</th>
+                <td data-label="Link" class="url-cell"><a href="https://voennoedelo.com/en/posts/id1722-uvb-76-transmits-new-messages-ahead-of-putin-s-valdai-speech" target="_blank" rel="noopener">voennoedelo.com</a></td>
+                <td data-label="What it supplied">2025 message context</td>
+                <td data-label="Reliability">Defence outlet; message content matches the log, framing does not.</td>
+              </tr>
+              <tr>
+                <th scope="row">TodayPress, www1.ru</th>
+                <td data-label="Link" class="url-cell"><a href="https://todaypress.tv/en/world/doomsday-radio-station-wakes-up-again-the-signal-alarming-the-world" target="_blank" rel="noopener">todaypress.tv</a> · <span class="mono">www1.ru</span> (item not archived)</td>
+                <td data-label="What it supplied">2026 cluster days</td>
+                <td data-label="Reliability">Aggregators; used for dates only, and only where the Telegram log agrees.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="press" aria-labelledby="press-title">
+        <p class="label">06 · Press</p>
+        <h2 id="press-title">Press</h2>
+        <p>Press supplies narrative, quotes and reaction — not message-level records.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">Press sources</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Meduza, “Stay tuned” (2024-12-17)</th>
+                <td data-label="Link" class="url-cell"><a href="https://meduza.io/en/feature/2024/12/17/stay-tuned" target="_blank" rel="noopener">meduza.io</a></td>
+                <td data-label="What it supplied">The 24-messages-in-one-day story and the “most verbose broadcast” framing</td>
+                <td data-label="Reliability">Careful Russian independent outlet; the 24 count matches the log. The superlative does not — 2024-09-18 has 27.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wired, “Inside the Russian Short Wave Radio Enigma” (2011)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.wired.com/2011/09/ff-uvb76/" target="_blank" rel="noopener">wired.com/2011</a></td>
+                <td data-label="What it supplied">Povarovo site visit, 2010 silence, the Dead Hand question</td>
+                <td data-label="Reliability">Long-form reporting with a site visit; the strongest press source for Povarovo. Still not an official confirmation.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wired, “The Mysterious Shortwave Radio Station…” (2025)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.wired.com/story/uvb-76-russia-us-nuclear-fears/" target="_blank" rel="noopener">wired.com/2025</a></td>
+                <td data-label="What it supplied">2025 framing, the БЕЗЗЛОБИЕ / ХРЮКОСТЯГ messages</td>
+                <td data-label="Reliability">Good reporting; <strong>dates one message to 23 May 2025 where the log has 22 May</strong> — the archive follows the log.</td>
+              </tr>
+              <tr>
+                <th scope="row">BBC Future, “The ghostly radio station…” (2017/2020)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.bbc.com/future/article/20170801-the-ghostly-radio-station-that-no-one-claims-to-run" target="_blank" rel="noopener">bbc.com/future</a></td>
+                <td data-label="What it supplied">Purpose theories, command-network interpretation</td>
+                <td data-label="Reliability">Explainer; accurate on the broad picture, no message-level data.</td>
+              </tr>
+              <tr>
+                <th scope="row">Vice, pirate campaign (2022)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.vice.com/en/article/pirates-spammed-an-infamous-soviet-short-wave-radio-station-with-memes-uvb-76/" target="_blank" rel="noopener">vice.com</a></td>
+                <td data-label="What it supplied">January 2022 pirate audio and spectrogram images</td>
+                <td data-label="Reliability">Contemporaneous and specific; relies on community captures.</td>
+              </tr>
+              <tr>
+                <th scope="row">RTVI (2025-12-31)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.rtvi.com/news/konyachnyj-hryukostyag-kakie-slova-zvuchali-na-radiostanczii-sudnogo-dnya-v-2025-m/" target="_blank" rel="noopener">rtvi.com</a></td>
+                <td data-label="What it supplied">New Year 2025 hijacks, code-word list</td>
+                <td data-label="Reliability">Russian outlet; message list matches the log, commentary is sensational.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kubnews (2026-10-27)</th>
+                <td data-label="Link" class="url-cell"><a href="https://kubnews.ru/obshchestvo/2026/10/27/radio-sudnogo-dnya-uvb-76-prervalo-monotonnyy-efir-novym-kodovym-soobshcheniem/" target="_blank" rel="noopener">kubnews.ru</a></td>
+                <td data-label="What it supplied">The 19 October 2026 seven-minute dropout, “generator failure” claim</td>
+                <td data-label="Reliability">Local outlet; the dropout is corroborated, the cause is not.</td>
+              </tr>
+              <tr>
+                <th scope="row">RBC Life (2025)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.rbc.ru/life/news/683046e69a794736fd1aae05" target="_blank" rel="noopener">rbc.ru</a></td>
+                <td data-label="What it supplied">2025 message coverage</td>
+                <td data-label="Reliability">Mainstream Russian business outlet; repeats the log, adds the doomsday frame.</td>
+              </tr>
+              <tr>
+                <th scope="row">Parlamentskaya Gazeta (2024-12-18)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.pnp.ru/politics/v-gosdume-raskryli-taynu-radiostancii-sudnogo-dnya-uvb-76.html" target="_blank" rel="noopener">pnp.ru</a></td>
+                <td data-label="What it supplied">Kartapolov's Duma statement: not Perimeter, “its own function”</td>
+                <td data-label="Reliability">The only named-official statement in the archive. It denies a Perimeter link without explaining the station.</td>
+              </tr>
+              <tr>
+                <th scope="row">Projectorlan (2026)</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.projectorlan.com/articles/uvb76.html" target="_blank" rel="noopener">projectorlan.com</a></td>
+                <td data-label="What it supplied">2026 marker measurements, October clusters, fault modes</td>
+                <td data-label="Reliability">Independent technical write-up; the most useful 2026 source after the log itself.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reference" aria-labelledby="reference-title">
+        <p class="label">07 · Reference</p>
+        <h2 id="reference-title">Reference works</h2>
+        <p>Tertiary sources, used for dates, names and cross-checks — never as the sole source for a transcript.</p>
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <caption class="sr-only">Reference works</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Link</th><th scope="col">What it supplied</th><th scope="col">Reliability</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Wikipedia (EN), “UVB-76”</th>
+                <td data-label="Link" class="url-cell"><a href="https://en.wikipedia.org/wiki/UVB-76" target="_blank" rel="noopener">en.wikipedia.org</a></td>
+                <td data-label="What it supplied">Callsign dates, site names, incident summaries</td>
+                <td data-label="Reliability">Tertiary, and partly circular: it cites Priyom for the same facts. Good index, not evidence.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wikipedia (DE), “The Buzzer”</th>
+                <td data-label="Link" class="url-cell"><a href="https://de.wikipedia.org/wiki/The_Buzzer" target="_blank" rel="noopener">de.wikipedia.org</a></td>
+                <td data-label="What it supplied">1976-08-02 disputed recording, marker variants, 2003 variant</td>
+                <td data-label="Reliability">More technical than the English article; also tertiary. Its 1976 claim is the main dissent from the 1997 start.</td>
+              </tr>
+              <tr>
+                <th scope="row">ruwiki / Wikipedia (RU)</th>
+                <td data-label="Link" class="url-cell"><a href="https://ru.ruwiki.ru/wiki/%D0%A3%D0%92%D0%91-76" target="_blank" rel="noopener">ru.ruwiki.ru</a></td>
+                <td data-label="What it supplied">Russian-language naming and press summaries</td>
+                <td data-label="Reliability">Tertiary, heavily press-derived.</td>
+              </tr>
+              <tr>
+                <th scope="row">Sigidwiki</th>
+                <td data-label="Link" class="url-cell"><a href="https://www.sigidwiki.com/wiki/The_Buzzer_(ZhUOZ_MDZhB_UZB76)" target="_blank" rel="noopener">sigidwiki.com</a></td>
+                <td data-label="What it supplied">6998 kHz parallel, signal identification, mode notes</td>
+                <td data-label="Reliability">Community signal wiki; good for RF detail, thin on provenance.</td>
+              </tr>
+              <tr>
+                <th scope="row">HFUnderground wiki and board</th>
+                <td data-label="Link" class="url-cell"><a href="https://hfunderground.com/wiki/index.php/UVB-76_(The_Buzzer)" target="_blank" rel="noopener">hfunderground.com/wiki</a> · <a href="https://www.hfunderground.com/board/index.php?topic=48954.0" target="_blank" rel="noopener">board thread</a></td>
+                <td data-label="What it supplied">Station history, 2020 Morse analysis, 2026 marker measurement thread</td>
+                <td data-label="Reliability">Long-running hobbyist forum; expert contributors, no editorial process.</td>
+              </tr>
+              <tr>
+                <th scope="row">UTDX wiki</th>
+                <td data-label="Link" class="url-cell"><a href="https://wiki.utdx.de/index.php?title=Liste_der_Sprachnachrichten_von_Y01" target="_blank" rel="noopener">wiki.utdx.de</a></td>
+                <td data-label="What it supplied">German-language message list used to cross-check 2002–2003 readings</td>
+                <td data-label="Reliability">Compilation wiki; frequently disagrees with N&amp;O on times by ~3 hours.</td>
+              </tr>
+              <tr>
+                <th scope="row">Shortwave Archive</th>
+                <td data-label="Link" class="url-cell"><a href="https://shortwavearchive.com/archive/tag/Martin+Knotek" target="_blank" rel="noopener">shortwavearchive.com</a></td>
+                <td data-label="What it supplied">Recording provenance for early captures</td>
+                <td data-label="Reliability">Audio archive index; useful for “a recording exists”, not for transcripts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="not-redistributed" aria-labelledby="redistribute-title">
+        <p class="label">08 · Rights</p>
+        <h2 id="redistribute-title">What is not redistributed</h2>
+        <p>This repository publishes <strong>facts and transcripts</strong>, not other people's pages. It contains:</p>
+        <ul>
+          <li>no raw HTML captures,</li>
+          <li>no PDFs,</li>
+          <li>no full-page copies of Priyom, Wikipedia or press articles.</li>
+        </ul>
+        <p>The <span class="mono">sources/</span> directory holds the compiler's own notes about each harvest — what was read, what was missing, what disagreed. Quotations from third-party sources remain under those sources' own terms. See <a href="{{ config.repo_url }}/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md<span aria-hidden="true"> ↗</span></a>.</p>
+        <p><strong>Licence.</strong> Priyom.org content is CC BY-NC-SA 4.0. Because 2,832 of the {{ counts.messages|num }} message rows and the callsign/site narrative derive from it, this archive's data and original prose are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> — attribution, non-commercial, share-alike. The build and site code is MIT. Press quotations remain their publishers' terms. ENIGMA 2000 and Numbers &amp; Oddities entries are used as factual log records; no newsletter text or PDF is redistributed.</p>
+      </section>
+
+      <section id="citation" aria-labelledby="citation-title">
+        <p class="label">09 · Provenance rules</p>
+        <h2 id="citation-title">Citation practice in the data</h2>
+        <ul>
+          <li><span class="mono">source_url</span> is never blank. {{ counts.sourceUrls }} distinct URLs are cited across the message, observation, code-word, signal and event tables.</li>
+          <li><span class="mono">source_layer</span> records which harvest a row came from: <span class="mono">priyom</span>, <span class="mono">supplemental</span> or <span class="mono">recent</span>.</li>
+          <li><span class="mono">notes</span> carries the source's own wording where it matters, plus <span class="mono">MERGED SOURCE:</span> provenance when a second source logged the same transmission.</li>
+          <li>The access date for every URL in this bibliography is <strong>{{ stats.build_iso }}</strong>. Live pages change; the CSVs record what was read on that date.</li>
+        </ul>
+        <p><a href="{{ base }}about/methodology/">How sources are merged {{ arrow() }}</a></p>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

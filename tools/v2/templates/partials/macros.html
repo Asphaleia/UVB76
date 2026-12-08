@@ -1,0 +1,36 @@
+{% macro ev(label, cls) -%}
+<span class="ev {{ cls }}"><span class="ev__mark" aria-hidden="true"></span>{{ label }}</span>
+{%- endmacro %}
+
+{% macro crumbs(items, base) -%}
+{% if items %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {% for label, href in items %}
+    <li>{% if href %}<a href="{{ base }}{{ href.lstrip('/') }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro page_head(kicker, title, lede, meta, items, base) -%}
+<header class="page-head">
+  {{ crumbs(items, base) }}
+  {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if lede %}<p class="page-head__lede">{{ lede }}</p>{% endif %}
+  {% if meta %}<p class="page-head__meta">{{ meta }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro search_icon() -%}
+<svg class="icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+  <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+</svg>
+{%- endmacro %}
+
+{% macro arrow() -%}
+<span class="arrow" aria-hidden="true">→</span>
+{%- endmacro %}

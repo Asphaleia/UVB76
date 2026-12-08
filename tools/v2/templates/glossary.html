@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{% set extra = {
+  "Stations and names": [
+    {"id": "the-buzzer", "term": "The Buzzer", "text": "English listener nickname, standard in media."},
+    {"id": "zhuzhzhalka", "term": "Жужжалка", "text": "Russian listener nickname, “the hummer” (Zhuzhzhalka)."},
+    {"id": "vulkan", "term": "Vulkan", "text": "A reported hub or network name associated with the 60th Communication Hub. Sometimes described as the station's “official” name; treat it as a hub name, not a confirmed station name."},
+    {"id": "network-43", "term": "Network #43", "text": "The network number Priyom's FAQ gives for the period before 2010, when the channel served the Moscow Military District."}
+  ],
+  "Signals": [
+    {"id": "buzz", "term": "Buzz", "text": "The marker itself: a coarse tone of about 1.2 s with a 1–2 s pause in the modern era, shorter (~0.8 s) before November 2010."},
+    {"id": "code-word", "term": "Code word", "text": "The spoken word in a message (BROMAL, ОТЕЛЬ). 2,181 distinct forms are indexed. None is decoded."},
+    {"id": "groups", "term": "Groups", "text": "The digit blocks read after a code word, usually four or eight digits. The five-digit number before the first code word is the message ID as logged."},
+    {"id": "open-microphone", "term": "Open microphone", "text": "The station transmitting room audio instead of the marker. The 3 November 2001 incident is the classic case."},
+    {"id": "phone-patch", "term": "Phone patch", "text": "A telephone conversation accidentally carried over the station, for example 11 November 2010."},
+    {"id": "harmonic", "term": "Harmonic", "text": "A spurious emission at a multiple of the operating frequency (9250 and 13875 kHz for 4625 kHz)."},
+    {"id": "parasitic", "term": "Parasitic", "text": "A spurious emission close to the main signal, commonly logged on 4585, 4666, 4712 and 4753 kHz."},
+    {"id": "qrm-qsb", "term": "QRM / QSB", "text": "QRM is interference from other signals; QSB is fading."}
+  ],
+  "Technical": [
+    {"id": "mhz", "term": "MHz", "text": "Megahertz. 4625 kHz = 4.625 MHz, wavelength about 64.8 m."},
+    {"id": "sdr-websdr", "term": "SDR / WebSDR", "text": "Software-defined radio; a WebSDR is a receiver shared over the web. Most listeners outside Europe use European WebSDRs."},
+    {"id": "emission-modes", "term": "H3E, R3E, A3E", "text": "H3E is USB plus carrier; R3E is reduced carrier with suppressed lower sideband and full upper sideband; A3E is full amplitude modulation. All have been observed, alongside the normal J3E."},
+    {"id": "msk", "term": "MSK", "text": "Moscow time, UTC+3. All dates and times in the archive are UTC unless a note says MSK."}
+  ],
+  "Places": [
+    {"id": "ozhigovo", "term": "Ozhigovo", "text": "A village and rail platform near Naro-Fominsk. An unverified proximity claim, not a documented 4625 kHz site."},
+    {"id": "wmd", "term": "Western Military District", "text": "The district whose formation in 2010 coincided with the move and the MDZhB change. Dissolved in 2024; the station was reassigned to the Leningrad Military District per Priyom."},
+    {"id": "perimeter", "term": "Perimeter", "text": "The Soviet/Russian retaliatory system popularly conflated with the station. A Duma committee chair denied a link in December 2024."},
+    {"id": "pskov", "term": "Pskov", "text": "An early direction-finding estimate after the 2010 move, later superseded by the Kerro attribution. Not a confirmed site."}
+  ],
+  "Sources and method": [
+    {"id": "priyom", "term": "Priyom.org", "text": "The Number Stations Wiki. The archive's primary layer: 2,832 of 2,970 messages."},
+    {"id": "enigma-2000", "term": "ENIGMA 2000", "text": "UK number-station monitoring group; bimonthly PDF newsletter, issues 1–100 used here."},
+    {"id": "numbers-oddities", "term": "Numbers & Oddities", "text": "Monthly newsletter edited by Ary Boender (NL), “The Spooks Newsletter”. Contemporaneous logs from 1995 onward."},
+    {"id": "utdx", "term": "UTDX wiki", "text": "German-language message list used to cross-check 2002–2003 readings."},
+    {"id": "build-check", "term": "Build check", "text": "The deterministic comparison of rendered pages with the committed data; it checks consistency, not historical truth."}
+  ]
+} %}
+{% set term_links = {
+  "UVB-76": ["station/#the-name", "The name"],
+  "UZB-76": ["archive/?era=UZB-76", "Archive, UZB-76"],
+  "MDZhB": ["archive/?era=MDZhB", "Archive, MDZhB"],
+  "ZhUOZ": ["archive/?era=ZhUOZ", "Archive, ZhUOZ"],
+  "ANVF": ["archive/?era=ANVF", "Archive, ANVF"],
+  "NZhTI": ["archive/?era=NZhTI", "Archive, NZhTI"],
+  "S28": ["about/sources/#enigma", "ENIGMA 2000"],
+  "The Buzzer": ["station/#the-name", "The name"],
+  "Жужжалка": ["station/#the-name", "The name"],
+  "Vulkan": ["sites/", "Transmitter sites"],
+  "Marker": ["signals/#marker", "Marker family"],
+  "Buzz": ["signals/#marker", "Marker family"],
+  "Pip": ["signals/#related", "Related stations"],
+  "Monolith": ["signals/#voice", "Voice traffic"],
+  "Uzor": ["signals/#voice", "Voice traffic"],
+  "Komanda": ["signals/#voice", "Voice traffic"],
+  "Code word": ["archive/code-words/", "Code words"],
+  "Groups": ["archive/code-words/", "Code words"],
+  "Open microphone": ["signals/#voice", "Voice traffic"],
+  "Phone patch": ["signals/#telephone", "Telephone audio"],
+  "Harmonic": ["signals/#adjacent", "Adjacent signals"],
+  "Parasitic": ["signals/#adjacent", "Adjacent signals"],
+  "Povarovo": ["sites/", "Transmitter sites"],
+  "Kerro Massiv": ["sites/", "Transmitter sites"],
+  "Naro-Fominsk": ["sites/", "Transmitter sites"],
+  "Agalatovo": ["sites/", "Transmitter sites"],
+  "Ozhigovo": ["sites/", "Transmitter sites"],
+  "Pskov": ["sites/", "Transmitter sites"],
+  "Perimeter": ["station/#why", "Why it exists"],
+  "Western Military District": ["station/#why", "Why it exists"],
+  "Confirmed": ["about/methodology/#certainty", "Certainty"],
+  "Reported": ["about/methodology/#certainty", "Certainty"],
+  "Unverified": ["about/methodology/#certainty", "Certainty"],
+  "Source layer": ["about/sources/#reading", "Source layers"],
+  "Merged record": ["about/methodology/#merge", "Merge rule"],
+  "Build check": ["about/verification/", "Verification"],
+  "Priyom.org": ["about/sources/#priyom", "Priyom"],
+  "ENIGMA 2000": ["about/sources/#enigma", "ENIGMA 2000"],
+  "Numbers & Oddities": ["about/sources/#numbers", "Numbers & Oddities"],
+  "UTDX wiki": ["about/sources/#reference", "Reference works"]
+} %}
+{{ page_head(
+  "About",
+  "Glossary",
+  "The vocabulary of UVB-76 monitoring, defined once. Terms that map to an archive value link to the page that uses it.",
+  glossary|length ~ " groups · definitions are editorial, not official",
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner">
+
+    <nav class="glossary-nav" aria-label="Glossary groups">
+      {% for group in glossary %}
+      <a href="#group-{{ loop.index }}">{{ group.group }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="glossary">
+      {% for group in glossary %}
+      <section class="glossary__group" id="group-{{ loop.index }}" aria-labelledby="g-{{ loop.index }}">
+        <h2 id="g-{{ loop.index }}">{{ group.group }}</h2>
+        {% set items = [] %}
+        {% for term, definition in group.terms %}
+          {% set _ = items.append({
+            "id": term|lower|replace(' ', '-')|replace("'", '')|replace('.', ''),
+            "term": term,
+            "text": definition
+          }) %}
+        {% endfor %}
+        {% for entry in extra.get(group.group, []) %}
+          {% set _ = items.append(entry) %}
+        {% endfor %}
+        <dl class="terms">
+          {% for entry in items|sort(attribute='term') %}
+          <div class="term" id="{{ entry.id }}">
+            <dt><dfn>{{ entry.term }}</dfn></dt>
+            <dd>
+              {{ entry.text }}
+              {% if term_links.get(entry.term) %}
+              <a class="term__link" href="{{ base }}{{ term_links[entry.term][0] }}">{{ term_links[entry.term][1] }} {{ arrow() }}</a>
+              {% endif %}
+            </dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endfor %}
+    </div>
+
+    <p class="aside-note">Terms are defined for this archive. Where a definition is disputed — the collective callsigns, Vulkan's status, the 1976 recording — the glossary states the archive's usage and the disagreement is explained on the page that owns it.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{% set y2025 = (year_summaries | selectattr("year", "equalto", 2025) | list | first) %}
+{% set y2026 = (year_summaries | selectattr("year", "equalto", 2026) | list | first) %}
+{{ page_head(
+  "About",
+  "Methodology",
+  "Where every row comes from, how duplicates are merged, what “confirmed” means here, and where coverage is thin. The full method, including its gaps.",
+  "Harvest · merge · verify · publish · last built " ~ stats.build_iso,
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner doc">
+
+    <aside class="doc__rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#messages">What counts as a message</a></li>
+          <li><a href="#harvest">Harvest</a></li>
+          <li><a href="#merge">Merge and de-duplication</a></li>
+          <li><a href="#certainty">Certainty</a></li>
+          <li><a href="#search">Search</a></li>
+          <li><a href="#coverage">Coverage gaps</a></li>
+          <li><a href="#conflicts">Known conflicts</a></li>
+          <li><a href="#verification">Verification</a></li>
+          <li><a href="#reproduce">Reproducing the site</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="doc__body prose">
+
+      <section id="messages" aria-labelledby="messages-title">
+        <p class="label">01 · Definitions</p>
+        <h2 id="messages-title">What counts as a message</h2>
+        <p>A <strong>message</strong> is one live transmission from the station logged with its own date — the buzz stopping and a voice reading groups. One transmission is one row, even when it is repeated in full; repeats are part of the same event.</p>
+        <p>Everything else is an <strong>observation</strong>: a station event (harmonics, an off-frequency broadcast), a silence, a music test, a pirate intrusion, a marker anomaly, a callsign change. Observations are a superset of messages: <span class="mono">observations_all.csv</span> contains one <span class="mono">voice_message</span> row per message plus the non-message events.</p>
+        <div class="callout">
+          <span class="callout__label">The two totals</span>
+          <p>{{ counts.messages|num }} messages and {{ counts.observations|num }} observations are not two counts of the same thing. The observation table adds station events, silences, tests and intrusions, and removes 11 station-event rows that were prose copies of messages already listed.</p>
+        </div>
+      </section>
+
+      <section id="harvest" aria-labelledby="harvest-title">
+        <p class="label">02 · Sources</p>
+        <h2 id="harvest-title">Harvest</h2>
+        <p>Six source families were harvested on {{ stats.build_iso }}. The counts below are rows as published by each source, before merging. The <a href="{{ base }}about/sources/">bibliography</a> says what each family is good for and where it disagrees.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Source families, what was read, and raw row counts</caption>
+            <thead><tr><th scope="col">Family</th><th scope="col">What was read</th><th scope="col" class="num">Rows</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="{{ base }}about/sources/#priyom">Priyom.org</a></th><td>Main station page, Pre2010 page, 110 monthly activity pages (2010–2024), FAQ, <em>The Buzzer Primer</em> (2012)</td><td class="num">2,832</td></tr>
+              <tr><th scope="row"><a href="{{ base }}about/sources/#enigma">ENIGMA 2000</a></th><td>Newsletter issues 1–100 (signalshed mirror), searched for S28 / Buzzer / UVB-76 / UZB-76 / MDZhB / ZhUOZ</td><td class="num">86 with N&amp;O</td></tr>
+              <tr><th scope="row"><a href="{{ base }}about/sources/#numbers">Numbers &amp; Oddities</a></th><td>1995–2010 yearly archives plus individual issues from 2011</td><td class="num">(above)</td></tr>
+              <tr><th scope="row">UTDX wiki</th><td>The German-language message list used to cross-check 2002–2003 readings</td><td class="num">2</td></tr>
+              <tr><th scope="row"><a href="{{ base }}about/sources/#recent">Telegram</a> <span class="mono">@uvb76logs</span></th><td>Full visible history crawled backwards (940 posts, <span class="nowrap">2023-06-13 → 2026-12-03</span>), parsed per post</td><td class="num">143</td></tr>
+              <tr><th scope="row">Reddit, press, reference</th><td>r/uvb76 threads, Meduza, Wired, BBC, RTVI, Kubnews, Projectorlan, Wikipedia (EN/DE/RU)</td><td class="num">part of 143</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Priyom publishes activity pages only for months in which something was logged, so an absent month is a month with no published entries, not a missed page. Priyom's per-month pages stop at <strong>December 2024</strong>; every 2025–2026 month page returns HTTP 404. The 2025–2026 record therefore rests on the Telegram channel Russian media cite by name, cross-checked against press where press exists.</p>
+      </section>
+
+      <section id="merge" aria-labelledby="merge-title">
+        <p class="label">03 · De-duplication</p>
+        <h2 id="merge-title">Merge and de-duplication</h2>
+        <p>The same transmission is often logged twice: once by Priyom and once by a contemporaneous bulletin. Merging is deliberately conservative — it is better to keep a duplicate than to destroy a distinct event.</p>
+        <ol>
+          <li>Compare only rows on the <strong>same calendar date</strong>.</li>
+          <li>Build a content key from the transcript with callsigns, procedure words and punctuation removed, and Cyrillic transliterated to a Latin skeleton.</li>
+          <li>Accept an exact key match, a containment match (one log includes extra callsign or procedure text), or a strong OCR-tolerant match: same concatenated digit string (≥ 5 digits) and same consonant skeleton.</li>
+          <li>Require times within <strong>2 hours</strong> for exact and containment matches, or within <strong>6 hours</strong> for OCR-tolerant matches. The 2003 supplemental rows carry a consistent ~3-hour offset; one 2010 row is ~4 hours off.</li>
+          <li>Keep the <strong>Priyom row as primary</strong>. Append the other source's URL, time, confidence and transcript to <span class="mono">notes</span> under <span class="mono">MERGED SOURCE:</span>. Nothing is discarded.</li>
+          <li>Never merge two rows from the same source layer, so repeated transmissions logged by one source remain distinct events.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Raw rows, new messages and merged duplicates by layer</caption>
+            <thead><tr><th scope="col">Layer</th><th scope="col" class="num">Raw rows</th><th scope="col" class="num">Added</th><th scope="col" class="num">Merged as duplicates</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Priyom</th><td class="num">2,832</td><td class="num">2,832</td><td class="num">—</td></tr>
+              <tr><th scope="row">Supplemental (ENIGMA 2000 / N&amp;O)</th><td class="num">86</td><td class="num">35</td><td class="num">51</td></tr>
+              <tr><th scope="row">Recent (Telegram / Reddit / press)</th><td class="num">143</td><td class="num">103 voice</td><td class="num">22 voice</td></tr>
+              <tr><th scope="row">Total</th><td class="num">{{ split_total|num }}</td><td class="num">{{ counts.messages|num }} messages</td><td class="num">{{ counts.merged }} duplicates</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aside-note">The {{ split_total|num }} source rows become {{ counts.messages|num }} merged messages; {{ counts.merged }} records carry a <span class="mono">MERGED SOURCE</span> note. The 18 recent non-voice rows are not messages — they become observations.</p>
+
+        <p>The observation total reconciles as {{ counts.messages|num }} message rows + {{ counts.stationEvents }} station events + 18 recent events − 11 station-event rows suppressed as prose copies of already-listed messages = <strong>{{ counts.observations|num }}</strong>.</p>
+        <p>Two one-off reconciliations are applied by hand and documented in the <a href="{{ base }}data/">data notes</a>: the 2001-11-03 open-microphone incident (logged by Priyom as a <span class="mono">phone call</span> and by ENIGMA 2000 as an accidental open microphone) is a single row; the single 2006 event (FELAK) is logged twice with conflicting OCR digits, Priyom primary and the variant in <span class="mono">notes</span>.</p>
+      </section>
+
+      <section id="certainty" aria-labelledby="certainty-title">
+        <p class="label">04 · Labels</p>
+        <h2 id="certainty-title">Certainty</h2>
+        <p>Every message carries one of three labels. They describe how many independent monitors logged the transmission — not how likely it is that the transcript is meaningful.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Certainty labels, row counts and meaning</caption>
+            <thead><tr><th scope="col">Value</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Share</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">confirmed</th><td class="num">{{ counts.confirmed }}</td><td class="num">4.0%</td><td>Multiple independent monitors logged the transmission.</td></tr>
+              <tr><th scope="row">reported</th><td class="num">{{ counts.reported|num }}</td><td class="num">93.2%</td><td>A single monitoring source logged it.</td></tr>
+              <tr><th scope="row">unverified</th><td class="num">{{ counts.unverified }}</td><td class="num">2.9%</td><td>A single or community claim that could not be cross-checked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--alert">
+          <span class="callout__label">What confirmed does not mean</span>
+          <p><span class="mono">confirmed</span> never means government confirmation. There is none. It means two or more independent hobbyist sources agree on the transmission.</p>
+        </div>
+      </section>
+
+      <section id="search" aria-labelledby="search-title">
+        <p class="label">05 · Query grammar</p>
+        <h2 id="search-title">Search</h2>
+        <p>One box, one grammar. Every text query — word, phrase, date or field — goes in the same field. Filters narrow; the box describes. Every query is also a URL, so a result set can be linked and cited.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Search syntax supported by the archive</caption>
+            <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="mono">word</th><td>Matches transcript, notes, callsign, translation, record ID and date</td><td class="mono">bromal</td></tr>
+              <tr><th scope="row" class="mono">word word</th><td>All terms must match, in any order</td><td class="mono">NZhTI 2026</td></tr>
+              <tr><th scope="row" class="mono">"exact phrase"</th><td>Exact adjacent phrase after folding</td><td class="mono">"open microphone"</td></tr>
+              <tr><th scope="row" class="mono">2024-12-11</th><td>Exact date; a bare date is recognised without a prefix</td><td class="mono">2024-12-11</td></tr>
+              <tr><th scope="row" class="mono">2024-12</th><td>Month</td><td class="mono">2024-12</td></tr>
+              <tr><th scope="row" class="mono">era:MDZhB</th><td>One callsign group</td><td class="mono">era:MDZhB</td></tr>
+              <tr><th scope="row" class="mono">type:test</th><td>One message type</td><td class="mono">type:test</td></tr>
+              <tr><th scope="row" class="mono">conf:confirmed</th><td>One certainty level</td><td class="mono">conf:unverified</td></tr>
+              <tr><th scope="row" class="mono">cw:BROMAL</th><td>Exact code word, including its variants</td><td class="mono">cw:ПТИЧКА</td></tr>
+              <tr><th scope="row" class="mono">бромал</th><td>Folds to <span class="mono">bromal</span> and finds both scripts</td><td class="mono">бромал</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Folding</h3>
+        <p>Lowercase, Cyrillic transliterated, diacritics stripped, punctuation collapsed to a single space. <span class="mono">ПТИЧКА</span>, <span class="mono">ptichka</span> and <span class="mono">Ptichka</span> are one token; <span class="mono">Ya - UZB-76</span> folds to <span class="mono">ya uzb 76</span>.</p>
+        <h3>What is not supported</h3>
+        <p><span class="mono">OR</span>, wildcards and <span class="mono">-exclusion</span>. Every one of these has a filter that expresses it exactly, and ambiguous query parsing is the failure mode this archive already had. Results are chronological, not relevance-ranked: 3,000 short transcripts do not support a meaningful score, and readers verify by date.</p>
+        <p><a href="{{ base }}archive/">Try the grammar in the archive {{ arrow() }}</a></p>
+      </section>
+
+      <section id="coverage" aria-labelledby="coverage-title">
+        <p class="label">06 · Gaps</p>
+        <h2 id="coverage-title">Coverage gaps</h2>
+        <ul>
+          <li><strong>1976–1993:</strong> no observation rows. The station is documented from the 1970s, but the structured record starts with 1994 station events.</li>
+          <li><strong>1994–1996:</strong> four station events (harmonics, off-frequency broadcasts). No voice messages.</li>
+          <li><strong>{{ missing_years|join(", ") }}:</strong> no messages. These are source gaps, not proof of silence.</li>
+          <li><strong>2006:</strong> one message after de-duplication (2006-02-21, FELAK). ENIGMA 2000 coverage for 2004–2005 and 2007–2008 is absent from the supplemental layer.</li>
+          <li><strong>2013 (43 messages), 2018 (77), 2022 (82):</strong> pronounced dips against neighbouring years. Priyom's monthly pages exist for these months but carry few entries; it is not established whether traffic genuinely fell or logging did.</li>
+          <li><strong>2025–2026:</strong> Priyom has no pages after December 2024. The archive holds {{ y2025.messages if y2025 else 24 }} rows for 2025 and {{ y2026.messages if y2026 else 68 }} for 2026, against 357 messages logged in 2025 (RTVI: 346) and 364 dated posts in 2026. <strong>These are selected rows, not station totals.</strong></li>
+        </ul>
+        <p class="aside-note">Blank fields are part of the record too: 14 messages have no transcript, 3 have no time, 2 have no frequency, 6 have no notes. A blank time means the source gave none — it does not mean midnight.</p>
+      </section>
+
+      <section id="conflicts" aria-labelledby="conflicts-title">
+        <p class="label">07 · Disagreements</p>
+        <h2 id="conflicts-title">Known conflicts</h2>
+        <p>These are left visible rather than smoothed over. Where two sources disagree, the primary reading is in the <span class="mono">transcript</span> column and the other is in <span class="mono">notes</span>.</p>
+
+        <h3>Timezone offsets</h3>
+        <p>Some source logs carry a consistent offset from UTC. The 2003 Numbers &amp; Oddities rows run about three hours ahead of the Priyom rows for the same transmissions (for example 2003-02-07: Priyom 06:03, N&amp;O 09:03). One 2010 row is about four hours off. The merge keeps the primary time and records the other in <span class="mono">notes</span>. The first well-documented message is the best-known case: 21:00 UTC in ENIGMA 2000 #8 (Jan Michalski's log); 21:58 in the surviving recording and Priyom's primer. The date is given as 24 December by most sources and 25 December by Mystery Signals. Both readings are published.</p>
+
+        <h3>Callsign transition dates</h3>
+        <p>The era boundaries are conventional, not observed switches. A ZhUOZ message was logged on 2015-12-15, thirteen days before the 2015-12-28 change; Priyom says ANVF began in “early 2019” while Wikipedia gives 2019-03-01; the NZhTI change is dated 2020-12-30 but the first NZhTI message in this archive is 2021-01-07. Two ZhUOZ rows — 2019-03-06 (<span class="mono">UVB-1694</span>) and 2019-03-13 (<span class="mono">UVB-1709</span>) — postdate the ANVF start; the source logged them as ZhUOZ, and they are kept as logged. <span class="mono">callsign_group</span> records what the source actually logged, and a few transition rows straddle a boundary.</p>
+
+        <h3>1976 versus 1997 for the first voice message</h3>
+        <p>German Wikipedia cites a 1976-08-02 recording of <span class="mono">66 65 23 45 POYaRAF 02 17 45 17</span>. English Wikipedia and Priyom treat 1997-12-24 as the first well-documented voice message. This archive follows the 1997 date for its message series and records the 1976 claim as disputed in the chronology; it is not counted as a row.</p>
+
+        <h3>Site uncertainty</h3>
+        <p>Povarovo is the only site with physical evidence (urban explorers entered the abandoned compound in 2011 and recovered logs and equipment). Kerro Massiv and Naro-Fominsk rest on monitor triangulation and site reporting. Ozhigovo is an unverified proximity claim with no site report in the sources reviewed. No site is officially confirmed, and the schematic is four coordinates, no basemap.</p>
+
+        <h3>Marker rate</h3>
+        <p>The historic figure is “about 25 tones per minute” (21–34/min). A detailed measurement of a 27 October 2026 capture found a period of about 3.38 s, roughly 17.75 tones/min, consistent with a ~1.2 s tone plus a ~2.2 s pause. Both figures are in <span class="mono">signals.csv</span>; the discrepancy is not resolved.</p>
+
+        <h3>Largest single day</h3>
+        <p>Press and the VK monitoring group described 2024-12-11 as the station's most verbose broadcast (24 messages, which the archive confirms). The archive does not treat “in its history” as established: the same log records 27 messages on 2024-09-18 (<span class="mono">UVB-2749</span>–<span class="mono">UVB-2775</span>), and 2022-01-19 and 2026-08-27 have 25 each. The Data page reports the computed counts; the chronology states the qualification.</p>
+      </section>
+
+      <section id="verification" aria-labelledby="verification-title">
+        <p class="label">08 · Checks</p>
+        <h2 id="verification-title">Verification procedure</h2>
+        <p>The build checks what it can check about itself:</p>
+        <ol>
+          <li>Every CSV exists, has the expected header and a plausible row count.</li>
+          <li>Message IDs are unique, sequential and gap-free (<span class="mono">UVB-0001</span> … <span class="mono">UVB-2970</span>).</li>
+          <li>No <span class="mono">source_url</span> is blank; every date parses as ISO <span class="mono">YYYY-MM-DD</span>; times are <span class="mono">HH:MM</span> or blank.</li>
+          <li>Every generated page has a unique <span class="mono">&lt;title&gt;</span>, exactly one <span class="mono">&lt;h1&gt;</span>, a self-referencing canonical URL and a meta description.</li>
+          <li>Every internal link and local asset resolves at build time.</li>
+          <li>No page requests an external script, stylesheet, font or image; fonts are self-hosted.</li>
+          <li>UTF-8 output with LF newlines, no BOM.</li>
+          <li><span class="mono">python tools/v2/build.py --check</span> renders in memory and compares bytes: the same inputs must produce the same output.</li>
+        </ol>
+        <p><a href="{{ base }}about/verification/">The verification page lists the checks and their limits {{ arrow() }}</a></p>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <p class="label">09 · Rebuild</p>
+        <h2 id="reproduce-title">Reproducing the site</h2>
+        <p>The site is a static build from the committed CSVs. Python 3.10+ with Jinja2; no Node, no network access, no external services.</p>
+        <pre class="code-block"><code>python -m pip install -r tools/requirements.txt
+python tools/v2/build.py           # render pages, data, CSS, sitemap
+python tools/v2/build.py --check   # compare bytes, write nothing
+python -m http.server 8000         # inspect the result locally</code></pre>
+        <p>The build never writes to <span class="mono">data/</span>. The merge that produced the master CSVs is frozen: the outputs are committed and compared byte-for-byte, and a build step that rewrote them would defeat that comparison. The same rule applies to the prose: pages are rendered from the templates and the committed data, not from a live source.</p>
+        <p class="aside-note">The build reads <span class="mono">data/*.csv</span>, <span class="mono">tools/v2/templates/</span> and <span class="mono">tools/site_config.json</span>. It writes UTF-8 with LF newlines and never reads the clock — the build date is a configuration value, so two runs on different days produce identical bytes.</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

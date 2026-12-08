@@ -1,0 +1,6 @@
+{% macro scripts(list, base, build_id) -%}
+{% for item in list %}
+<script defer src="{{ base }}assets/v2/{{ item }}?v={{ build_id }}"></script>
+{% endfor %}
+{%- endmacro %}
+{{ scripts(page.scripts, base, build_id) }}

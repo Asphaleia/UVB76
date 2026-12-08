@@ -1,0 +1,35 @@
+/* Motion: one entrance, for the chart only. Everything else is state feedback. */
+
+@layer motion {
+  @keyframes chart-draw {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  .chart-bar {
+    animation: chart-draw var(--dur-3) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 6ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .chart-bar {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
+  @media print {
+    .chart-bar { animation: none !important; transform: none !important; }
+  }
+}

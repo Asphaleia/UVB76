@@ -1,0 +1,66 @@
+{% from "partials/macros.html" import search_icon with context %}
+<div class="rx" role="region" aria-label="Station status">
+  <div class="rx__inner">
+    <div class="rx__left">
+      <span class="rx__led{% if stats.quiet %} rx__led--off{% endif %}" aria-hidden="true"></span>
+      <span class="rx__freq">4625.0 kHz</span>
+      <span class="rx__sep" aria-hidden="true"></span>
+      <span class="rx__mode">USB</span>
+      <span class="rx__sep rx__sep--band" aria-hidden="true"></span>
+      <span class="rx__band">64.8 m</span>
+    </div>
+    <div class="rx__right">
+      <span class="rx__last"><span class="rx__key">Last log</span> {{ stats.last_log_display }}</span>
+      <span class="rx__sep" aria-hidden="true"></span>
+      <span class="rx__now"><span class="rx__key">Now</span> <time class="rx__clock" data-utc-clock aria-label="Current time, UTC" datetime="">UTC</time></span>
+      <span class="rx__status{% if stats.quiet %} rx__status--quiet{% endif %}">{{ stats.status }}</span>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="{{ base }}" aria-label="UVB-76 Archive, home">
+      <span class="brand__name">UVB-76</span>
+      <span class="brand__sub">The Buzzer Archive</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {% for item in nav %}
+      <a href="{{ base }}{{ item.href }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+      <a class="nav__ext" href="{{ config.repo_url }}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+    </nav>
+
+    <div class="masthead__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+        <span class="theme-toggle__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor"/></svg>
+        </span>
+        <span class="theme-toggle__label" data-theme-label>Light</span>
+      </button>
+
+      <a class="search-trigger" href="{% if page.id == 'home' %}#search{% else %}{{ base }}archive/{% endif %}" aria-label="Search the archive">
+        {{ search_icon() }}
+        <span class="search-trigger__text">Search the archive</span>
+        <kbd class="search-trigger__key" aria-hidden="true">/</kbd>
+      </a>
+
+      <details class="nav-mobile" data-nav>
+        <summary class="nav-mobile__btn">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="nav-mobile__label">Menu</span>
+        </summary>
+        <nav class="nav-mobile__panel" aria-label="Mobile">
+          <a href="{{ base }}archive/"{% if page.nav == 'archive' %} aria-current="page"{% endif %}>Archive</a>
+          <a href="{{ base }}station/"{% if page.nav == 'station' %} aria-current="page"{% endif %}>Station</a>
+          <a href="{{ base }}sites/"{% if page.nav == 'sites' %} aria-current="page"{% endif %}>Sites</a>
+          <a href="{{ base }}signals/"{% if page.nav == 'signals' %} aria-current="page"{% endif %}>Signals</a>
+          <a href="{{ base }}data/"{% if page.nav == 'data' %} aria-current="page"{% endif %}>Data</a>
+          <a href="{{ base }}about/"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
+          <a class="nav-mobile__ext" href="{{ config.repo_url }}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

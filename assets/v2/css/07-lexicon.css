@@ -1,0 +1,977 @@
+/* Code-word lexicon: controls, letter index, 100-row table, mobile cards,
+   drawer and the no-JS static list. Paper, ink and one red pen. */
+
+@layer pages {
+  .lexicon {
+    scroll-margin-top: 96px;
+  }
+
+  /* Controls ------------------------------------------------------------ */
+  .lexicon__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: var(--s-5);
+    align-items: start;
+    margin-bottom: var(--s-5);
+  }
+
+  .lexicon__search > .label,
+  .lexicon__sort > .label {
+    display: block;
+    margin-bottom: var(--s-2);
+  }
+
+  .lexicon__searchbar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 56px;
+    padding: 5px 6px 5px 14px;
+    border: var(--b-field);
+    border-radius: var(--r-control);
+    background: var(--paper-raised);
+    transition: border-color var(--dur-1) var(--ease-out);
+  }
+
+  .lexicon__searchbar:focus-within {
+    border-color: var(--ink);
+    outline: 2px solid var(--red);
+    outline-offset: 0;
+  }
+
+  .lexicon__searchicon {
+    display: inline-flex;
+    flex: none;
+    color: var(--ink-3);
+  }
+
+  .lexicon__input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 18px;
+    outline: none;
+  }
+
+  .lexicon__input::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+
+  .lexicon__submit {
+    flex: none;
+    min-width: 92px;
+    height: 44px;
+  }
+
+  .lexicon__hint {
+    max-width: 72ch;
+    margin: var(--s-2) 0 0;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .lexicon__sort {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lexicon__select {
+    width: 100%;
+    height: 56px;
+    padding: 0 10px;
+    border: var(--b-field);
+    border-radius: var(--r-control);
+    background: var(--paper-raised);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 14px;
+  }
+
+  /* A–Z / А–Я index ------------------------------------------------------ */
+  .lexicon__index {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-3) 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--s-5);
+  }
+
+  .lexicon__indexgroup {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+
+  .lexicon__indexlabel {
+    flex: 0 0 42px;
+    margin: 0;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: .14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lexicon__letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .lexicon__letter {
+    min-width: 30px;
+    height: 34px;
+    padding: 0 5px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 34px;
+    text-align: center;
+    transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+  }
+
+  .lexicon__letter:hover:not(:disabled) {
+    background: var(--red-wash);
+    color: var(--red);
+  }
+
+  .lexicon__letter[aria-pressed="true"] {
+    color: var(--red);
+    box-shadow: inset 0 -2px 0 var(--red);
+  }
+
+  .lexicon__letter:disabled {
+    color: var(--rule-strong);
+    cursor: default;
+  }
+
+  /* Count and result range ---------------------------------------------- */
+  .lexicon__count {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  .lexicon__range {
+    min-height: 20px;
+    margin: var(--s-1) 0 var(--s-4);
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .lexicon__range:empty {
+    margin-bottom: 0;
+  }
+
+  /* Table ---------------------------------------------------------------- */
+  .lexicon:not(.is-ready) .lexicon__app,
+  .lexicon:not(.is-ready) .lexicon__sort,
+  .lexicon:not(.is-ready) .lexicon__index {
+    display: none;
+  }
+
+  .lexicon.is-ready .lexicon__fallback,
+  .lexicon__fallback[hidden],
+  .lexicon__pager[hidden],
+  .lexicon__empty[hidden],
+  .lexicon-drawer[hidden] {
+    display: none;
+  }
+
+  .lexicon__tablewrap {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lexicon-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .lexicon-table th:nth-child(1) { width: 27%; }
+  .lexicon-table th:nth-child(2) { width: 9%; }
+  .lexicon-table th:nth-child(3) { width: 7%; }
+  .lexicon-table th:nth-child(4) { width: 11%; }
+  .lexicon-table th:nth-child(5) { width: 11%; }
+  .lexicon-table th:nth-child(6) { width: 35%; }
+
+  .lexicon-table thead th {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .lexicon-table thead th:first-child {
+    padding-left: 16px;
+  }
+
+  .lexicon-table thead th.lexicon-num {
+    text-align: right;
+  }
+
+  .lexicon-table tbody th,
+  .lexicon-table tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .lexicon-table tbody td.lexicon-num {
+    text-align: right;
+  }
+
+  .lexicon-table tbody th:first-child {
+    padding-left: 16px;
+  }
+
+  .lexicon-table tbody tr {
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-out);
+  }
+
+  .lexicon-table tbody tr:hover {
+    background: var(--paper-raised);
+  }
+
+  .lexicon-table tbody tr:hover th:first-child {
+    box-shadow: inset 2px 0 0 var(--red);
+  }
+
+  .lexicon-table tbody tr.is-selected {
+    background: var(--red-wash);
+  }
+
+  .lexicon-table tbody tr.is-selected th:first-child {
+    box-shadow: inset 2px 0 0 var(--red);
+  }
+
+  .lexicon-table tbody th {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .lexicon-word {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .lexicon-word:hover {
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .lexicon-variants {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+  }
+
+  .lexicon__note .note__label {
+    font-size: 11px;
+  }
+
+  .lexicon-script {
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .lexicon-num {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .lexicon-date {
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .lexicon-example-cell {
+    overflow: hidden;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Pagination ---------------------------------------------------------- */
+  .lexicon__pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+  }
+
+  .lexicon__pagebtn {
+    min-width: 120px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--r-control);
+    background: var(--paper-raised);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+  }
+
+  .lexicon__pagebtn:hover:not(:disabled) {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .lexicon__pagebtn:disabled {
+    border-color: var(--rule);
+    color: var(--rule-strong);
+    cursor: default;
+  }
+
+  .lexicon__pageinfo {
+    margin: 0;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  /* Empty state --------------------------------------------------------- */
+  .lexicon__empty {
+    max-width: 62ch;
+    padding: var(--s-7) 0 var(--s-5);
+  }
+
+  .lexicon__empty-title {
+    margin: 0 0 var(--s-2);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .lexicon__empty-note {
+    margin: 0 0 var(--s-3);
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .lexicon__empty-try {
+    margin: 0 0 var(--s-5);
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .lexicon__suggestion {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--red);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .lexicon__suggestion:hover {
+    color: var(--red-deep);
+  }
+
+  .lexicon__clear {
+    margin-top: var(--s-2);
+  }
+
+  /* Static no-JS list --------------------------------------------------- */
+  .lexicon__fallback .section__head {
+    margin-bottom: var(--s-4);
+  }
+
+  .lexicon-fallback__word {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .lexicon-fallback__word:hover {
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* Drawer -------------------------------------------------------------- */
+  .lexicon-lock,
+  .lexicon-lock body {
+    overflow: hidden;
+  }
+
+  .lexicon-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    overflow: hidden;
+  }
+
+  .lexicon-drawer__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(21, 24, 22, .28);
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .lexicon-drawer.is-open .lexicon-drawer__scrim {
+    opacity: 1;
+  }
+
+  .lexicon-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(520px, 100%);
+    border-left: 1px solid var(--rule-strong);
+    background: var(--paper-raised);
+    box-shadow: var(--shadow-drawer);
+    outline: none;
+    transform: translateX(100%);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .lexicon-drawer.is-open .lexicon-drawer__panel {
+    transform: translateX(0);
+  }
+
+  .lexicon-drawer__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 56px;
+    padding: 0 20px 0 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lexicon-drawer__kicker {
+    margin: 0;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .lexicon-drawer__close {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-control);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .lexicon-drawer__close:hover {
+    border-color: var(--ink);
+    color: var(--red);
+  }
+
+  .lexicon-drawer__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--s-5) 28px calc(var(--s-7) + env(safe-area-inset-bottom));
+  }
+
+  .lexicon-drawer__word {
+    margin: var(--s-2) 0 var(--s-1);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    outline: none;
+  }
+
+  .lexicon-drawer__sub {
+    margin: 0 0 var(--s-5);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .lexicon-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--s-5);
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .lexicon-facts__row {
+    display: grid;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lexicon-facts dt {
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lexicon-facts dd {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .lexicon-drawer__section {
+    margin-top: var(--s-5);
+  }
+
+  .lexicon-drawer__label {
+    margin: 0 0 10px;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .lexicon-variants-list {
+    margin: 0;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .lexicon-variant {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--red);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(169, 54, 42, .4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .lexicon-variant:hover {
+    color: var(--red-deep);
+    text-decoration-color: currentColor;
+  }
+
+  .lexicon-drawer__quiet {
+    margin: 0;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .lexicon-examples {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .lexicon-example {
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lexicon-example__meta {
+    margin: 0 0 var(--s-1);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  .lexicon-example__id {
+    color: var(--red);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .lexicon-example__id:hover {
+    color: var(--red-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .lexicon-example__text {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .lexicon-example--empty {
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .lexicon-example__note {
+    margin: 10px 0 0;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .lexicon-drawer__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .lexicon-source {
+    margin: 0;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .lexicon-source .label {
+    margin-right: var(--s-2);
+  }
+
+  .lexicon-permalink {
+    font-size: 13px;
+  }
+
+  /* Responsive ---------------------------------------------------------- */
+  @media (max-width: 900px) {
+    .lexicon__controls {
+      grid-template-columns: 1fr;
+      gap: var(--s-4);
+    }
+
+    .lexicon__sort {
+      max-width: 280px;
+    }
+
+    .lexicon__letter {
+      height: 44px;
+      line-height: 44px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .lexicon__indexgroup {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--s-2);
+    }
+
+    .lexicon__indexlabel {
+      flex-basis: auto;
+    }
+
+    .lexicon__letters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .lexicon__letters::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .lexicon__letter {
+      flex: 0 0 44px;
+      min-width: 44px;
+      height: 44px;
+      line-height: 44px;
+    }
+
+    .lexicon__index::after {
+      content: "Swipe the letter rows for the rest of the alphabet.";
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-3);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .lexicon__sort {
+      max-width: none;
+    }
+
+    .lexicon-table thead {
+      display: none;
+    }
+
+    .lexicon-table,
+    .lexicon-table tbody {
+      display: block;
+      width: 100%;
+    }
+
+    .lexicon-table tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 10px;
+      padding: var(--s-4) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lexicon-table tbody tr:hover,
+    .lexicon-table tbody tr.is-selected {
+      background: transparent;
+    }
+
+    .lexicon-table tbody tr:hover th:first-child,
+    .lexicon-table tbody tr.is-selected th:first-child {
+      box-shadow: none;
+    }
+
+    .lexicon-table tbody th,
+    .lexicon-table tbody td {
+      display: block;
+      width: auto;
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+
+    .lexicon-table tbody th:first-child {
+      padding-left: 0;
+    }
+
+    .lexicon-table tbody th {
+      flex: 1 1 60%;
+      font-size: 17px;
+    }
+
+    .lexicon-table tbody td[data-col="uses"] {
+      order: 1;
+      margin-left: auto;
+      font-size: 13px;
+    }
+
+    .lexicon-table tbody td[data-col="uses"]::before {
+      content: "Uses ";
+      color: var(--ink-3);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .lexicon-table tbody td[data-col="script"] {
+      order: 2;
+      flex-basis: 100%;
+    }
+
+    .lexicon-table tbody td[data-col="first"],
+    .lexicon-table tbody td[data-col="last"] {
+      order: 3;
+      font-size: 12px;
+    }
+
+    .lexicon-table tbody td[data-col="first"]::before {
+      content: "First ";
+      color: var(--ink-3);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .lexicon-table tbody td[data-col="last"]::before {
+      content: "Last ";
+      color: var(--ink-3);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .lexicon-table tbody td[data-col="example"] {
+      order: 4;
+      flex-basis: 100%;
+      margin-top: var(--s-1);
+      overflow: hidden;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .lexicon-word {
+      font-size: 17px;
+    }
+
+    .lexicon__pager {
+      flex-wrap: wrap;
+    }
+
+    .lexicon__pageinfo {
+      order: -1;
+      flex-basis: 100%;
+      text-align: center;
+    }
+
+    .lexicon__pagebtn {
+      flex: 1 1 40%;
+    }
+
+    .lexicon-drawer__panel {
+      width: 100%;
+      border-left: 0;
+    }
+
+    .lexicon-drawer__head {
+      padding-left: 20px;
+    }
+
+    .lexicon-drawer__body {
+      padding: 20px 20px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .lexicon-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .lexicon__searchbar {
+      flex-wrap: wrap;
+      padding: 6px 6px 6px 12px;
+    }
+
+    .lexicon__input {
+      flex-basis: calc(100% - 40px);
+    }
+
+    .lexicon__submit {
+      width: 100%;
+    }
+
+    .lexicon__letter {
+      min-width: 34px;
+    }
+  }
+
+  @media print {
+    .lexicon__controls,
+    .lexicon__index,
+    .lexicon__pager,
+    .lexicon-drawer {
+      display: none !important;
+    }
+  }
+}

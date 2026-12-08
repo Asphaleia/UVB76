@@ -1,0 +1,98 @@
+# UVB-76 Archive
+
+> A sourced, de-duplicated archive of the Russian military HF station on 4625 kHz, known in the West
+> as UVB-76 and "The Buzzer". It holds 2,970 archived messages (1997-12-24 to 2026-12-03; not a
+> complete station log), 3,067 timeline observations (from 1994-05-06), 2,181 spoken code words and
+> 34 signal types. Compiled from published monitoring logs and a sourced history.
+>
+> Not an official record: no Russian government source has confirmed the station's purpose, callsign
+> structure or transmitter sites. Every row carries a source URL. Data and original prose are
+> CC BY-NC-SA 4.0; build code is MIT.
+
+## Pages
+
+### Orientation and the message log
+
+- [Home](https://asphaleia.github.io/UVB76/): orientation, current station status, the latest six messages, archive holdings and the four doors into the record.
+- [Archive](https://asphaleia.github.io/UVB76/archive/): the message log — 2,970 messages, per-year counts, search and browse entry points. Every row has UTC time, callsign era, transcript, translation, confidence and source.
+- [Code words](https://asphaleia.github.io/UVB76/archive/code-words/): all 2,181 distinct code words in Cyrillic and Latin, with occurrence counts, first and last transmission and example messages. 1,496 words (69%) appear exactly once.
+- [UVB-76 messages from 1997](https://asphaleia.github.io/UVB76/archive/1997/): the single logged 1997 message, 24 December 1997 — `18008 BROMAL 7427 9914`, callsign UZB-76.
+- [UVB-76 messages from 1999](https://asphaleia.github.io/UVB76/archive/1999/): 1 message.
+- [UVB-76 messages from 2000](https://asphaleia.github.io/UVB76/archive/2000/): 3 messages.
+- [UVB-76 messages from 2001](https://asphaleia.github.io/UVB76/archive/2001/): 1 message — the 3 November 2001 open-microphone transmission.
+- [UVB-76 messages from 2002](https://asphaleia.github.io/UVB76/archive/2002/): 4 messages.
+- [UVB-76 messages from 2003](https://asphaleia.github.io/UVB76/archive/2003/): 19 messages.
+- [UVB-76 messages from 2006](https://asphaleia.github.io/UVB76/archive/2006/): 1 message.
+- [UVB-76 messages from 2009](https://asphaleia.github.io/UVB76/archive/2009/): 2 messages.
+- [UVB-76 messages from 2010](https://asphaleia.github.io/UVB76/archive/2010/): 115 messages; the MDZhB callsign change on 7 September 2010.
+- [UVB-76 messages from 2011](https://asphaleia.github.io/UVB76/archive/2011/): 223 messages.
+- [UVB-76 messages from 2012](https://asphaleia.github.io/UVB76/archive/2012/): 147 messages.
+- [UVB-76 messages from 2013](https://asphaleia.github.io/UVB76/archive/2013/): 43 messages, including the 25 January Komanda.
+- [UVB-76 messages from 2014](https://asphaleia.github.io/UVB76/archive/2014/): 203 messages.
+- [UVB-76 messages from 2015](https://asphaleia.github.io/UVB76/archive/2015/): 344 messages, the busiest year; the ZhUOZ change on 28 December 2015.
+- [UVB-76 messages from 2016](https://asphaleia.github.io/UVB76/archive/2016/): 270 messages.
+- [UVB-76 messages from 2017](https://asphaleia.github.io/UVB76/archive/2017/): 167 messages.
+- [UVB-76 messages from 2018](https://asphaleia.github.io/UVB76/archive/2018/): 77 messages — a quiet year, stated as such.
+- [UVB-76 messages from 2019](https://asphaleia.github.io/UVB76/archive/2019/): 260 messages; the ANVF change on 1 March 2019.
+- [UVB-76 messages from 2020](https://asphaleia.github.io/UVB76/archive/2020/): 92 messages; the NZhTI change on 30 December 2020.
+- [UVB-76 messages from 2021](https://asphaleia.github.io/UVB76/archive/2021/): 271 messages.
+- [UVB-76 messages from 2022](https://asphaleia.github.io/UVB76/archive/2022/): 82 messages, including January pirate jamming.
+- [UVB-76 messages from 2023](https://asphaleia.github.io/UVB76/archive/2023/): 234 messages.
+- [UVB-76 messages from 2024](https://asphaleia.github.io/UVB76/archive/2024/): 318 messages, including the 24-message day of 11 December 2024.
+- [UVB-76 messages from 2025](https://asphaleia.github.io/UVB76/archive/2025/): 24 archived messages against the roughly 357 transmissions reported for 2025 by Russian press. The page states the gap.
+- [UVB-76 messages from 2026](https://asphaleia.github.io/UVB76/archive/2026/): 68 messages to 3 December 2026, including the 14 March 2026 marker change.
+
+### Station, transmitter sites and signals
+
+- [The station](https://asphaleia.github.io/UVB76/station/): identity, names, frequency and modes, callsign eras, chronology, purpose theories and what remains unknown.
+- [Transmitter sites](https://asphaleia.github.io/UVB76/sites/): the four named sites, the evidence scale and what each claim rests on. Povarovo is the only one with physical evidence; none is officially confirmed.
+- [Signals](https://asphaleia.github.io/UVB76/signals/): 34 signal types in seven families — marker variants, Monolith and Uzor voice, Komanda, faults, pirates, harmonics and related-station traffic.
+
+### Data and method
+
+- [Data](https://asphaleia.github.io/UVB76/data/): the eight CSV datasets, row counts, column dictionary, per-year counts, licence, citation and Schema.org Dataset metadata.
+- [About this archive](https://asphaleia.github.io/UVB76/about/): who maintains it, what it is and is not, licensing, corrections and citation.
+- [Methodology](https://asphaleia.github.io/UVB76/about/methodology/): harvest, merge and de-duplication rules, confidence definitions, coverage gaps and known conflicts.
+- [Sources](https://asphaleia.github.io/UVB76/about/sources/): the bibliography grouped by source family, with what each supplied and a reliability caveat.
+- [Verification](https://asphaleia.github.io/UVB76/about/verification/): the automated build checks, their limits, and how to reproduce the build.
+- [Questions](https://asphaleia.github.io/UVB76/about/faq/): direct answers on Dead Hand claims, decodability, 4625 kHz, callsigns and transmitter sites, each linked to its evidence.
+- [Glossary](https://asphaleia.github.io/UVB76/about/glossary/): marker, Monolith, Uzor, Komanda, side callsign, channel separation and the rest of the monitoring vocabulary.
+
+## Data files
+
+- [voice_messages_all.csv](https://asphaleia.github.io/UVB76/data/voice_messages_all.csv): 2,970 rows. Columns: message_id, date, time_utc, callsign, callsign_group, station_role, frequency_khz, transcript, transcript_lang, translation_en, message_type, confidence, source_url, source_layer, notes.
+- [observations_all.csv](https://asphaleia.github.io/UVB76/data/observations_all.csv): 3,067 rows. Columns: obs_id, date, time_utc, kind, callsign_group, transcript_or_event, frequency_khz, confidence, source_url, source_layer, notes.
+- [code_words.csv](https://asphaleia.github.io/UVB76/data/code_words.csv): 2,181 rows. Columns: word, script, occurrences, first_date, last_date, example_transcript, example_source_url, variants.
+- [signals.csv](https://asphaleia.github.io/UVB76/data/signals.csv): 34 rows. Columns: signal_type, description, first_observed, last_observed, example_dates, source_url, confidence.
+- [voice_messages_priyom.csv](https://asphaleia.github.io/UVB76/data/voice_messages_priyom.csv): 2,832 raw Priyom rows.
+- [voice_messages_supplemental.csv](https://asphaleia.github.io/UVB76/data/voice_messages_supplemental.csv): 86 raw ENIGMA 2000 / Numbers & Oddities rows.
+- [voice_messages_recent.csv](https://asphaleia.github.io/UVB76/data/voice_messages_recent.csv): 143 raw 2020–2026 Telegram / Reddit / press rows.
+- [priyom_station_events.csv](https://asphaleia.github.io/UVB76/data/priyom_station_events.csv): 90 station events.
+
+## Machine-readable
+
+- [Atom feed](https://asphaleia.github.io/UVB76/feed.xml): the latest 50 messages, with transcript, translation, confidence, source and a link to the year-page anchor. Updated from the newest logged message, not the build clock.
+- [Sitemap](https://asphaleia.github.io/UVB76/sitemap.xml): the canonical, indexable page URLs with data-derived `lastmod` dates. `404.html` and the legacy stubs are deliberately excluded.
+- [robots.txt](https://asphaleia.github.io/UVB76/robots.txt): `Allow: /` and the sitemap URL. It is advisory only on a GitHub project path; the host-root caveat is documented in the file and in `tools/v2/build.py`.
+
+## Coverage caveats
+
+- The message table is a selected, sourced record, not a station total. Nothing here is decoded.
+- 2025 is thin: 24 archived rows against the roughly 357 transmissions reported by Russian press. Backfill is in progress and the 2025 page says so first.
+- 2026 is a partial year: 68 archived rows against 364 logged posts. The last message is 2026-12-03.
+- The early record (1997–2009) is sparse: 32 messages across eight years. The absence of a row does not mean the station was silent.
+- Observatory coverage starts on 1994-05-06; the 90 station events stop on 2021-11-08.
+- Confidence is `confirmed` (multiple independent monitors), `reported` (one source) or `unverified` (single or community claim). It is never government confirmation.
+- 73 duplicate rows were merged into the master table; every non-duplicate row is preserved.
+
+## Key facts
+
+- Station: Russian military HF channel, 4625.0 kHz, normally USB (J3E). The marker is a short rough buzz repeated every few seconds; live Russian voice messages interrupt it at irregular intervals.
+- Callsign eras: UZB-76 (to 7 Sep 2010), MDZhB (2010-09-07 to 2015-12-28), ZhUOZ (2015-12-28 to 2019-03-01), ANVF (2019-03-01 to 2020-12-30), NZhTI (2020-12-30 onward).
+- "UVB-76" is a Western misreading of UZB-76.
+- The largest single day in this archive is 2024-09-18 with 27 messages (UVB-2749–UVB-2775); 2022-01-19 and 2026-08-27 have 25 each.
+
+## Citation
+
+UVB-76 Archive contributors. *UVB-76 / "The Buzzer" Archive, 1997–2026*. Version 1.0.0.
+https://asphaleia.github.io/UVB76/data/ — CC BY-NC-SA 4.0.

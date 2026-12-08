@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+{% include "partials/head.html" %}
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body data-page="{{ page.id }}" data-base="{{ base }}">
+<a class="skip" href="#main">Skip to main content</a>
+{% include "partials/header.html" %}
+<main id="main" class="page{% if page.main_class %} {{ page.main_class }}{% endif %}">
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+{% include "partials/scripts.html" %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

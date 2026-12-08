@@ -1,0 +1,102 @@
+/* Print: the record, not the interface. Unlayered so it wins. */
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  .rx,
+  .masthead,
+  .footer,
+  .skip,
+  .hero__actions,
+  .search-layout,
+  .section--search,
+  .doors,
+  .band__head .band__caption,
+  .chart-foot,
+  .disclosure,
+  .latest__foot,
+  .link-row,
+  .note,
+  .note-inline,
+  .query,
+  .explorer,
+  .nav-mobile,
+  .search-trigger,
+  .faq__mark,
+  .year-nav {
+    display: none !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+  }
+
+  h1, h2, h3 {
+    color: #000 !important;
+    break-after: avoid;
+  }
+
+  .page-head,
+  .section__inner,
+  .band__inner {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .section,
+  .section--tight {
+    padding-block: 12pt;
+  }
+
+  .chart-svg {
+    max-height: 220pt;
+  }
+
+  .chart-gridline { stroke: #bbb !important; }
+  .chart-baseline { stroke: #000 !important; }
+  .chart-bar { fill: #000 !important; }
+  .chart-era-label, .chart-year, .chart-axis { fill: #333 !important; }
+
+  .data-table {
+    font-size: 9pt;
+  }
+
+  .data-table thead th,
+  .data-table tbody th,
+  .data-table tbody td {
+    border-color: #999 !important;
+  }
+
+  .data-table--records { min-width: 0; }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  .site,
+  .turn,
+  .term,
+  .faq__item {
+    break-inside: avoid;
+  }
+}

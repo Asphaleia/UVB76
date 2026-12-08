@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, search_icon, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "Transmission log",
+  "Archive",
+  "Every voice message logged on 4625 kHz, with its source and a certainty label. Filter by word, era, type or year. Nothing here is decoded.",
+  counts.messages|num ~ " messages · " ~ stats.first ~ " → " ~ stats.last ~ " · " ~ stats.coverage_years ~ " years of coverage with gaps · all times UTC",
+  page.breadcrumbs,
+  base
+) }}
+
+<section class="section section--tight" aria-labelledby="search-archive-title">
+  <div class="section__inner">
+    <div class="explorer" data-explorer>
+      <h2 class="sr-only" id="search-archive-title">Search the archive</h2>
+
+      <form class="ex-query" action="{{ base }}archive/" method="get" role="search" data-explorer-form>
+        <label class="label" for="archive-q">Search the archive</label>
+        <div class="ex-query__row">
+          <span class="ex-query__icon" aria-hidden="true">{{ search_icon() }}</span>
+          <input class="ex-query__input" id="archive-q" name="q" type="search" data-search-input
+                 autocomplete="off" spellcheck="false" enterkeyhint="search"
+                 placeholder='Search word, phrase, date or era:NZhTI'>
+          <button class="ex-query__clear" type="button" data-clear-q aria-label="Clear the search" hidden>×</button>
+          <button class="btn btn--primary ex-query__submit" type="submit">Search</button>
+        </div>
+        <p class="ex-query__help"><span class="ex-query__try">Try:</span>
+          {% for chip in search_chips %}<a href="{{ base }}archive/?q={{ chip.q|urlencode }}">{{ chip.label }}</a>{% if not loop.last %}<span class="ex-query__sep" aria-hidden="true">·</span>{% endif %}{% endfor %}
+        </p>
+        <p class="ex-query__help ex-query__help--quiet">Dates, callsigns and Cyrillic all work. <a href="#search-help">Search help →</a></p>
+      </form>
+
+      <div class="ex-filters" data-filters>
+        <div class="ex-filters__grid">
+          <label class="ex-field">
+            <span class="ex-field__label">Era</span>
+            <select class="ex-select" data-facet="era" aria-label="Filter by era">
+              <option value="" data-label="All eras">All eras ({{ counts.messages|num }})</option>
+              {% for era in eras %}
+              <option value="{{ era.name }}" data-label="{{ era.name }}, {{ era.label }}">{{ era.name }}, {{ era.label }} ({{ era.messages|num }})</option>
+              {% endfor %}
+              <option value="other" data-label="Other">Other ({{ stats.other|num }})</option>
+              <option value="unknown" data-label="Unknown">Unknown ({{ stats.unknown|num }})</option>
+            </select>
+          </label>
+
+          <label class="ex-field">
+            <span class="ex-field__label">Type</span>
+            <select class="ex-select" data-facet="type" aria-label="Filter by message type">
+              <option value="" data-label="All types">All types ({{ counts.messages|num }})</option>
+              <option value="voice" data-label="Voice message" data-count-key="voicemessage">Voice message ({{ counts.voice|num }})</option>
+              <option value="test" data-label="Test" data-count-key="test">Test</option>
+              <option value="command" data-label="Command" data-count-key="command">Command</option>
+              <option value="call-check" data-label="Call check" data-count-key="callcheck">Call check</option>
+              <option value="phone-call" data-label="Phone call" data-count-key="phonecall">Phone call</option>
+            </select>
+          </label>
+
+          <label class="ex-field">
+            <span class="ex-field__label">Certainty</span>
+            <select class="ex-select" data-facet="conf" aria-label="Filter by certainty">
+              <option value="" data-label="Any certainty">Any certainty ({{ counts.messages|num }})</option>
+              <option value="confirmed" data-label="Confirmed">Confirmed ({{ counts.confirmed|num }})</option>
+              <option value="reported" data-label="Reported">Reported ({{ counts.reported|num }})</option>
+              <option value="unverified" data-label="Unverified">Unverified ({{ counts.unverified|num }})</option>
+            </select>
+          </label>
+
+          <label class="ex-field">
+            <span class="ex-field__label">Year</span>
+            <select class="ex-select" data-facet="year" aria-label="Filter by year">
+              <option value="" data-label="All years">All years</option>
+              {% for row in archive_years|reverse %}
+              <option value="{{ row.year }}" data-label="{{ row.year }}" data-count-key="{{ row.year }}">{{ row.year }} ({{ row.messages|num }})</option>
+              {% endfor %}
+              <option value="custom" data-label="Custom range…">Custom range…</option>
+            </select>
+          </label>
+
+          <details class="ex-more" data-more>
+            <summary class="ex-more__summary">More filters <span class="ex-more__count" data-more-count></span></summary>
+            <div class="ex-more__body">
+              <label class="ex-field">
+                <span class="ex-field__label">Source</span>
+                <select class="ex-select" data-facet="layer" aria-label="Filter by source layer">
+                  <option value="" data-label="All sources">All sources ({{ counts.messages|num }})</option>
+                  <option value="priyom" data-label="Priyom logs">Priyom logs</option>
+                  <option value="supplemental" data-label="Supplemental logs">Supplemental logs</option>
+                  <option value="recent" data-label="Telegram, 2023–2026">Telegram, 2023–2026</option>
+                </select>
+              </label>
+
+              <div class="ex-range">
+                <label class="ex-field">
+                  <span class="ex-field__label">From</span>
+                  <input class="ex-input" type="date" data-from min="1997-12-24" max="2026-12-03" aria-label="From date">
+                </label>
+                <label class="ex-field">
+                  <span class="ex-field__label">To</span>
+                  <input class="ex-input" type="date" data-to min="1997-12-24" max="2026-12-03" aria-label="To date">
+                </label>
+              </div>
+
+              <fieldset class="ex-checks">
+                <legend class="ex-field__label">Contains</legend>
+                <label class="ex-check"><input type="checkbox" value="translation" data-has> Has an English translation <span class="ex-check__n mono">({{ counts.translations|num }})</span></label>
+                <label class="ex-check"><input type="checkbox" value="cyrillic" data-has> Cyrillic transcript <span class="ex-check__n mono">({{ counts.cyrillic|num }})</span></label>
+                <label class="ex-check"><input type="checkbox" value="none" data-has> No transcript</label>
+              </fieldset>
+
+              <label class="ex-field">
+                <span class="ex-field__label">Code word</span>
+                <input class="ex-input" type="text" data-cw autocomplete="off" spellcheck="false" placeholder="BROMAL" aria-label="Filter by code word">
+              </label>
+            </div>
+          </details>
+
+          <button class="ex-clear" type="button" data-clear-all hidden>Clear all</button>
+        </div>
+
+        <div class="ex-chips" data-active-filters hidden></div>
+      </div>
+
+      <div class="ex-toolbar">
+        <p class="ex-count" data-count aria-live="polite" role="status"></p>
+        <label class="ex-sort">
+          <span class="ex-sort__label">Sort</span>
+          <select class="ex-select ex-select--sort" data-sort aria-label="Sort results">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="era">Era, then newest</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="ex-results" data-explorer-results aria-busy="false">
+        <p class="ex-error" data-error hidden><strong>Search is unavailable — the index didn’t load.</strong> <a href="{{ base }}archive/">Reload this page</a>, or browse every year as a plain page below.</p>
+
+        <div class="ex-table-wrap">
+          <table class="ex-table" data-records-table>
+            <caption class="sr-only">Search results: date, UTC time, era, transcript, type, certainty and source</caption>
+            <colgroup>
+              <col class="ex-col--date"><col class="ex-col--time"><col class="ex-col--era">
+              <col class="ex-col--text"><col class="ex-col--type"><col class="ex-col--conf"><col class="ex-col--src">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">UTC</th>
+                <th scope="col">Era</th>
+                <th scope="col">Transcript</th>
+                <th scope="col">Type</th>
+                <th scope="col">Certainty</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody data-records></tbody>
+          </table>
+        </div>
+
+        <div class="ex-empty" data-empty hidden>
+          <p class="ex-empty__title">No messages match this search.</p>
+          <p class="ex-empty__diag" data-empty-diag></p>
+          <div class="ex-empty__actions">
+            <button class="btn" type="button" data-empty-years hidden>Search all years</button>
+            <button class="btn btn--primary" type="button" data-clear-all-empty>Clear all filters</button>
+          </div>
+          <p class="ex-empty__lex">Looking for a word? <a href="{{ base }}archive/code-words/">The code-word lexicon lists all {{ counts.codeWords|num }} words →</a></p>
+          <p class="ex-empty__tip" data-empty-tip>Dates work in the search box: 2024-12 or 2024-12-11.</p>
+          <p class="ex-empty__try">Try:
+            <button type="button" data-suggest="BROMAL">BROMAL</button>
+            <button type="button" data-suggest="КРОТОВИСТ">КРОТОВИСТ</button>
+            <button type="button" data-suggest="2024-12">2024-12</button>
+            <button type="button" data-suggest="&quot;open microphone&quot;">&quot;open microphone&quot;</button>
+            <button type="button" data-suggest="era:NZhTI">era:NZhTI</button>
+          </p>
+        </div>
+
+        <nav class="ex-pager" data-pagination aria-label="Result pages"></nav>
+      </div>
+
+      <noscript>
+        <div class="ex-noscript">
+          <p><strong>JavaScript is off.</strong> The six newest messages are below; every year is readable as a plain page.</p>
+          <ol class="ex-noscript__list">
+            {% for m in latest_messages %}
+            <li><a href="{{ base }}archive/?id={{ m.id }}"><span class="mono">{{ m.date }}</span> · {{ m.group }} · {{ m.text }}</a></li>
+            {% endfor %}
+          </ol>
+          <p><a href="#years">Browse every year →</a></p>
+        </div>
+      </noscript>
+
+      <dialog class="record-dialog" id="record-dialog" data-dialog aria-labelledby="record-dialog-title" aria-modal="true">
+        <div class="record-dialog__panel">
+          <header class="record-dialog__head">
+            <p class="record-dialog__kicker" data-dialog-kicker></p>
+            <h2 class="record-dialog__title" id="record-dialog-title" data-dialog-title tabindex="-1"></h2>
+            <button class="record-dialog__close" type="button" data-dialog-close aria-label="Close record">×</button>
+          </header>
+          <div class="record-dialog__body" data-dialog-body></div>
+          <footer class="record-dialog__foot" data-dialog-foot hidden></footer>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="search-help-title">
+  <div class="section__inner">
+    <details class="ex-help" id="search-help">
+      <summary class="ex-help__summary">Search help</summary>
+      <div class="ex-help__body">
+        <h2 class="ex-help__title" id="search-help-title">Search tips</h2>
+        <dl class="ex-help__list">
+          <div><dt>Words</dt><dd><code>bromal 2024</code> — all words must match, in any order.</dd></div>
+          <div><dt>Phrase</dt><dd><code>"open microphone"</code> — exact phrase.</dd></div>
+          <div><dt>Date</dt><dd><code>2024-12-11</code> for a day, <code>2024-12</code> for a month, <code>2024</code> for a year.</dd></div>
+          <div><dt>Field</dt><dd><code>era:MDZhB</code> · <code>type:test</code> · <code>conf:confirmed</code> · <code>layer:priyom</code> · <code>callsign:NZhTI</code> · <code>cw:BROMAL</code></dd></div>
+          <div><dt>Script</dt><dd><code>бромал</code> and <code>bromal</code> are the same search.</dd></div>
+          <div><dt>Order</dt><dd>Results are in date order, not ranked by relevance.</dd></div>
+        </dl>
+        <p class="ex-help__note">Not supported: <code>OR</code>, wildcards, <code>-exclusion</code>, fuzzy matching. Every one of those has a filter that expresses it exactly, and ambiguous query parsing is what this rebuild exists to remove.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section section--tight" id="years" aria-labelledby="years-title">
+  <div class="section__inner">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="label">Browse</p>
+        <h2 id="years-title">By year</h2>
+      </div>
+      <p class="section__aside">{{ archive_years|length }} year pages · no JavaScript required</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table data-table--years">
+        <caption class="sr-only">Archived messages by year</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Messages</th><th scope="col" class="num">Observations</th><th scope="col">Busiest month</th><th scope="col">Range</th></tr></thead>
+        <tbody>
+        {% for row in archive_years %}
+          <tr>
+            <th scope="row"><a href="{{ base }}archive/{{ row.year }}/">{{ row.year }}</a></th>
+            <td class="num">{{ row.messages|num }}</td>
+            <td class="num">{{ row.observations|num }}</td>
+            <td>{% if row.busiest_month %}{{ row.busiest_month }} · {{ row.busiest_month_count }}{% else %}—{% endif %}</td>
+            <td class="mono">{{ row.first }} → {{ row.last }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note-inline">{{ no_message_years|join(", ") }} carry no archived messages. 1994–1996 carry observations only; the first message is {{ stats.first }}. {{ missing_years|join(", ") }} have no rows of any kind.</p>
+
+    <div class="link-row">
+      <a class="text-link" href="{{ base }}archive/code-words/">Code words — {{ counts.codeWords|num }} distinct words {{ arrow() }}</a>
+      <a class="text-link text-link--quiet" href="{{ base }}data/">Download the CSV {{ arrow() }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ asset('data/messages.js') }}"></script>
+<script defer src="{{ asset('js/core/url-state.js') }}"></script>
+<script defer src="{{ asset('js/core/search.js') }}"></script>
+<script defer src="{{ asset('js/components/dialog.js') }}"></script>
+<script defer src="{{ asset('js/components/record.js') }}"></script>
+<script defer src="{{ asset('js/components/explorer.js') }}"></script>
+<script defer src="{{ asset('js/pages/archive.js') }}"></script>
+{% endblock %}

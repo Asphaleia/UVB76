@@ -1,0 +1,49 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__colophon">
+      <a class="footer__brand" href="{{ base }}">UVB-76</a>
+      <p class="footer__desc">An independent monitoring archive of the Russian military station on 4625 kHz. Every message carries a source; nothing here is decoded.</p>
+      <p class="footer__disclaimer">Not affiliated with the Russian Armed Forces or any government.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Archive">
+      <h2 class="footer__head">Archive</h2>
+      <a href="{{ base }}archive/">Messages</a>
+      <a href="{{ base }}archive/code-words/">Code words</a>
+      <a href="{{ base }}archive/#years">Browse by year</a>
+      <a href="{{ base }}#latest">Latest messages</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Station">
+      <h2 class="footer__head">Station</h2>
+      <a href="{{ base }}station/">The station</a>
+      <a href="{{ base }}sites/">Transmitter sites</a>
+      <a href="{{ base }}station/#chronology">Chronology</a>
+      <a href="{{ base }}signals/">Signals</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Reference">
+      <h2 class="footer__head">Reference</h2>
+      <a href="{{ base }}about/methodology/">Methodology</a>
+      <a href="{{ base }}about/sources/">Sources</a>
+      <a href="{{ base }}about/verification/">Verification</a>
+      <a href="{{ base }}about/faq/">Questions</a>
+      <a href="{{ base }}about/glossary/">Glossary</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Project">
+      <h2 class="footer__head">Project</h2>
+      <a href="{{ base }}about/">About this archive</a>
+      <a href="{{ base }}data/">Data</a>
+      <a href="{{ base }}data/#cite">Citation</a>
+      <a href="{{ base }}data/#licence">Licence</a>
+      <a href="{{ base }}feed.xml">Atom feed</a>
+      <a href="{{ config.repo_url }}" target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+    </nav>
+  </div>
+
+  <div class="footer__bottom">
+    <p class="footer__facts">{{ counts.messages|num }} messages · {{ counts.observations|num }} observations · {{ counts.signals }} signals · Last log {{ stats.last_log_display }} · 4625.0 kHz · USB · all times UTC</p>
+    <p class="footer__legal">Independent, non-commercial archive. Data and prose CC BY-NC-SA 4.0 · build code MIT. Last built {{ stats.build_iso }}.</p>
+  </div>
+</footer>

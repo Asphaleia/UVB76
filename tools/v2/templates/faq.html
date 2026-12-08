@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% block main %}
+{% set extra = {
+  "what-is-uvb-76": [
+    "Most of the time it emits a short, rough buzz — a channel marker — and at irregular intervals the buzz stops and a live Russian voice reads coded groups. Listeners call it “The Buzzer”; Russian listeners call it Жужжалка (“the hummer”). No Russian government source has confirmed its purpose."
+  ],
+  "is-uvb-76-the-real-name": [
+    "The earliest published log, ENIGMA 2000 #8, prints UVB-76; later re-listenings by native Russian speakers and Priyom's FAQ render it UZB-76. Priyom's FAQ states that “UVB is a mistake of western, non-Slavic speakers and it always been UZB.” The audio is lost, so both readings remain in the record."
+  ],
+  "what-do-the-callsigns-mean": [
+    "The dates are well documented; the interpretation is not. English Wikipedia treats these as the station's own callsigns. Priyom and German Wikipedia argue they are collective, circular addresses for a group of receiving stations — on that reading, a message beginning “MDZhB MDZhB” is addressed to the MDZhB group, and the Buzzer is the transmitter that carries it. This archive calls them “main collective callsigns” and records what each source logged."
+  ],
+  "is-it-dead-hand": [
+    "The best-supported reading is a district-level military command network carrying pre-formatted orders, with the buzz acting as a channel marker. The 24-hour silence of 5 June 2010 — a doomsday system that stops transmitting — is hard to reconcile with the story. In December 2024 the chair of the State Duma defence committee, Andrei Kartapolov, said the station is not part of Perimeter but has “its own function and a fairly important task”."
+  ],
+  "can-the-messages-be-decoded": [
+    "The format is visible — callsign, a five-digit ID, then code words and digit groups — but nothing in the public record maps the words or numbers to meanings. Claims that a specific word “means” an attack or a mobilisation are press interpretation, not decryption."
+  ],
+  "why-4625-khz": [
+    "It sits between the 80 m and 60 m amateur bands, outside the international broadcast, amateur, maritime, aeronautical and time-signal allocations — a military/utility channel by allocation as well as by practice. At 4.625 MHz, daytime groundwave reaches a few hundred kilometres and nighttime skywave a few thousand, which fits a regional command network rather than a global one. The frequency never changes with season or time of day, unlike The Pip and The Squeaky Wheel."
+  ],
+  "where-is-the-transmitter": [
+    "Povarovo (143rd Communication Hub), northwest of Moscow, is the only site with physical evidence: urban explorers entered the abandoned compound in 2011 and recovered logs and equipment. Kerro Massiv near St Petersburg (60th Hub “Irtysh”) was the reported main site from September 2010 to 9 August 2015, on monitor triangulation. Naro-Fominsk (69th Hub “Iskra”) has been the reported main site since 2015. A fourth name, Ozhigovo, appears in site discussions but no source reviewed here documents a 4625 kHz transmitter there. No site is officially confirmed."
+  ],
+  "how-often-does-it-send": [
+    "The archive holds 115 messages for 2010, 344 for 2015, 24 archived for 2025 and 68 archived for 2026 to 3 December. Some years have none (1998, 2004, 2005, 2007, 2008). The busiest single day in the table is 2024-09-18 with 27 messages. Most messages are read twice, in full."
+  ],
+  "what-does-confirmed-mean-here": [
+    "The levels apply to the transmission record, not to the purpose theories. A confirmed message is a confirmed transcription by independent monitors; it is not a confirmed meaning."
+  ],
+  "why-cyrillic-and-latin": [
+    "Priyom's Latin transliteration (BROMAL, KYeJFOSYeG) and the Telegram log's Cyrillic (БРОМАЛ, КЕЙФОСЕГ) are both preserved. The archive's search folds the two scripts, so a Latin query finds Cyrillic rows where the transliteration matches; <span class=\"mono\">transcript_lang</span> records which script a row uses."
+  ],
+  "how-complete-is-the-archive": [
+    "1976–1993 has no observation rows; the structured record starts in 1994. 1998, 2004, 2005, 2007 and 2008 have no messages — a source gap, not proof of silence. 2013, 2018 and 2022 are pronounced dips. Priyom's monthly pages stop in December 2024, so the 2025–2026 rows are a selected subset, not a census: the source log itself records 357 messages in 2025 (RTVI: 346) and 364 dated posts in 2026."
+  ],
+  "why-no-external-scripts": [
+    "Every page is self-contained: no CDN, no analytics, no third-party JavaScript. The three typefaces are self-hosted, and the data ships as local scripts. The site works from a local folder and from GitHub Pages, and it will still work when a CDN does not."
+  ],
+  "why-do-times-differ": [
+    "The 2003 Numbers &amp; Oddities rows run about three hours ahead of Priyom for the same transmissions; one 2010 row is about four hours off. The first message is the best-known case: 21:00 UTC in ENIGMA 2000 #8 (Jan Michalski's log); 21:58 in the surviving recording and Priyom's primer. The merge keeps the primary time and records the other in <span class=\"mono\">notes</span>. Nothing is silently adjusted."
+  ],
+  "how-do-i-report-a-correction": [
+    "Corrections are logged on the verification page. Where a row changes, the old reading stays in <span class=\"mono\">notes</span> rather than being deleted, so the revision is visible."
+  ],
+  "can-i-reuse-the-data": [
+    "Data and original prose are CC BY-NC-SA 4.0 because the Priyom.org layer is published under that licence; the build code is MIT. Attribution requirements and the no-redistribution note for third-party material are in NOTICE.md."
+  ],
+  "how-do-i-cite-it": [
+    "UVB-76 Archive contributors. <em>UVB-76 / “The Buzzer” Archive, 1997–2026</em>. Version 1.0.0. https://github.com/Asphaleia/UVB76. CC BY-NC-SA 4.0."
+  ]
+} %}
+{{ page_head(
+  "About",
+  "Questions",
+  "Direct answers, each linked to the page that owns the evidence and its limits.",
+  faq|length ~ " questions · answers are editorial, not official",
+  page.breadcrumbs,
+  base
+) }}
+
+<div class="section section--tight">
+  <div class="section__inner qa">
+
+    <aside class="qa__index">
+      <nav aria-label="Questions on this page">
+        <p class="toc__label">Jump to</p>
+        <ol>
+          {% for item in faq %}
+          <li><a href="#{{ item.slug }}">{{ item.q }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="qa__main">
+      <h2 class="faq__heading">All {{ faq|length }} questions</h2>
+      <div class="faq">
+        {% for item in faq %}
+        <details class="faq__item" id="{{ item.slug }}">
+          <summary><span class="faq__q">{{ item.q }}</span><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__answer">
+            <p>{{ item.a }}</p>
+            {% for para in extra.get(item.slug, []) %}
+            <p>{{ para|safe }}</p>
+            {% endfor %}
+
+            {% if item.slug == "what-do-the-callsigns-mean" %}
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Callsign eras and dates</caption>
+                <thead><tr><th scope="col">Callsign</th><th scope="col">Period</th><th scope="col" class="num">Messages</th></tr></thead>
+                <tbody>
+                  {% for era in eras %}
+                  <tr><th scope="row">{{ era.name }} <span class="ru" lang="ru">{{ era.name_ru }}</span></th><td>{{ era.label }}</td><td class="num">{{ era.messages|num }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% endif %}
+
+            {% if item.slug == "what-does-confirmed-mean-here" %}
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Certainty levels and row counts</caption>
+                <thead><tr><th scope="col">Level</th><th scope="col" class="num">Rows</th><th scope="col">Meaning</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">confirmed</th><td class="num">{{ counts.confirmed }}</td><td>Multiple independent monitors</td></tr>
+                  <tr><th scope="row">reported</th><td class="num">{{ counts.reported|num }}</td><td>One monitoring source</td></tr>
+                  <tr><th scope="row">unverified</th><td class="num">{{ counts.unverified }}</td><td>Single or community claim, not cross-checked</td></tr>
+                </tbody>
+              </table>
+            </div>
+            {% endif %}
+
+            {% if item.slug == "can-i-reuse-the-data" %}
+            <p><a href="{{ config.repo_url }}/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md — attribution and third-party material<span aria-hidden="true"> ↗</span></a></p>
+            {% endif %}
+
+            {% if item.slug == "is-it-dead-hand" %}
+            <p class="faq__link"><a href="{{ base }}station/#why">Why it exists, and why the record does not support it {{ arrow() }}</a></p>
+            {% else %}
+            <p class="faq__link"><a href="{% if item.link[0].startswith('http') %}{{ item.link[0] }}{% else %}{{ base }}{{ item.link[0].lstrip('/') }}{% endif %}"{% if item.link[0].startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ item.link[1] }} {{ arrow() }}</a></p>
+            {% endif %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+
+      <p class="aside-note">These answers are editorial. Where a question depends on a page that owns the evidence — sites, signals, the chronology — the link goes there rather than repeating a claim here. Anything that cannot be checked is marked <span class="mono">unverified</span> in the record.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var item = document.getElementById(id);
+    if (item && item.tagName === 'DETAILS') {
+      item.open = true;
+      item.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+{% endblock %}

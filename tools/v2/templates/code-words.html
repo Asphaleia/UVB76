@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, search_icon, arrow with context %}
+
+{% block main %}
+{{ page_head(
+  "Archive",
+  "Code words",
+  "The archive does not decode these. It shows where each word appears.",
+  counts.codeWords|num ~ " distinct words read out in messages between 1997 and 2026 · all times UTC",
+  page.breadcrumbs,
+  base
+) }}
+
+<section class="section section--tight lexicon" id="cw-lexicon" data-lexicon
+         data-messages="{{ base }}assets/v2/data/messages.js?v={{ build_id }}"
+         aria-labelledby="lexicon-title">
+  <div class="section__inner">
+    <h2 class="sr-only" id="lexicon-title">Search the code-word lexicon</h2>
+
+    <div class="lexicon__controls">
+      <form class="lexicon__search" action="{{ base }}archive/" method="get" role="search" data-lexicon-form>
+        <label class="label" for="lexicon-q">Search words</label>
+        <div class="lexicon__searchbar">
+          <span class="lexicon__searchicon" aria-hidden="true">{{ search_icon() }}</span>
+          <input class="lexicon__input" id="lexicon-q" name="q" type="search"
+                 data-search-input data-lexicon-input autocomplete="off" spellcheck="false"
+                 placeholder='bromal · птичка · "phrase"'>
+          <button class="btn btn--primary lexicon__submit" type="submit">Search</button>
+        </div>
+        <p class="lexicon__hint">Quote a phrase for an exact match. Variant spellings are always included, and the search folds Latin and Cyrillic.</p>
+      </form>
+
+      <div class="lexicon__sort">
+        <label class="label" for="lexicon-sort">Sort</label>
+        <select class="lexicon__select" id="lexicon-sort" data-lexicon-sort>
+          <option value="used">Most used</option>
+          <option value="az">A–Z</option>
+          <option value="recent">Most recent</option>
+        </select>
+      </div>
+    </div>
+
+    <nav class="lexicon__index" aria-label="Index words by first letter" data-lexicon-index>
+      <div class="lexicon__indexgroup">
+        <p class="lexicon__indexlabel">A–Z</p>
+        <div class="lexicon__letters">
+          {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+          <button class="lexicon__letter" type="button" data-letter="{{ letter }}" aria-pressed="false">{{ letter }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="lexicon__indexgroup">
+        <p class="lexicon__indexlabel" lang="ru">А–Я</p>
+        <div class="lexicon__letters">
+          {% for letter in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ" %}
+          <button class="lexicon__letter" type="button" data-letter="{{ letter }}" aria-pressed="false" lang="ru">{{ letter }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </nav>
+
+    <p class="lexicon__count" data-lexicon-count>{{ counts.codeWords|num }} words</p>
+    <p class="lexicon__range" data-lexicon-range aria-live="polite"></p>
+
+    <div class="lexicon__app" data-lexicon-app>
+      <div class="table-wrap lexicon__tablewrap">
+        <table class="lexicon-table">
+          <caption class="sr-only">Every code word in the archive, with script, uses, first and last transmission, and an example transcript</caption>
+          <colgroup>
+            <col class="lexicon-col lexicon-col--word">
+            <col class="lexicon-col lexicon-col--script">
+            <col class="lexicon-col lexicon-col--uses">
+            <col class="lexicon-col lexicon-col--date">
+            <col class="lexicon-col lexicon-col--date">
+            <col class="lexicon-col lexicon-col--example">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Word</th>
+              <th scope="col">Script</th>
+              <th scope="col" class="lexicon-num">Uses</th>
+              <th scope="col">First</th>
+              <th scope="col">Last</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody data-lexicon-rows></tbody>
+        </table>
+      </div>
+
+      <nav class="lexicon__pager" data-lexicon-pager aria-label="Lexicon pages"></nav>
+      <div class="lexicon__empty" data-lexicon-empty hidden></div>
+    </div>
+
+    <div class="lexicon__fallback" data-lexicon-fallback>
+      <div class="section__head section__head--row">
+        <div>
+          <p class="label">Static list</p>
+          <h2>Most used</h2>
+        </div>
+        <p class="section__aside">The forty most-used words. The full A–Z index, search and sorting mount with JavaScript.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table lexicon-table lexicon-table--fallback">
+          <caption class="sr-only">The forty most frequently logged code words</caption>
+          <thead><tr><th scope="col">Word</th><th scope="col">Script</th><th scope="col" class="num">Uses</th><th scope="col">First</th><th scope="col">Last</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+          {% for word in top_code_words %}
+            <tr>
+              <th scope="row">
+                <a class="lexicon-fallback__word" href="{{ base }}archive/?cw={{ word.word|urlencode }}">{{ word.word }}</a>
+                {% if word.variant_list|length > 1 %}<span class="cell-sub">{{ word.variant_list|join(" · ") }}</span>{% endif %}
+              </th>
+              <td data-col="script"><span class="lexicon-script">{{ word.script|capitalize }}</span></td>
+              <td data-col="uses" class="num">{{ word.occurrences }}</td>
+              <td data-col="first" class="mono">{{ word.first_date|date_short }}</td>
+              <td data-col="last" class="mono">{{ word.last_date|date_short }}</td>
+              <td data-col="example" class="mono cell-example">{{ word.example_transcript }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="note lexicon__note"><span class="note__label">Search and variants</span> Search folds Latin and Cyrillic, so <span class="mono" lang="ru">птичка</span> and <span class="mono">PTICHKA</span> find the same entry; variant spellings are listed inside each entry. Two thirds of these words occur once — a word's presence in this list says nothing about whether it is a code, a name or a mis-transcription.</p>
+
+    <div class="link-row">
+      <a class="text-link" href="{{ base }}data/code_words.csv">Download code_words.csv {{ arrow() }}</a>
+      <a class="text-link text-link--quiet" href="{{ base }}about/methodology/">How words are folded {{ arrow() }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="lexicon-drawer" data-lexicon-drawer hidden>
+  <div class="lexicon-drawer__scrim" data-lexicon-close></div>
+  <aside class="lexicon-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="lexicon-drawer-title" tabindex="-1" data-lexicon-panel>
+    <header class="lexicon-drawer__head">
+      <p class="lexicon-drawer__kicker" data-lexicon-drawer-kicker>Code word</p>
+      <button class="lexicon-drawer__close" type="button" data-lexicon-close aria-label="Close code word details">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+    <div class="lexicon-drawer__body" data-lexicon-drawer-body></div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ base }}assets/v2/js/components/lexicon.js?v={{ build_id }}"></script>
+<script defer src="{{ base }}assets/v2/js/pages/lexicon.js?v={{ build_id }}"></script>
+{% endblock %}

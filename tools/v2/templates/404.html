@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import search_icon with context %}
+
+{% block main %}
+<section class="section section--404">
+  <div class="section__inner">
+    <p class="kicker">404 · No such record</p>
+    <h1>No such record</h1>
+    <p class="page-head__lede">The address you asked for is not in this archive. It may have moved in the December 2026 rebuild.</p>
+
+    <form class="searchbar searchbar--404" action="{{ base }}archive/" method="get" role="search">
+      <label class="sr-only" for="notfound-q">Search the archive</label>
+      <span class="searchbar__icon" aria-hidden="true">{{ search_icon() }}</span>
+      <input class="searchbar__input" id="notfound-q" name="q" type="search" data-search-input autocomplete="off" spellcheck="false" placeholder="Search {{ counts.messages|num }} messages…">
+      <button class="btn btn--primary searchbar__btn" type="submit">Search</button>
+    </form>
+    <p class="search__help">Dates, callsigns and Cyrillic all work. <a href="{{ base }}about/methodology/#search">Search help →</a></p>
+
+    <p class="label gap-top">Six places to start</p>
+    <div class="link-cards link-cards--three">
+      <a class="link-card" href="{{ base }}archive/"><span class="link-card__label">Archive</span><span class="link-card__title">The message log</span><span class="link-card__meta">{{ counts.messages|num }} messages · search and filter</span></a>
+      <a class="link-card" href="{{ base }}archive/code-words/"><span class="link-card__label">Archive</span><span class="link-card__title">Code words</span><span class="link-card__meta">{{ counts.codeWords|num }} words · A–Z</span></a>
+      <a class="link-card" href="{{ base }}station/"><span class="link-card__label">Station</span><span class="link-card__title">The station</span><span class="link-card__meta">Profile · names · five callsigns</span></a>
+      <a class="link-card" href="{{ base }}sites/"><span class="link-card__label">Station</span><span class="link-card__title">Transmitter sites</span><span class="link-card__meta">4 claims · 1 documented</span></a>
+      <a class="link-card" href="{{ base }}signals/"><span class="link-card__label">Station</span><span class="link-card__title">Signals</span><span class="link-card__meta">{{ counts.signals }} types · 7 families</span></a>
+      <a class="link-card" href="{{ base }}data/"><span class="link-card__label">Data</span><span class="link-card__title">Download the record</span><span class="link-card__meta">CSV · dictionary · licence</span></a>
+    </div>
+
+    <p class="note-inline gap-top">Old links: <span class="mono">/log.html</span> is now <a href="{{ base }}archive/">/archive/</a> · <span class="mono">/about.html</span> is now <a href="{{ base }}station/">/station/</a> · <span class="mono">/sources.html</span> is now <a href="{{ base }}about/sources/">/about/sources/</a> · <span class="mono">/methodology.html</span> is now <a href="{{ base }}about/methodology/">/about/methodology/</a> · <span class="mono">/verification.html</span> is now <a href="{{ base }}about/verification/">/about/verification/</a>.</p>
+  </div>
+</section>
+{% endblock %}

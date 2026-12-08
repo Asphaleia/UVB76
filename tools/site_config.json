@@ -1,0 +1,38 @@
+{
+  "site_name": "UVB-76 Archive",
+  "site_title": "UVB-76 / The Buzzer — Archive",
+  "site_url": "https://asphaleia.github.io/UVB76",
+  "repo_url": "https://github.com/Asphaleia/UVB76",
+  "description": "A sourced, de-duplicated archive of the Russian military HF station UVB-76 (\"The Buzzer\", 4625 kHz): 2,970 archived voice messages, 3,067 observations, 2,181 code words and 34 signal types covering 1997-12-24 to 2026-12-03.",
+  "author": "UVB-76 Archive contributors",
+  "version": "2.1.2",
+  "access_date": "2026-12-07",
+  "last_updated": "2026-12-07",
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
+  "coverage": {
+    "start": "1997-12-24",
+    "end": "2026-12-03",
+    "observation_start": "1994-05-06"
+  },
+  "station": {
+    "frequency_khz": 4625,
+    "mode": "USB (J3E), occasionally H3E / R3E / A3E",
+    "region": "Western Russia"
+  },
+  "license": {
+    "data_and_prose": "CC BY-NC-SA 4.0",
+    "data_and_prose_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "code": "MIT"
+  },
+  "nav": [
+    { "href": "archive/", "label": "Archive" },
+    { "href": "station/", "label": "Station" },
+    { "href": "sites/", "label": "Sites" },
+    { "href": "signals/", "label": "Signals" },
+    { "href": "data/", "label": "Data" },
+    { "href": "about/", "label": "About" }
+  ]
+}

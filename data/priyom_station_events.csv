@@ -1,0 +1,91 @@
+date,time_utc,callsign,frequency_khz,event,source_url,confidence
+1994-05-06,,unknown,13875,Harmonics on 9250 (=4625 * 2) and 13875 kHz (=4625 * 3),https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1994-06-21,,unknown,5310,Broadcast on 5310 kHz,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1994-06-25,,unknown,,Same as above,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1994-09-01,,unknown,5211,Broadcast on 5211 kHz on 12:00-18:00 UTC,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1997-12-24,,unknown,,"First known voice message: Ya - UZB-76, Ya - UZB -76. 180 08 BROMAL 74 27 99 14. Boris Roman Olga Mikhail Anna Leonid 7 4 2 7 9 9 1 4. This is the most known translation, as recording is lost.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1999-07-01,,unknown,,Strong background noise on 20:45 UTC and two weeks after,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+1999-07-05,21:30,unknown,,21:30-21:48 UTC: No carrier,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2000-12-24,,unknown,,Message at 9:30 UTC: UZB -76 UZB -76 74 148 ANTIMONAT 26 37 06 31 .,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2000-12-24,,unknown,,Message at 9:45 UTC: UZB -76 UZB -76 61 21 ANTIMONAT 26 37 09 31 . Maybe first numbers are checksum.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2000-12-25,08:50,unknown,,"8:50 UTC: Maintenance - 1 kHz tone, 0.1 s of female voice (mistakenly switched on microphone?). 09:00 UTC: back of the buzzer.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2001-03-16,,unknown,,"Different modulation: suppressed carrier (Dynamic Carrier Suppression) between buzzer pauses. Listeners believed that there are three transmitters - main, backup and with DCS.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-07-05,,unknown,,"Now every day on 07:00-07:50 UTC, when backup transmitter is in operation, 2nd (9250 kHz) and 3rd (13875 kHz) harmonics are audible.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-09-15,04:57,unknown,,"4:57-5:06 UTC: Blank carrier, no buzzer. 5:03-5:06 UTC: 0.1-0.5 s data bursts, unidentified mode. 6:00-6:06 UTC: No carrier. 6:06-6:28 UTC: Blank carrier, no buzzer.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-09-30,07:00,unknown,,7:00-7:30 UTC: Several pauses up to 6 minutes. Audio tone is audible in background.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-10-02,15:05,unknown,,15:05 UTC: Spectrogram shows that length of pauses between neighbouring audio signals changes rapidly.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-10-24,08:32,unknown,,"8:32-8:57 UTC: Blank carrier, no buzzer.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-10-25,02:17,unknown,,"2:17-4:34 UTC: Blank carrier, no buzzer.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-10-25,07:00,unknown,,7:00-7:50 UTC: No carrier.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-12-01,,unknown,,Message at 7:51 UTC: UZB -76 UZB -76 01 213 SKIF 38 87 23 95 .,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-12-03,,unknown,,"Maintenance at 7:00-7:50 UTC: transmitter no. 2 in operation, pauses, 1 kHz tone, microphone test - Allo, allo .",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-12-06,,unknown,,Message at 4:03 UTC: UZB -76 UZB -76 28 138 KARIAMA 77 56 01 51 AGGRADACIYa 05 51 55 97 GLAShATEL' 76 78 55 08 . First message with more than one word.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-12-09,,unknown,,Message at 4:18 UTC: UZB -76 UZB -76 62 691 IZAFET 36 93 82 70 . Message was very distorted.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2002-12-20,,unknown,,Message at 15:43 UTC: UZB -76 UZB -76 45 359 DELMEZON 37 49 63 35 .,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2003-01-16,,unknown,,"Buzzer changes its sound - buzz is now 1.25 s, pause is 1.45 s and higher pitch. That was slight change, because later buzzer has back to its original sound.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2003-01-21,,unknown,,Data burst on 7:51 UTC. Probably Russian MS5 12-tone radio modem with 1440 bd speed.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2003-03-01,,unknown,,Message at 7:30 UTC: UZB -76 UZB -76 60 130 VATRUH 58 89 54 54 .,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2003-03-21,,unknown,,Message at 6:28 UTC: UZB -76 UZB -76 95 695 TREZVENNIK 16 24 54 27 TVORAIN 16 24 02 30 .,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2003-03-24,,unknown,,Message at 3:51 UTC: UZB -76 UZB -76 01 705 BRAMIRKA 18 49 70 39 . Last message from UVB-76 in 2003.,https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2006-02-21,,unknown,,"Message at 7:57 UTC: 05 529 FELAK 17 09 08 98 TEPEPShchIK 95 59 95 59 TPLEABF 95 25 25 9 . Like December 9, 2002 message it was also distorted.",https://priyom.org/military-stations/russia/the-buzzer/pre2010,reported
+2011-10-26,12:00,unknown,4625,"Logged by Webweasel, Inaudible | Inaudible",https://priyom.org/military-stations/russia/the-buzzer/2011,unverified
+2013-12-02,08:53,unknown,4625,"Other military station on the same frequency. Transcript: Кубань-97, я Дуга-78, приём",https://priyom.org/military-stations/russia/the-buzzer/2013/december,reported
+2013-12-02,14:10,unknown,4625,"Other military station on the same frequency. Transcript: Амур-66, я Сажень-74, слышу вас хорошо, как вы меня? Амур-66, я Сажень-74,примите команду: ЗЫБ ЗКП ЗОЕ ЩЫТ4, повторяю: ЗЫБ ЗКП ЗОЕ ЩЫТ4. Как поняли, приём.",https://priyom.org/military-stations/russia/the-buzzer/2013/december,unverified
+2014-10-05,12:45,MDZhB,4625,logged by Argonn/Avare,https://priyom.org/military-stations/russia/the-buzzer/2014/october,reported
+2015-03-02,16:13,unknown,4625,Generator power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/march,reported
+2015-03-15,14:13,unknown,4625,"Generator breakdown, possible message channel failure.",https://priyom.org/military-stations/russia/the-buzzer/2015/march,reported
+2015-03-16,06:00,unknown,4625,"Generator breakdown, possible message channel failure.",https://priyom.org/military-stations/russia/the-buzzer/2015/march,reported
+2015-03-21,06:06,unknown,4625,Marker generator breakdown. Another transmitter can be heard weak on background,https://priyom.org/military-stations/russia/the-buzzer/2015/march,unverified
+2015-03-24,14:10,unknown,4625,Marker generator breakdown,https://priyom.org/military-stations/russia/the-buzzer/2015/march,reported
+2015-04-05,14:31,unknown,4625,"Marker down, possible monolith signal sending failure due to relay channel misfunctioning",https://priyom.org/military-stations/russia/the-buzzer/2015/april,reported
+2015-04-06,08:15,unknown,4625,"Marker down, possible monolith signal sending failure due to relay channel misfunctioning",https://priyom.org/military-stations/russia/the-buzzer/2015/april,reported
+2015-04-13,01:25,unknown,4625,Marker generator power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/april,reported
+2015-04-29,23:07,unknown,4625,Generator power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/april,reported
+2015-04-30,01:44,unknown,4625,Generator power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/april,reported
+2015-05-23,16:43,unknown,4625,"Short breakdown in Kerro transmitter, Naro-Fominsk site can be heard weak",https://priyom.org/military-stations/russia/the-buzzer/2015/may,unverified
+2015-05-24,13:37,unknown,4625,Generaror power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/may,reported
+2015-06-04,15:46,unknown,4625,Short breakdown on Kerro tx site (Irtysh),https://priyom.org/military-stations/russia/the-buzzer/2015/june,reported
+2015-06-04,18:53,unknown,4625,Short breakdown on Kerro tx site (Irtysh),https://priyom.org/military-stations/russia/the-buzzer/2015/june,reported
+2015-06-07,20:17,unknown,4625,Marker generator power failure,https://priyom.org/military-stations/russia/the-buzzer/2015/june,reported
+2015-06-07,20:33,unknown,4625,Short breakdown on Kerro tx site (Irtysh),https://priyom.org/military-stations/russia/the-buzzer/2015/june,reported
+2015-08-09,13:57,unknown,4625,Short breakdown with no signal sent,https://priyom.org/military-stations/russia/the-buzzer/2015/august,reported
+2015-08-12,06:07,unknown,4625,"Failed signal sending, just silence",https://priyom.org/military-stations/russia/the-buzzer/2015/august,reported
+2015-08-12,06:34,unknown,4625,"Failed signal sending, just silence",https://priyom.org/military-stations/russia/the-buzzer/2015/august,reported
+2015-09-06,18:04,unknown,4625,Other russian military station over buzzer. Possible relay link channel separation failure,https://priyom.org/military-stations/russia/the-buzzer/2015/september,reported
+2015-09-24,20:39,unknown,4625,"Beautiful Mark Bernes song ""Zhuravli"" played on S28",https://priyom.org/military-stations/russia/the-buzzer/2015/september,reported
+2015-09-25,17:50,unknown,4625,Some voice tests after failed line fix,https://priyom.org/military-stations/russia/the-buzzer/2015/september,reported
+2015-10-06,10:34,unknown,4625,Some background talkings,https://priyom.org/military-stations/russia/the-buzzer/2015/october,reported
+2015-11-12,16:35,unknown,4625,Failed attempt of sendigng control signal,https://priyom.org/military-stations/russia/the-buzzer/2015/november,reported
+2015-11-13,10:26,unknown,4625,network tx sites switching,https://priyom.org/military-stations/russia/the-buzzer/2015/november,reported
+2015-11-24,07:45,unknown,4625,Test count under marker,https://priyom.org/military-stations/russia/the-buzzer/2015/november,reported
+2015-12-22,13:22,unknown,4625,Phone channel is mistakenly set on top of buzzer channel,https://priyom.org/military-stations/russia/the-buzzer/2015/december,unverified
+2015-12-22,15:17,unknown,4625,Phone channel is mistakenly set on top of buzzer channel,https://priyom.org/military-stations/russia/the-buzzer/2015/december,unverified
+2015-12-28,09:07,other,6998,Traffic of another station logged on the Buzzer activity page: KATOK-65 /КАТОК-65 50800 NIShA 32237844 | Katok on S28!!!,https://priyom.org/military-stations/russia/the-buzzer/2015/december,reported
+2016-02-17,15:30,unknown,4625,"Same signal is read to some other network with urgency category ""Vozduh"" (Air). Can be heard due to bad mic / channel separation",https://priyom.org/military-stations/russia/the-buzzer/2016/february,reported
+2016-02-18,13:42,unknown,4625,Multiply test counts (possibly channels separation tuning),https://priyom.org/military-stations/russia/the-buzzer/2016/february,reported
+2016-03-02,08:43,other,4625,"Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 75398 OBODOK 92138764 | Female says ""repeat the command"" after the signal. Codeword maybe decoded wrong due to low signal level",https://priyom.org/military-stations/russia/the-buzzer/2016/march,reported
+2016-03-02,09:54,other,4625,"Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 93144 POLOVIK 96249070 | Female says ""repeat the command"" after the signal",https://priyom.org/military-stations/russia/the-buzzer/2016/march,reported
+2016-03-02,10:10,other,4625,Traffic of another station logged on the Buzzer activity page: KATOK-68 /КАТОК-68 43542 NAVTARYeN 21924858,https://priyom.org/military-stations/russia/the-buzzer/2016/march,reported
+2016-04-22,05:56,unknown,4625,Test tones while attempting to fix the tx,https://priyom.org/military-stations/russia/the-buzzer/2016/april,reported
+2017-01-13,12:16,unknown,4625,"Channel separation failure on relay line. This could only be heard from Naro-Fominsk site. Male voice in the recording saying ""Could not hear you at all. Please give me the generator""",https://priyom.org/military-stations/russia/the-buzzer/2017/january,reported
+2017-03-16,07:18,unknown,4625,Some noise on 4625 while marker was off,https://priyom.org/military-stations/russia/the-buzzer/2017/march,reported
+2017-05-10,15:20,unknown,4625,"Channels separation failure resulted in leaking signal to Katok frequency 4224, see /military-stations/russia/katok-65/2017/may",https://priyom.org/military-stations/russia/the-buzzer/2017/may,reported
+2019-02-06,12:20,unknown,4625,Marker generator breakdown,https://priyom.org/military-stations/russia/the-buzzer/2019/february,reported
+2019-02-09,09:49,unknown,4625,Goose marker over Buzzer,https://priyom.org/military-stations/russia/the-buzzer/2019/february,reported
+2019-02-21,08:55,ZhUOZ,4625,ЖУОЗ ЖУОЗ сбой сбой сбой,https://priyom.org/military-stations/russia/the-buzzer/2019/february,reported
+2019-02-27,04:19,unknown,4625,Accident?,https://priyom.org/military-stations/russia/the-buzzer/2019/february,unverified
+2019-03-06,13:25,unknown,4625,Leonid... sboj sboj sboj,https://priyom.org/military-stations/russia/the-buzzer/2019/march,reported
+2019-03-12,09:38,unknown,4625,Tone and counting,https://priyom.org/military-stations/russia/the-buzzer/2019/march,reported
+2019-05-10,07:52,unknown,4625,"800Hz tone on one TX, the other still operating. Logged by Argonn,",https://priyom.org/military-stations/russia/the-buzzer/2019/may,reported
+2019-06-07,06:45,unknown,4625,"Classic breakdown, logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2019/june,reported
+2019-06-17,20:03,unknown,4625,"Marker off, noise, marker on. Logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2019/june,reported
+2019-06-26,14:30,unknown,4625,"Classic breakdown, logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2019/june,reported
+2019-09-11,00:47,unknown,4625,"very noisy marker, logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2019/september,unverified
+2020-01-02,23:32,unknown,4625,"Breakdown, diesel generator hum in the background. Logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2020-01-07,21:14,unknown,4625,Someone transmitting moans between buzzes. Logged by Argonn,https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2020-01-16,15:02,unknown,4625,"Problems with marker, with technicians talking in a background, full recording. Logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2020-01-16,15:11,unknown,4625,"Excerpt of the above, voices only. Logged by Argonn",https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2020-01-16,15:22,unknown,4625,Marker off. Logged by Argonn,https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2020-01-27,15:21,unknown,4625,Brief power loss to a marker generator. Logged by Argonn,https://priyom.org/military-stations/russia/the-buzzer/2020/january,reported
+2021-04-15,11:30,unknown,4625,Operators heard in the clear: The free communication of the operators of the transmitting radio centers seems to be a mistake.,https://priyom.org/military-stations/russia/the-buzzer/2021/april,reported
+2021-11-08,10:00,NZhTI,4625,Beatbox. Logged by ssemkaz.,https://priyom.org/military-stations/russia/the-buzzer/2021/november,unverified

@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>UVB-76 Archive — latest messages</title>
+  <subtitle>Every logged UVB-76 message with its transcript, translation, confidence and source.</subtitle>
+  <link href="https://asphaleia.github.io/UVB76/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://asphaleia.github.io/UVB76/archive/" rel="alternate" type="text/html"/>
+  <id>https://asphaleia.github.io/UVB76/feed.xml</id>
+  <updated>2026-12-03T16:02:00Z</updated>
+  <author>
+    <name>UVB-76 Archive contributors</name>
+    <uri>https://asphaleia.github.io/UVB76/about/</uri>
+  </author>
+  <rights>CC BY-NC-SA 4.0</rights>
+  <entry>
+    <title>UVB-2970 — 03 Dec 2026, 16:02 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2970" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2970</id>
+    <published>2026-12-03T16:02:00Z</published>
+    <updated>2026-12-03T16:02:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 94846 ПТИЧКА 0625 4664
+Translation: little bird
+Source: https://t.me/uvb76logs/1321</content>
+  </entry>
+  <entry>
+    <title>UVB-2969 — 03 Dec 2026, 07:55 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2969" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2969</id>
+    <published>2026-12-03T07:55:00Z</published>
+    <updated>2026-12-03T07:55:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 87198 НЕТОФТУФ 3034 4872
+Source: https://t.me/uvb76logs/1318</content>
+  </entry>
+  <entry>
+    <title>UVB-2968 — 30 Nov 2026, 12:31 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2968" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2968</id>
+    <published>2026-11-30T12:31:00Z</published>
+    <updated>2026-11-30T12:31:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 92338 ЗЭКОПАРК 6059 2160
+Source: https://t.me/uvb76logs/1315</content>
+  </entry>
+  <entry>
+    <title>UVB-2967 — 09 Nov 2026, 08:42 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2967" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2967</id>
+    <published>2026-11-09T08:42:00Z</published>
+    <updated>2026-11-09T08:42:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: NZhTI 05030 ZLOSLOVYE 6979 9692
+Source: https://tafs.uz/en/2026/11/09/the-buzzer-twice-in-40-minutes-transmitted-the-words-zevostorg-and-zloslovye</content>
+  </entry>
+  <entry>
+    <title>UVB-2966 — 09 Nov 2026, 08:02 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2966" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2966</id>
+    <published>2026-11-09T08:02:00Z</published>
+    <updated>2026-11-09T08:02:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: NZhTI 44702 ZEVOSTORG 2751 2830
+Source: https://tafs.uz/en/2026/11/09/the-buzzer-twice-in-40-minutes-transmitted-the-words-zevostorg-and-zloslovye</content>
+  </entry>
+  <entry>
+    <title>UVB-2965 — 05 Nov 2026, 08:15 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2965" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2965</id>
+    <published>2026-11-05T08:15:00Z</published>
+    <updated>2026-11-05T08:15:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: NZhTI 79814 PODPUKHLY 2499 5166
+Source: https://tafs.uz/en/2026/11/05/uvb-76-radio-station-transmitted-a-new-code-podpukhly</content>
+  </entry>
+  <entry>
+    <title>UVB-2964 — 02 Nov 2026</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2964" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2964</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: ДУЧЕ
+Translation: Duce
+Source: https://tafs.uz/en/2026/11/05/uvb-76-radio-station-transmitted-a-new-code-podpukhly</content>
+  </entry>
+  <entry>
+    <title>UVB-2963 — 26 Oct 2026, 09:36 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2963" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2963</id>
+    <published>2026-10-26T09:36:00Z</published>
+    <updated>2026-10-26T09:36:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: БОЕВОСБОЙ
+Source: https://www.kubnews.ru/obshchestvo/2026/10/27/radio-sudnogo-dnya-uvb-76-prervalo-monotonnyy-efir-novym-kodovym-soobshcheniem/</content>
+  </entry>
+  <entry>
+    <title>UVB-2962 — 22 Oct 2026, 11:14 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2962" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2962</id>
+    <published>2026-10-22T11:14:00Z</published>
+    <updated>2026-10-22T11:14:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: НЕПРИЯТНЫЙ
+Translation: unpleasant
+Source: https://kubnews.ru/obshchestvo/2026/10/27/radio-sudnogo-dnya-uvb-76-prervalo-monotonnyy-efir-novym-kodovym-soobshcheniem/</content>
+  </entry>
+  <entry>
+    <title>UVB-2961 — 22 Oct 2026, 09:36 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2961" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2961</id>
+    <published>2026-10-22T09:36:00Z</published>
+    <updated>2026-10-22T09:36:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: МЕТРИТ
+Source: https://kubnews.ru/obshchestvo/2026/10/27/radio-sudnogo-dnya-uvb-76-prervalo-monotonnyy-efir-novym-kodovym-soobshcheniem/</content>
+  </entry>
+  <entry>
+    <title>UVB-2960 — 15 Oct 2026, 16:24 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2960" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2960</id>
+    <published>2026-10-15T16:24:00Z</published>
+    <updated>2026-10-15T16:24:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 90711 РАУТОМАХ 0283 3764
+Source: https://t.me/uvb76logs/1186</content>
+  </entry>
+  <entry>
+    <title>UVB-2959 — 15 Oct 2026, 15:28 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2959" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2959</id>
+    <published>2026-10-15T15:28:00Z</published>
+    <updated>2026-10-15T15:28:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 70382 ФИКЦИЯ 9703 0657
+Translation: fiction
+Source: https://t.me/uvb76logs/1186</content>
+  </entry>
+  <entry>
+    <title>UVB-2958 — 15 Oct 2026, 11:41 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2958" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2958</id>
+    <published>2026-10-15T11:41:00Z</published>
+    <updated>2026-10-15T11:41:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 29625 НОКДАУН 2567 1173 РОГОЖА 0941 0368
+Translation: knockdown; bast matting
+Source: https://t.me/uvb76logs/1186</content>
+  </entry>
+  <entry>
+    <title>UVB-2957 — 15 Oct 2026, 10:49 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2957" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2957</id>
+    <published>2026-10-15T10:49:00Z</published>
+    <updated>2026-10-15T10:49:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 02095 СУЛЬФОСОЛЬ 0577 5367
+Source: https://t.me/uvb76logs/1186</content>
+  </entry>
+  <entry>
+    <title>UVB-2956 — 15 Oct 2026, 10:24 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2956" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2956</id>
+    <published>2026-10-15T10:24:00Z</published>
+    <updated>2026-10-15T10:24:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 21222 МНЕМОСХЕМА 1180 4865 ХРУПОТКАЧ 6995 1729
+Translation: mimic diagram
+Source: https://t.me/uvb76logs/1186</content>
+  </entry>
+  <entry>
+    <title>UVB-2955 — 08 Oct 2026, 13:39 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2955" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2955</id>
+    <published>2026-10-08T13:39:00Z</published>
+    <updated>2026-10-08T13:39:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 11718 МОТИВАЦИЯ 9089 7726
+Translation: motivation
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2954 — 08 Oct 2026, 13:21 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2954" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2954</id>
+    <published>2026-10-08T13:21:00Z</published>
+    <updated>2026-10-08T13:21:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 37513 КОДОБЕРН 0216 5516
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2953 — 08 Oct 2026, 12:44 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2953" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2953</id>
+    <published>2026-10-08T12:44:00Z</published>
+    <updated>2026-10-08T12:44:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 83167 ДВОРОХРЯЩ 7813 5427 ТАКЕЛАЖНЫЙ 0698 5020 БОБОВНУК 5812 4860
+Translation: rigging
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2952 — 08 Oct 2026, 11:29 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2952" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2952</id>
+    <published>2026-10-08T11:29:00Z</published>
+    <updated>2026-10-08T11:29:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 86603 КОЛОТЫЙ 8316 9800
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2951 — 08 Oct 2026, 11:20 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2951" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2951</id>
+    <published>2026-10-08T11:20:00Z</published>
+    <updated>2026-10-08T11:20:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 75974 ПЕКОМРАК 5109 7929
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2950 — 08 Oct 2026, 11:18 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2950" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2950</id>
+    <published>2026-10-08T11:18:00Z</published>
+    <updated>2026-10-08T11:18:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 23139 ЛОТОНАНТ 2191 9162 СЧЕТОСПОР 6563 4935 КРАСНОЩЕКИЙ 8060 0174
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2949 — 08 Oct 2026, 09:24 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2949" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2949</id>
+    <published>2026-10-08T09:24:00Z</published>
+    <updated>2026-10-08T09:24:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 78230 ОБЗОР 0909 4948 ИЗЪЯТИЕ 7726 3201 ЦЕНЗОДОЛЛ 8664 4343
+Translation: survey; seizure
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2948 — 08 Oct 2026, 09:11 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2948" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2948</id>
+    <published>2026-10-08T09:11:00Z</published>
+    <updated>2026-10-08T09:11:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 62101 КОЛЕР 5291 8888
+Translation: colour tone
+Source: https://t.me/uvb76logs/1153</content>
+  </entry>
+  <entry>
+    <title>UVB-2947 — 03 Oct 2026, 06:08 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2947" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2947</id>
+    <published>2026-10-03T06:08:00Z</published>
+    <updated>2026-10-03T06:08:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: КЛИРОСГИБ
+Source: https://www1.ru/en/news/2026/10/03/akuserka-byla-tolko-nacalom-radio-sudnogo-dnia-snova-zagovorilo-teper-pro-bugopuxa-i-klirosgib.html</content>
+  </entry>
+  <entry>
+    <title>UVB-2946 — 03 Oct 2026, 05:07 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2946" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2946</id>
+    <published>2026-10-03T05:07:00Z</published>
+    <updated>2026-10-03T05:07:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 20276 БУГОПУХ 0979 2679
+Source: https://www1.ru/en/news/2026/10/03/akuserka-byla-tolko-nacalom-radio-sudnogo-dnia-snova-zagovorilo-teper-pro-bugopuxa-i-klirosgib.html</content>
+  </entry>
+  <entry>
+    <title>UVB-2945 — 02 Oct 2026, 08:21 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2945" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2945</id>
+    <published>2026-10-02T08:21:00Z</published>
+    <updated>2026-10-02T08:21:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 44521 МЕТИЛЕНОВЫЙ 4638 1726
+Translation: methylene
+Source: https://www.projectorlan.com/articles/uvb76.html</content>
+  </entry>
+  <entry>
+    <title>UVB-2944 — 02 Oct 2026, 07:50 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2944" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2944</id>
+    <published>2026-10-02T07:50:00Z</published>
+    <updated>2026-10-02T07:50:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 68372 АКУШЕРКА 1172 2408
+Translation: midwife
+Source: https://www.rbc.ru/life/news/683046e69a794736fd1aae05</content>
+  </entry>
+  <entry>
+    <title>UVB-2943 — 24 Sep 2026, 13:42 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2943" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2943</id>
+    <published>2026-09-24T13:42:00Z</published>
+    <updated>2026-09-24T13:42:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 81024 РЕЗЬБОВОЙ 8394 7873
+Translation: threaded
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2942 — 24 Sep 2026, 13:23 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2942" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2942</id>
+    <published>2026-09-24T13:23:00Z</published>
+    <updated>2026-09-24T13:23:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 42213 ДОТОБОБ 1340 7223
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2941 — 24 Sep 2026, 12:56 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2941" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2941</id>
+    <published>2026-09-24T12:56:00Z</published>
+    <updated>2026-09-24T12:56:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 88109 БЛИЦОГРАД 2765 3412 КРИПОКАИР 3449 5582 КОБОБАУЛ 7719 4842
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2940 — 24 Sep 2026, 11:56 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2940" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2940</id>
+    <published>2026-09-24T11:56:00Z</published>
+    <updated>2026-09-24T11:56:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 86433 ОБЕТОШТАБ 5554 1730
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2939 — 24 Sep 2026, 11:22 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2939" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2939</id>
+    <published>2026-09-24T11:22:00Z</published>
+    <updated>2026-09-24T11:22:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 80390 РОКОХОД 8138 2860 ДЮЖИННЫЙ 9384 6823 СТЕПОФЕТР 9114 0297
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2938 — 24 Sep 2026, 09:56 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2938" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2938</id>
+    <published>2026-09-24T09:56:00Z</published>
+    <updated>2026-09-24T09:56:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 51235 ТИКАНЬЕ 4726 4103 СУЧИЛЬНЫЙ 4564 1608 УРОКОБЕЙ 4892 5362
+Translation: ticking; (nonce)
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2937 — 24 Sep 2026, 09:20 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2937" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2937</id>
+    <published>2026-09-24T09:20:00Z</published>
+    <updated>2026-09-24T09:20:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 69008 МЕШКОВИДНЫЙ 4233 7856
+Translation: sack-like
+Source: https://t.me/uvb76logs/1118</content>
+  </entry>
+  <entry>
+    <title>UVB-2936 — 21 Sep 2026, 15:31 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2936" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2936</id>
+    <published>2026-09-21T15:31:00Z</published>
+    <updated>2026-09-21T15:31:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: reported
+Transcript: ДАМПОЛЯД
+Source: https://todaypress.tv/en/world/doomsday-radio-station-wakes-up-again-the-signal-alarming-the-world</content>
+  </entry>
+  <entry>
+    <title>UVB-2935 — 27 Aug 2026, 14:09 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2935" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2935</id>
+    <published>2026-08-27T14:09:00Z</published>
+    <updated>2026-08-27T14:09:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 85048 ОБЛИТЕРАЦИЯ 2054 5112
+Translation: obliteration
+Source: https://t.me/uvb76logs/1088</content>
+  </entry>
+  <entry>
+    <title>UVB-2934 — 27 Aug 2026, 13:38 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2934" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2934</id>
+    <published>2026-08-27T13:38:00Z</published>
+    <updated>2026-08-27T13:38:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП ЗМО9 16901 12868 ПОДВОЗ 0104 6862 БОЛОГРАБ 5132 0407
+Translation: delivery
+Source: https://t.me/uvb76logs/1086</content>
+  </entry>
+  <entry>
+    <title>UVB-2933 — 27 Aug 2026, 13:36 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2933" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2933</id>
+    <published>2026-08-27T13:36:00Z</published>
+    <updated>2026-08-27T13:36:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП ЗМО9 07116 84985 ЛОСКОПАР 2146 9269
+Source: https://t.me/uvb76logs/1084</content>
+  </entry>
+  <entry>
+    <title>UVB-2932 — 27 Aug 2026, 13:34 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2932" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2932</id>
+    <published>2026-08-27T13:34:00Z</published>
+    <updated>2026-08-27T13:34:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 83935 РАСПЫЛЕНЬЕ 1359 8888
+Translation: spraying
+Source: https://t.me/uvb76logs/1082</content>
+  </entry>
+  <entry>
+    <title>UVB-2931 — 27 Aug 2026, 13:30 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2931" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2931</id>
+    <published>2026-08-27T13:30:00Z</published>
+    <updated>2026-08-27T13:30:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП 18228 ПРОПИТАНИЕ 0010 9164 МЕХАНИЧНЫЙ 5201 2227
+Translation: sustenance; mechanical
+Source: https://t.me/uvb76logs/1080</content>
+  </entry>
+  <entry>
+    <title>UVB-2930 — 27 Aug 2026, 13:25 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2930" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2930</id>
+    <published>2026-08-27T13:25:00Z</published>
+    <updated>2026-08-27T13:25:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 63167 АФГАНЕЦ 0010 5528 МОХОРЕЙС 5613 2335
+Translation: Afghan
+Source: https://t.me/uvb76logs/1078</content>
+  </entry>
+  <entry>
+    <title>UVB-2929 — 27 Aug 2026, 13:18 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2929" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2929</id>
+    <published>2026-08-27T13:18:00Z</published>
+    <updated>2026-08-27T13:18:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП ЗМО9 28533 06790 БИТОПРАХ 9420 6127
+Source: https://t.me/uvb76logs/1076</content>
+  </entry>
+  <entry>
+    <title>UVB-2928 — 27 Aug 2026, 12:46 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2928" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2928</id>
+    <published>2026-08-27T12:46:00Z</published>
+    <updated>2026-08-27T12:46:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 84805 КОРОНАРНЫЙ 5141 1235
+Translation: coronary
+Source: https://t.me/uvb76logs/1074</content>
+  </entry>
+  <entry>
+    <title>UVB-2927 — 27 Aug 2026, 11:54 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2927" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2927</id>
+    <published>2026-08-27T11:54:00Z</published>
+    <updated>2026-08-27T11:54:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 32235 ЛЕСОХВАТ 6332 2708
+Source: https://t.me/uvb76logs/1073</content>
+  </entry>
+  <entry>
+    <title>UVB-2926 — 27 Aug 2026, 11:31 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2926" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2926</id>
+    <published>2026-08-27T11:31:00Z</published>
+    <updated>2026-08-27T11:31:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 02625 ЛЮКОПЛЮШ 4417 1864
+Source: https://t.me/uvb76logs/1071</content>
+  </entry>
+  <entry>
+    <title>UVB-2925 — 27 Aug 2026, 11:29 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2925" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2925</id>
+    <published>2026-08-27T11:29:00Z</published>
+    <updated>2026-08-27T11:29:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП ЗМО9 71106 92290 ОФИЦИАНТКА 8182 9885
+Translation: waitress
+Source: https://t.me/uvb76logs/1069</content>
+  </entry>
+  <entry>
+    <title>UVB-2924 — 27 Aug 2026, 10:50 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2924" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2924</id>
+    <published>2026-08-27T10:50:00Z</published>
+    <updated>2026-08-27T10:50:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 11278 СКИПОКРАТ 1184 2608
+Source: https://t.me/uvb76logs/1068</content>
+  </entry>
+  <entry>
+    <title>UVB-2923 — 27 Aug 2026, 10:33 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2923" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2923</id>
+    <published>2026-08-27T10:33:00Z</published>
+    <updated>2026-08-27T10:33:00Z</updated>
+    <content type="text">Callsign: 65VU/I8M7 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: 65ВУ И8М7 54255 91729 СВЯТОЦВЕТ 2241 7188
+Source: https://t.me/uvb76logs/1066</content>
+  </entry>
+  <entry>
+    <title>UVB-2922 — 27 Aug 2026, 10:18 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2922" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2922</id>
+    <published>2026-08-27T10:18:00Z</published>
+    <updated>2026-08-27T10:18:00Z</updated>
+    <content type="text">Callsign: NZhTI (НЖТИ) (NZhTI)
+Type: voice message
+Confidence: confirmed
+Transcript: НЖТИ 30076 СТЫКОДУСТ 1754 4162
+Source: https://t.me/uvb76logs/1065</content>
+  </entry>
+  <entry>
+    <title>UVB-2921 — 27 Aug 2026, 10:16 UTC</title>
+    <link href="https://asphaleia.github.io/UVB76/archive/2026/#UVB-2921" rel="alternate" type="text/html"/>
+    <id>https://asphaleia.github.io/UVB76/archive/2026/#UVB-2921</id>
+    <published>2026-08-27T10:16:00Z</published>
+    <updated>2026-08-27T10:16:00Z</updated>
+    <content type="text">Callsign: TsZhAP/ZMO9 (other)
+Type: voice message
+Confidence: confirmed
+Transcript: ЦЖАП ЗМО9 21513 69063 МАХОКРАН 7196 6181
+Source: https://t.me/uvb76logs/1064</content>
+  </entry>
+</feed>

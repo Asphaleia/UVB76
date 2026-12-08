@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_head, arrow with context %}
+
+{% macro conf(value) -%}
+<span class="conf conf--{{ value }}"><span class="conf__mark" aria-hidden="true"></span>{{ value|capitalize }} confidence</span>
+{%- endmacro %}
+
+{% macro exlinks(text, base) -%}
+{% for raw in text.split(";") %}
+{%- set p = raw.strip() -%}
+{%- if " to " in p -%}
+{%- set a, b = p.split(" to ", 1) -%}
+<a href="{{ base }}archive/?q={{ a }}">{{ a }}</a> to <a href="{{ base }}archive/?q={{ b }}">{{ b }}</a>
+{%- elif p[:4].isdigit() and p[4:5] == "-" -%}
+<a href="{{ base }}archive/?q={{ p[:10] if p[7:8] == '-' else p[:7] }}">{{ p }}</a>
+{%- else -%}
+{{ p }}
+{%- endif -%}
+{%- if not loop.last %} · {% endif %}
+{%- endfor %}
+{%- endmacro %}
+
+{% macro specimen(sp) -%}
+{% if sp %}
+<div class="sp sp--{{ sp.kind }}{% if sp.alternate %} sp--alternate{% endif %}" role="img" aria-label="Specimen diagram from documented parameters: {{ sp.caption }}. Not a recording.">
+  <p class="sp__tag">Specimen · documented parameters</p>
+  <div class="sp__body">
+    {% if sp.kind == "timing" %}
+    <div class="sp__timing">
+      {% for i in range(sp.cycles) %}
+      <span class="sp__tone" style="flex: {{ sp.tone }}"></span><span class="sp__quiet" style="flex: {{ sp.pause }}"></span>
+      {% endfor %}
+    </div>
+    {% elif sp.kind == "ticks" %}
+    <div class="sp__ticks sp__ticks--{{ sp.mode }}">
+      {% for i in range(sp.count) %}
+      <span class="sp__tick" style="left: {{ (i * 100 / (sp.count - 1))|round(2) }}%"></span>
+      {% endfor %}
+    </div>
+    {% elif sp.kind == "span" %}
+    <div class="sp__span">
+      <span class="sp__spanline"></span>
+      <span class="sp__spanend sp__spanend--l">{{ sp.from }}</span>
+      <span class="sp__spanend sp__spanend--r">{{ sp.to }}</span>
+    </div>
+    {% elif sp.kind == "format" %}
+    <div class="sp__blocks">
+      {% for b in sp.blocks %}<span class="sp__block">{{ b }}</span>{% endfor %}
+    </div>
+    {% elif sp.kind == "chain" %}
+    <div class="sp__blocks sp__blocks--chain">
+      {% for b in sp.blocks %}
+      <span class="sp__block">{{ b }}</span>{% if not loop.last %}<span class="sp__arrow" aria-hidden="true">{{ "⇄" if sp.twoway else "→" }}</span>{% endif %}
+      {% endfor %}
+    </div>
+    {% elif sp.kind == "overlay" %}
+    <div class="sp__overlay">
+      <div class="sp__timing">
+        {% for i in range(4) %}<span class="sp__tone" style="flex: 0.8"></span><span class="sp__quiet" style="flex: 1.1"></span>{% endfor %}
+      </div>
+      <span class="sp__band" style="width: {{ 22 + sp.blocks * 12 }}%"></span>
+    </div>
+    {% elif sp.kind == "offsets" %}
+    <div class="sp__offsets">
+      <span class="sp__rail"></span>
+      {% for t in sp.ticks %}
+      <span class="sp__offset" style="left: {{ sp.pos[loop.index0] }}%">
+        <i aria-hidden="true"></i>
+        <b>{{ t[0] }}</b>
+        {% if t[1] %}<em>{{ t[1] }}</em>{% endif %}
+      </span>
+      {% endfor %}
+    </div>
+    {% elif sp.kind == "rails" %}
+    <div class="sp__rails">
+      {% for row in sp.rows %}
+      <div class="sp__railrow">
+        <span class="sp__raillabel">{{ row[0] }}</span>
+        <span class="sp__railbar sp__railbar--{{ row[1] }}"></span>
+      </div>
+      {% endfor %}
+    </div>
+    {% elif sp.kind == "gap" %}
+    <div class="sp__gap">
+      <span class="sp__gapline"></span>
+      <span class="sp__gapmark">carrier off</span>
+      <span class="sp__gapline"></span>
+    </div>
+    {% endif %}
+  </div>
+  <p class="sp__cap">{{ sp.caption }}</p>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% block main %}
+{{ page_head(
+  "Signals",
+  "Signals",
+  "Thirty-four signal types have been logged on or near 4625 kHz since the 1970s, from the marker itself to pirate jamming. No audio is hosted here: each entry describes what was heard, how it was identified, and the dates it was heard on.",
+  counts.signals ~ " entries · 7 families · last reviewed " ~ stats.build_iso,
+  page.breadcrumbs,
+  base
+) }}
+
+{% set total = families|sum(attribute="count") %}
+
+<section class="section section--tight" id="families" aria-labelledby="families-title">
+  <div class="section__inner">
+    <div class="section__head">
+      <p class="label">Taxonomy</p>
+      <h2 id="families-title">Seven families, {{ total }} entries</h2>
+      <p class="section__deck">The families separate what the station does from what other people do to it. A specimen plate on each entry is a diagram drawn from the parameters in <span class="mono">signals.csv</span> — never a recording and never an invented waveform.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="sig-nav" aria-label="Signal families">
+  <div class="sig-nav__inner">
+    <a href="#families" class="sig-nav__all">All <span>{{ total }}</span></a>
+    {% for fam in families %}
+    <a href="#{{ fam.key }}">{{ fam.name }} <span>{{ fam.count }}</span></a>
+    {% endfor %}
+  </div>
+</nav>
+
+{% for fam in families %}
+<section class="section section--tight sig-family" id="{{ fam.key }}" aria-labelledby="fam-{{ fam.key }}">
+  <div class="section__inner">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="label">{{ fam.count }} entries</p>
+        <h2 id="fam-{{ fam.key }}">{{ fam.name }}</h2>
+      </div>
+      <p class="section__aside">{{ fam.blurb }}</p>
+    </div>
+
+    <div class="sig-grid">
+      {% for sig in fam.members %}
+      <article class="sig" id="{{ sig.signal_type }}" aria-labelledby="sig-{{ sig.signal_type }}">
+        {{ specimen(fam.specimens.get(sig.signal_type, {})) }}
+        <div class="sig__body">
+          <div class="sig__top">
+            <h3 class="sig__name" id="sig-{{ sig.signal_type }}">{{ sig.title }}</h3>
+            {{ conf(sig.confidence) }}
+          </div>
+          <p class="sig__meta">
+            <span><span class="label">First</span> {{ sig.first_observed }}</span>
+            <span><span class="label">Last</span> {{ sig.last_observed }}</span>
+          </p>
+          <p class="sig__desc">{{ sig.description }}</p>
+          <p class="sig__ex"><span class="label">Examples</span> {{ exlinks(sig.example_dates, base) }}</p>
+          {% if sig.signal_type in ["phone_patch", "pbx_tones"] %}
+          <p class="sig__rel">The phone line is the evidence for a remote transmitter. <a href="{{ base }}sites/#control-chain">The control chain on the sites page {{ arrow() }}</a></p>
+          {% elif sig.signal_type in ["marker_faults", "harmonic_9250_13875", "parasitics", "parallel_6998"] %}
+          <p class="sig__rel">Why more than one transmitter matters. <a href="{{ base }}sites/#locator">The two site groups {{ arrow() }}</a></p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="sig-family__foot">
+      {% if fam.key == "marker" %}
+      <a href="{{ base }}archive/">Every logged marker entry in the archive {{ arrow() }}</a>
+      {% elif fam.key == "voice" %}
+      <a href="{{ base }}archive/">Read the messages these formats carry {{ arrow() }}</a>
+      {% elif fam.key == "telephone" %}
+      <a href="{{ base }}sites/#control-chain">Where the phone line is said to lead {{ arrow() }}</a>
+      {% elif fam.key == "interference" %}
+      <a href="{{ base }}archive/?q=pirate">Pirate incidents in the record {{ arrow() }}</a>
+      {% elif fam.key == "adjacent" %}
+      <a href="{{ base }}station/#how-to-listen">How to hear the channel, and what sits beside it {{ arrow() }}</a>
+      {% elif fam.key == "silence" %}
+      <a href="{{ base }}archive/">Outages as logged events {{ arrow() }}</a>
+      {% else %}
+      <a href="{{ base }}sites/">These are separate stations; UVB-76's own sites are here {{ arrow() }}</a>
+      {% endif %}
+    </p>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section section--tight" aria-labelledby="signals-method">
+  <div class="section__inner prose-grid">
+    <div>
+      <p class="label">How these were identified</p>
+      <h2 id="signals-method">A taxonomy, not a decoding</h2>
+      <p>Families group entries by what produced the sound: the station's own marker, a live operator, the telephone and test chain, interference from other transmitters, signals adjacent in frequency, absence, and neighbouring stations in the same network. A signal can appear in one family only.</p>
+      <p>First and last observed are the earliest and latest dates in <span class="mono">signals.csv</span>; they are not the station's first and last use. Where the CSV gives a range or an approximation, the card repeats it rather than rounding it to a year.</p>
+      <p>No audio is hosted and no waveform is synthesised. The specimen plates encode documented parameters — tone and pause lengths, message structure, frequency offsets, operating dates — and are labelled as diagrams. A plate is evidence about a description, not about a recording.</p>
+    </div>
+    <aside class="margin-note">
+      <p class="label">The record behind this</p>
+      <p><a class="text-link" href="{{ base }}data/signals.csv">Download signals.csv {{ arrow() }}</a></p>
+      <p><a class="text-link" href="{{ base }}about/methodology/">How signals were identified {{ arrow() }}</a></p>
+      <p><a class="text-link" href="{{ base }}sites/">Where the transmitter is claimed to be {{ arrow() }}</a></p>
+      <p class="note-inline">Thirty-four entries, seven families, no audio. Related stations are kept separate from UVB-76 throughout.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

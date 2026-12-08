@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite it as below."
+type: dataset
+title: "UVB-76 / \"The Buzzer\" Archive, 1997-2026"
+version: 2.1.2
+date-released: 2026-12-08
+license: CC-BY-NC-SA-4.0
+license-url: "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+repository-code: "https://github.com/Asphaleia/UVB76"
+url: "https://asphaleia.github.io/UVB76/"
+abstract: >-
+  A sourced, de-duplicated archive of the Russian military HF station on 4625 kHz,
+  known in the West as UVB-76 and "The Buzzer". It contains 2,970 archived messages
+  (1997-12-24 to 2026-12-03; not a complete station log), 3,067 timeline observations
+  (from 1994-05-06), 2,181 spoken code words, 34 signal types and 90 station events,
+  each row carrying a source URL and a confidence level. Compiled from published
+  hobbyist monitoring logs (Priyom.org, ENIGMA 2000, Numbers & Oddities, Telegram)
+  and cross-checked against press and reference works. Not an official record: no
+  Russian government source has confirmed the station's purpose, callsign structure
+  or transmitter sites. Data and original prose are licensed CC BY-NC-SA 4.0 to match
+  Priyom.org's licence; build code is MIT.
+keywords:
+  - UVB-76
+  - The Buzzer
+  - UZB-76
+  - MDZhB
+  - ZhUOZ
+  - ANVF
+  - NZhTI
+  - 4625 kHz
+  - shortwave radio
+  - numbers station
+  - Russian military communications
+  - HF monitoring
+  - signals intelligence
+  - de-duplicated archive
+authors:
+  - name: "UVB-76 Archive contributors"
+references:
+  - type: generic
+    title: "Priyom.org — The Buzzer (S28)"
+    url: "https://priyom.org/military-stations/russia/the-buzzer"
+  - type: generic
+    title: "The Buzzer Primer (2012)"
+    url: "https://priyom.org/media/57653/the_buzzer_primer.pdf"
