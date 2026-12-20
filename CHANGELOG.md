@@ -2,6 +2,15 @@
 
 All notable changes to the archive and its site. Dates are UTC.
 
+## [2.2.0] — 2026-12-20
+
+- Added the 9 December 2026 record day (23 messages) and all `@uvb76logs` messages from 19 October to 20 December 2026: 56 new messages, with 7 press-only rows upgraded to the full Telegram record.
+- Added 7 observations — the 12 November Morse-channel report, the 13 November and 19 November transmitter outages, the 21 November interruption, and the 5, 10 and 11 December pirate intrusions — and updated the 19 October generator-failure row.
+- Added the new code words spoken in those messages; the lexicon now indexes 2,230 words (3,386 occurrences, 1,533 appearing once).
+- Rebuilt the site, counts, feed and sitemap from the updated CSVs: 3,026 messages, 3,009 voice messages, 3,130 observations, coverage to 2026-12-20.
+- Updated README, `llms.txt`, `CITATION.cff`, `NOTICE.md`, the site config metadata and the static copy to version 2.2.0.
+- Added two chronology entries (13 November and 9 December 2026) and an Estonian AI codebook claim to the decoding FAQ.
+
 ## [2.1.2] — 2026-12-08
 
 - Replaced the social card with a current 1200x630 card and renamed it.

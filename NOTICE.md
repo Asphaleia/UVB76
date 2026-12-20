@@ -15,11 +15,11 @@ A research compilation about the Russian military HF station on 4625 kHz, known 
 | Data (`data/*.csv`) and original prose | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) — full text in `LICENSE` |
 | Build and site code (`tools/v2/`, `assets/v2/`, workflows) | MIT — full text in `LICENSE-CODE` |
 
-Attribution: *UVB-76 Archive contributors, “UVB-76 / The Buzzer Archive, 1997–2026”, version 2.1.2, https://github.com/Asphaleia/UVB76, CC BY-NC-SA 4.0.*
+Attribution: *UVB-76 Archive contributors, “UVB-76 / The Buzzer Archive, 1997–2026”, version 2.2.0, https://github.com/Asphaleia/UVB76, CC BY-NC-SA 4.0.*
 
 ## Source licence: Priyom.org
 
-The primary layer is **Priyom.org (Number Stations Wiki)**, which publishes its content under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Priyom.org supplied 2,832 of the 2,970 message rows, the callsign chronology and much of the site/callsign narrative.
+The primary layer is **Priyom.org (Number Stations Wiki)**, which publishes its content under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Priyom.org supplied 2,832 of the 3,026 message rows, the callsign chronology and much of the site/callsign narrative.
 
 Because this archive republishes and derives from that material, **the derived data and original prose are shared under the same CC BY-NC-SA 4.0 licence (non-commercial, share-alike)**: attribution to Priyom.org and this archive is required, commercial use is not permitted, and adaptations must be shared under the same licence. The code is separately MIT-licensed.
 

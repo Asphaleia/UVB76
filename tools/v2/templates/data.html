@@ -70,14 +70,14 @@
 
         <div class="callout">
           <span class="callout__label">Reconciliation</span>
-          <p>The three split files hold <strong>{{ split_total|num }} source rows</strong>; <span class="mono">voice_messages_all.csv</span> holds <strong>{{ counts.messages|num }} merged records</strong>, {{ counts.merged }} of which carry a <span class="mono">MERGED SOURCE</span> note. The {{ split_total - counts.messages }}-row difference is de-duplication across layers. Filter counts on <span class="mono">/archive/</span> count merged records by primary layer — Priyom 2,832 · supplemental 35 · recent 103 — not source rows.</p>
+          <p>The three split files hold <strong>{{ split_total|num }} source rows</strong>; <span class="mono">voice_messages_all.csv</span> holds <strong>{{ counts.messages|num }} merged records</strong>, {{ counts.merged }} of which carry a <span class="mono">MERGED SOURCE</span> note. The {{ split_total - counts.messages }}-row difference is de-duplication across layers. Filter counts on <span class="mono">/archive/</span> count merged records by primary layer — Priyom 2,832 · supplemental 35 · recent 159 — not source rows.</p>
         </div>
       </section>
 
       <section id="limits" aria-labelledby="coverage-title">
         <p class="label">02 · Coverage</p>
         <h2 id="coverage-title">Coverage by year</h2>
-        <p>Archived rows per year, with the busiest month where there is one. These are rows in the archive, not station totals: 2025 holds 24 of 357 reported messages, and 2026 holds 68 of 364 dated posts.</p>
+        <p>Archived rows per year, with the busiest month where there is one. These are rows in the archive, not station totals: 2025 holds 24 of 357 reported messages, and 2026 holds 124 of 398 dated posts to 20 December.</p>
         <div class="table-wrap">
           <table class="data-table year-table">
             <caption class="sr-only">Messages, observations and busiest month by year</caption>
@@ -209,9 +209,9 @@
           </details>
 
           <details>
-            <summary><span class="schema__name">voice_messages_recent.csv</span><span class="schema__meta">143 rows · 10 columns</span></summary>
+            <summary><span class="schema__name">voice_messages_recent.csv</span><span class="schema__meta">206 rows · 10 columns</span></summary>
             <div class="schema__body">
-              <p class="schema__note">Raw 2020–2026 harvest from Telegram, Reddit and press. Same columns. 103 voice rows became messages, 22 were merged, 18 non-voice rows became observations only.</p>
+              <p class="schema__note">Raw 2020–2026 harvest from Telegram, Reddit and press. Same columns. 181 voice rows became messages, 22 were merged, 25 non-voice rows became observations only.</p>
             </div>
           </details>
 
@@ -267,7 +267,7 @@
         <p>The lexicon indexes what was spoken. It does not decode anything. Latin and Cyrillic spellings are merged only when their transliteration skeletons match exactly (<span class="mono">OZORA</span> / <span class="mono">ОЗОРА</span>); otherwise they are separate rows linked through <span class="mono">variants</span>.</p>
 
         <h3>Counts</h3>
-        <p><span class="mono">occurrences</span> counts unique messages, not repeats within a message. Summing the column gives 3,325 word–message pairs across 2,181 distinct words.</p>
+        <p><span class="mono">occurrences</span> counts unique messages, not repeats within a message. Summing the column gives 3,386 word–message pairs across 2,230 distinct words.</p>
       </section>
 
       <section id="machine" aria-labelledby="machine-title">
@@ -293,7 +293,7 @@
   title        = {UVB-76 / "The Buzzer" Archive, 1997--2026},
   author       = &#123;&#123;UVB-76 Archive contributors&#125;&#125;,
   year         = {2026},
-  version      = {1.0.0},
+  version      = {2.2.0},
   url          = { {{- site_url -}} /},
   note         = {CC BY-NC-SA 4.0}
 }</code></pre>

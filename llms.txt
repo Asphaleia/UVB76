@@ -1,8 +1,8 @@
 # UVB-76 Archive
 
 > A sourced, de-duplicated archive of the Russian military HF station on 4625 kHz, known in the West
-> as UVB-76 and "The Buzzer". It holds 2,970 archived messages (1997-12-24 to 2026-12-03; not a
-> complete station log), 3,067 timeline observations (from 1994-05-06), 2,181 spoken code words and
+> as UVB-76 and "The Buzzer". It holds 3,026 archived messages (1997-12-24 to 2026-12-20; not a
+> complete station log), 3,130 timeline observations (from 1994-05-06), 2,230 spoken code words and
 > 34 signal types. Compiled from published monitoring logs and a sourced history.
 >
 > Not an official record: no Russian government source has confirmed the station's purpose, callsign
@@ -14,8 +14,8 @@
 ### Orientation and the message log
 
 - [Home](https://asphaleia.github.io/UVB76/): orientation, current station status, the latest six messages, archive holdings and the four doors into the record.
-- [Archive](https://asphaleia.github.io/UVB76/archive/): the message log — 2,970 messages, per-year counts, search and browse entry points. Every row has UTC time, callsign era, transcript, translation, confidence and source.
-- [Code words](https://asphaleia.github.io/UVB76/archive/code-words/): all 2,181 distinct code words in Cyrillic and Latin, with occurrence counts, first and last transmission and example messages. 1,496 words (69%) appear exactly once.
+- [Archive](https://asphaleia.github.io/UVB76/archive/): the message log — 3,026 messages, per-year counts, search and browse entry points. Every row has UTC time, callsign era, transcript, translation, confidence and source.
+- [Code words](https://asphaleia.github.io/UVB76/archive/code-words/): all 2,230 distinct code words in Cyrillic and Latin, with occurrence counts, first and last transmission and example messages. 1,533 words (69%) appear exactly once.
 - [UVB-76 messages from 1997](https://asphaleia.github.io/UVB76/archive/1997/): the single logged 1997 message, 24 December 1997 — `18008 BROMAL 7427 9914`, callsign UZB-76.
 - [UVB-76 messages from 1999](https://asphaleia.github.io/UVB76/archive/1999/): 1 message.
 - [UVB-76 messages from 2000](https://asphaleia.github.io/UVB76/archive/2000/): 3 messages.
@@ -40,7 +40,7 @@
 - [UVB-76 messages from 2023](https://asphaleia.github.io/UVB76/archive/2023/): 234 messages.
 - [UVB-76 messages from 2024](https://asphaleia.github.io/UVB76/archive/2024/): 318 messages, including the 24-message day of 11 December 2024.
 - [UVB-76 messages from 2025](https://asphaleia.github.io/UVB76/archive/2025/): 24 archived messages against the roughly 357 transmissions reported for 2025 by Russian press. The page states the gap.
-- [UVB-76 messages from 2026](https://asphaleia.github.io/UVB76/archive/2026/): 68 messages to 3 December 2026, including the 14 March 2026 marker change.
+- [UVB-76 messages from 2026](https://asphaleia.github.io/UVB76/archive/2026/): 124 messages to 20 December 2026, including the 14 March 2026 marker change.
 
 ### Station, transmitter sites and signals
 
@@ -60,13 +60,13 @@
 
 ## Data files
 
-- [voice_messages_all.csv](https://asphaleia.github.io/UVB76/data/voice_messages_all.csv): 2,970 rows. Columns: message_id, date, time_utc, callsign, callsign_group, station_role, frequency_khz, transcript, transcript_lang, translation_en, message_type, confidence, source_url, source_layer, notes.
-- [observations_all.csv](https://asphaleia.github.io/UVB76/data/observations_all.csv): 3,067 rows. Columns: obs_id, date, time_utc, kind, callsign_group, transcript_or_event, frequency_khz, confidence, source_url, source_layer, notes.
-- [code_words.csv](https://asphaleia.github.io/UVB76/data/code_words.csv): 2,181 rows. Columns: word, script, occurrences, first_date, last_date, example_transcript, example_source_url, variants.
+- [voice_messages_all.csv](https://asphaleia.github.io/UVB76/data/voice_messages_all.csv): 3,026 rows. Columns: message_id, date, time_utc, callsign, callsign_group, station_role, frequency_khz, transcript, transcript_lang, translation_en, message_type, confidence, source_url, source_layer, notes.
+- [observations_all.csv](https://asphaleia.github.io/UVB76/data/observations_all.csv): 3,130 rows. Columns: obs_id, date, time_utc, kind, callsign_group, transcript_or_event, frequency_khz, confidence, source_url, source_layer, notes.
+- [code_words.csv](https://asphaleia.github.io/UVB76/data/code_words.csv): 2,230 rows. Columns: word, script, occurrences, first_date, last_date, example_transcript, example_source_url, variants.
 - [signals.csv](https://asphaleia.github.io/UVB76/data/signals.csv): 34 rows. Columns: signal_type, description, first_observed, last_observed, example_dates, source_url, confidence.
 - [voice_messages_priyom.csv](https://asphaleia.github.io/UVB76/data/voice_messages_priyom.csv): 2,832 raw Priyom rows.
 - [voice_messages_supplemental.csv](https://asphaleia.github.io/UVB76/data/voice_messages_supplemental.csv): 86 raw ENIGMA 2000 / Numbers & Oddities rows.
-- [voice_messages_recent.csv](https://asphaleia.github.io/UVB76/data/voice_messages_recent.csv): 143 raw 2020–2026 Telegram / Reddit / press rows.
+- [voice_messages_recent.csv](https://asphaleia.github.io/UVB76/data/voice_messages_recent.csv): 206 raw 2020–2026 Telegram / Reddit / press rows.
 - [priyom_station_events.csv](https://asphaleia.github.io/UVB76/data/priyom_station_events.csv): 90 station events.
 
 ## Machine-readable
@@ -79,7 +79,7 @@
 
 - The message table is a selected, sourced record, not a station total. Nothing here is decoded.
 - 2025 is thin: 24 archived rows against the roughly 357 transmissions reported by Russian press. Backfill is in progress and the 2025 page says so first.
-- 2026 is a partial year: 68 archived rows against 364 logged posts. The last message is 2026-12-03.
+- 2026 is a partial year: 124 archived rows against 398 dated posts to 20 December 2026. The last message is 2026-12-20.
 - The early record (1997–2009) is sparse: 32 messages across eight years. The absence of a row does not mean the station was silent.
 - Observatory coverage starts on 1994-05-06; the 90 station events stop on 2021-11-08.
 - Confidence is `confirmed` (multiple independent monitors), `reported` (one source) or `unverified` (single or community claim). It is never government confirmation.
@@ -94,5 +94,5 @@
 
 ## Citation
 
-UVB-76 Archive contributors. *UVB-76 / "The Buzzer" Archive, 1997–2026*. Version 1.0.0.
+UVB-76 Archive contributors. *UVB-76 / "The Buzzer" Archive, 1997–2026*. Version 2.2.0.
 https://asphaleia.github.io/UVB76/data/ — CC BY-NC-SA 4.0.

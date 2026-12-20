@@ -2,7 +2,7 @@
 
 A sourced, de-duplicated archive of the Russian military HF station on **4625 kHz**, known in the West as **UVB-76** — a Western rendering of the callsign usually reconstructed as **UZB-76**. The station transmits a continuous buzz and interrupts it, irregularly, with live Russian voice messages.
 
-**2,970 archived messages · 3,067 observations · 2,181 code words · 34 signal types · 1997-12-24 → 2026-12-03**
+**3,026 archived messages · 3,130 observations · 2,230 code words · 34 signal types · 1997-12-24 → 2026-12-20**
 
 ### [Open the archive →](https://asphaleia.github.io/UVB76/)
 
@@ -24,28 +24,28 @@ The main collective callsigns are **UZB-76** (to 7 September 2010), **MDZhB** (2
 
 | Metric | Count |
 |---|---:|
-| Archived messages | **2,970** |
-| Voice messages | **2,953** |
-| Observations (messages + events) | **3,067** |
-| Code words indexed | **2,181** |
+| Archived messages | **3,026** |
+| Voice messages | **3,009** |
+| Observations (messages + events) | **3,130** |
+| Code words indexed | **2,230** |
 | Signal types catalogued | **34** |
 | Transmitter-site claims | **8** (1 documented · 3 reported · 4 unverified) |
 | Priyom station events | 90 |
-| Message coverage | 1997-12-24 → 2026-12-03 |
-| Observation coverage | 1994-05-06 → 2026-12-03 |
-| Raw message rows merged | 3,061 |
+| Message coverage | 1997-12-24 → 2026-12-20 |
+| Observation coverage | 1994-05-06 → 2026-12-20 |
+| Raw message rows merged | 3,124 |
 | Duplicate rows merged | **73** |
 
-Counts are computed from the CSVs on every build. **2025: 24 archived of 357 logged (RTVI: 346); 2026: 68 archived of 364 logged posts.** These are selected rows, not station totals. 1998, 2004, 2005, 2007 and 2008 have no messages at all — a source gap, not proof of silence.
+Counts are computed from the CSVs on every build. **2025: 24 archived of 357 logged (RTVI: 346); 2026: 124 archived of 398 logged posts (to 20 December).** These are selected rows, not station totals. 1998, 2004, 2005, 2007 and 2008 have no messages at all — a source gap, not proof of silence.
 
 ## What is in the site
 
 | Route | What it is |
 |---|---|
 | [`/`](https://asphaleia.github.io/UVB76/) | Home: station identity, search, four ways in, the activity record, latest messages and turning points |
-| [`/archive/`](https://asphaleia.github.io/UVB76/archive/) | Searchable archive: one engine over all 2,970 messages, filters, URL state, record drawer |
+| [`/archive/`](https://asphaleia.github.io/UVB76/archive/) | Searchable archive: one engine over all 3,026 messages, filters, URL state, record drawer |
 | [`/archive/YYYY/`](https://asphaleia.github.io/UVB76/archive/2024/) | 25 static year pages — every logged message, no JavaScript required |
-| [`/archive/code-words/`](https://asphaleia.github.io/UVB76/archive/code-words/) | 2,181-word lexicon with Latin/Cyrillic folding, A–Z/А–Я index and record links |
+| [`/archive/code-words/`](https://asphaleia.github.io/UVB76/archive/code-words/) | 2,230-word lexicon with Latin/Cyrillic folding, A–Z/А–Я index and record links |
 | [`/station/`](https://asphaleia.github.io/UVB76/station/) | The station: names, five callsign eras, listening, chronology, purpose evidence and limits |
 | [`/sites/`](https://asphaleia.github.io/UVB76/sites/) | Eight transmitter-site claims, evidence grades, coordinate variants and a readable locator |
 | [`/signals/`](https://asphaleia.github.io/UVB76/signals/) | 34 signal types in 7 families, with dates, confidence and archive links |
@@ -84,8 +84,8 @@ Every row carries its source URL and one of three confidence labels:
 
 | Label | Rows | Meaning |
 |---|---:|---|
-| `confirmed` | 118 | Multiple independent monitors logged the transmission |
-| `reported` | 2,767 | A single monitoring source logged it |
+| `confirmed` | 181 | Multiple independent monitors logged the transmission |
+| `reported` | 2,760 | A single monitoring source logged it |
 | `unverified` | 85 | Single or community claim, not cross-checked |
 
 `confirmed` never means government confirmation. Transcripts are reproduced **exactly as logged** — OCR errors, uncertain characters and Latin/Cyrillic variants included. Nothing was corrected or invented; where two sources disagree, both readings are kept.
@@ -94,9 +94,9 @@ The merge rules, the 73 duplicate collisions, timezone offsets and callsign-boun
 
 ## Sources
 
-Compiled from published hobbyist monitoring and reference works, cross-checked against press. Access date 2026-12-07.
+Compiled from published hobbyist monitoring and reference works, cross-checked against press. Access date 2026-12-20.
 
-- **Priyom.org** — the Number Stations Wiki; the primary layer, 2,832 of 2,970 messages. Its content is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the Priyom-derived data here is shared under the same licence.
+- **Priyom.org** — the Number Stations Wiki; the primary layer, 2,832 of 3,026 messages. Its content is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the Priyom-derived data here is shared under the same licence.
 - **ENIGMA 2000** — UK monitoring group; bimonthly newsletter, issues 1–100.
 - **Numbers & Oddities** — Ary Boender’s monthly newsletter, 1995 onward.
 - **Telegram `@uvb76logs`** — the 2023–2026 log Russian media cite by name.
@@ -107,7 +107,7 @@ No third-party page text or PDF is redistributed here — see [`NOTICE.md`](NOTI
 
 ## Citation
 
-> UVB-76 Archive contributors. *UVB-76 / “The Buzzer” Archive, 1997–2026*. Version 2.1.2. https://github.com/Asphaleia/UVB76. CC BY-NC-SA 4.0.
+> UVB-76 Archive contributors. *UVB-76 / “The Buzzer” Archive, 1997–2026*. Version 2.2.0. https://github.com/Asphaleia/UVB76. CC BY-NC-SA 4.0.
 
 Machine-readable metadata: [`CITATION.cff`](CITATION.cff). BibTeX is on the [data page](https://asphaleia.github.io/UVB76/data/).
 
@@ -117,7 +117,7 @@ Machine-readable metadata: [`CITATION.cff`](CITATION.cff). BibTeX is on the [dat
 - **Build and site code** — [MIT](LICENSE-CODE).
 - **Third-party material** — not redistributed; press quotations remain their publishers’ terms. See [`NOTICE.md`](NOTICE.md).
 
-Attribution: Priyom.org (Number Stations Wiki) supplied 2,832 of the 2,970 messages and the callsign/site narrative; ENIGMA 2000 and Numbers & Oddities supplied contemporaneous log records; `@uvb76logs` supplied the 2023–2026 layer. Cite the archive **and** the per-row source URL when reusing a transcript.
+Attribution: Priyom.org (Number Stations Wiki) supplied 2,832 of the 3,026 messages and the callsign/site narrative; ENIGMA 2000 and Numbers & Oddities supplied contemporaneous log records; `@uvb76logs` supplied the 2023–2026 layer. Cite the archive **and** the per-row source URL when reusing a transcript.
 
 ## Contributing
 

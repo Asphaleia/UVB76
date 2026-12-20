@@ -30,8 +30,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/v2/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v2/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v2/dist/site.css?v=4b23550f74">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://asphaleia.github.io/UVB76/#website","url":"https://asphaleia.github.io/UVB76/","name":"UVB-76 Archive","alternateName":["The Buzzer Archive","UVB-76 / The Buzzer archive"],"description":"A sourced, de-duplicated archive of the Russian military HF station UVB-76 (The Buzzer, 4625 kHz): 2,970 voice messages, 3,067 observations and 2,181 code words, 1997-2026.","inLanguage":"en","publisher":{"@id":"https://asphaleia.github.io/UVB76/#org"}},{"@type":"Organization","@id":"https://asphaleia.github.io/UVB76/#org","name":"UVB-76 Archive","url":"https://asphaleia.github.io/UVB76/","logo":"https://asphaleia.github.io/UVB76/assets/uvb76-social-card.png","sameAs":["https://github.com/Asphaleia/UVB76"],"foundingDate":"2026","description":"An independent hobbyist monitoring archive. Not affiliated with the Russian Armed Forces or any government."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://asphaleia.github.io/UVB76/"},{"@type":"ListItem","position":2,"name":"About","item":"https://asphaleia.github.io/UVB76/about/"},{"@type":"ListItem","position":3,"name":"Methodology","item":"https://asphaleia.github.io/UVB76/about/methodology/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/v2/dist/site.css?v=0653dee782">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://asphaleia.github.io/UVB76/#website","url":"https://asphaleia.github.io/UVB76/","name":"UVB-76 Archive","alternateName":["The Buzzer Archive","UVB-76 / The Buzzer archive"],"description":"A sourced, de-duplicated archive of the Russian military HF station UVB-76 (The Buzzer, 4625 kHz): 3,026 voice messages, 3,130 observations and 2,230 code words, 1997-2026.","inLanguage":"en","publisher":{"@id":"https://asphaleia.github.io/UVB76/#org"}},{"@type":"Organization","@id":"https://asphaleia.github.io/UVB76/#org","name":"UVB-76 Archive","url":"https://asphaleia.github.io/UVB76/","logo":"https://asphaleia.github.io/UVB76/assets/uvb76-social-card.png","sameAs":["https://github.com/Asphaleia/UVB76"],"foundingDate":"2026","description":"An independent hobbyist monitoring archive. Not affiliated with the Russian Armed Forces or any government."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://asphaleia.github.io/UVB76/"},{"@type":"ListItem","position":2,"name":"About","item":"https://asphaleia.github.io/UVB76/about/"},{"@type":"ListItem","position":3,"name":"Methodology","item":"https://asphaleia.github.io/UVB76/about/methodology/"}]}]}</script>
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body data-page="methodology" data-base="../../">
@@ -47,7 +47,7 @@
       <span class="rx__band">64.8 m</span>
     </div>
     <div class="rx__right">
-      <span class="rx__last"><span class="rx__key">Last log</span> 03 Dec 2026 · 16:02 UTC</span>
+      <span class="rx__last"><span class="rx__key">Last log</span> 20 Dec 2026 · 18:27 UTC</span>
       <span class="rx__sep" aria-hidden="true"></span>
       <span class="rx__now"><span class="rx__key">Now</span> <time class="rx__clock" data-utc-clock aria-label="Current time, UTC" datetime="">UTC</time></span>
       <span class="rx__status">ACTIVE</span>
@@ -118,7 +118,7 @@
 </nav>
 
 <p class="kicker">About</p>  <h1>Methodology</h1>
-<p class="page-head__lede">Where every row comes from, how duplicates are merged, what “confirmed” means here, and where coverage is thin. The full method, including its gaps.</p><p class="page-head__meta">Harvest · merge · verify · publish · last built 2026-12-07</p></header>
+<p class="page-head__lede">Where every row comes from, how duplicates are merged, what “confirmed” means here, and where coverage is thin. The full method, including its gaps.</p><p class="page-head__meta">Harvest · merge · verify · publish · last built 2026-12-20</p></header>
 
 <div class="section section--tight">
   <div class="section__inner doc">
@@ -149,14 +149,14 @@
         <p>Everything else is an <strong>observation</strong>: a station event (harmonics, an off-frequency broadcast), a silence, a music test, a pirate intrusion, a marker anomaly, a callsign change. Observations are a superset of messages: <span class="mono">observations_all.csv</span> contains one <span class="mono">voice_message</span> row per message plus the non-message events.</p>
         <div class="callout">
           <span class="callout__label">The two totals</span>
-          <p>2,970 messages and 3,067 observations are not two counts of the same thing. The observation table adds station events, silences, tests and intrusions, and removes 11 station-event rows that were prose copies of messages already listed.</p>
+          <p>3,026 messages and 3,130 observations are not two counts of the same thing. The observation table adds station events, silences, tests and intrusions, and removes 11 station-event rows that were prose copies of messages already listed.</p>
         </div>
       </section>
 
       <section id="harvest" aria-labelledby="harvest-title">
         <p class="label">02 · Sources</p>
         <h2 id="harvest-title">Harvest</h2>
-        <p>Six source families were harvested on 2026-12-07. The counts below are rows as published by each source, before merging. The <a href="../../about/sources/">bibliography</a> says what each family is good for and where it disagrees.</p>
+        <p>Six source families were harvested on 2026-12-20. The counts below are rows as published by each source, before merging. The <a href="../../about/sources/">bibliography</a> says what each family is good for and where it disagrees.</p>
         <div class="table-wrap">
           <table class="data-table">
             <caption class="sr-only">Source families, what was read, and raw row counts</caption>
@@ -166,8 +166,8 @@
               <tr><th scope="row"><a href="../../about/sources/#enigma">ENIGMA 2000</a></th><td>Newsletter issues 1–100 (signalshed mirror), searched for S28 / Buzzer / UVB-76 / UZB-76 / MDZhB / ZhUOZ</td><td class="num">86 with N&amp;O</td></tr>
               <tr><th scope="row"><a href="../../about/sources/#numbers">Numbers &amp; Oddities</a></th><td>1995–2010 yearly archives plus individual issues from 2011</td><td class="num">(above)</td></tr>
               <tr><th scope="row">UTDX wiki</th><td>The German-language message list used to cross-check 2002–2003 readings</td><td class="num">2</td></tr>
-              <tr><th scope="row"><a href="../../about/sources/#recent">Telegram</a> <span class="mono">@uvb76logs</span></th><td>Full visible history crawled backwards (940 posts, <span class="nowrap">2023-06-13 → 2026-12-03</span>), parsed per post</td><td class="num">143</td></tr>
-              <tr><th scope="row">Reddit, press, reference</th><td>r/uvb76 threads, Meduza, Wired, BBC, RTVI, Kubnews, Projectorlan, Wikipedia (EN/DE/RU)</td><td class="num">part of 143</td></tr>
+              <tr><th scope="row"><a href="../../about/sources/#recent">Telegram</a> <span class="mono">@uvb76logs</span></th><td>Full visible history crawled backwards (984 posts, <span class="nowrap">2023-06-14 → 2026-12-20</span>), parsed per post</td><td class="num">206</td></tr>
+              <tr><th scope="row">Reddit, press, reference</th><td>r/uvb76 threads, Meduza, Wired, BBC, RTVI, Kubnews, Projectorlan, Wikipedia (EN/DE/RU)</td><td class="num">part of 206</td></tr>
             </tbody>
           </table>
         </div>
@@ -194,14 +194,14 @@
             <tbody>
               <tr><th scope="row">Priyom</th><td class="num">2,832</td><td class="num">2,832</td><td class="num">—</td></tr>
               <tr><th scope="row">Supplemental (ENIGMA 2000 / N&amp;O)</th><td class="num">86</td><td class="num">35</td><td class="num">51</td></tr>
-              <tr><th scope="row">Recent (Telegram / Reddit / press)</th><td class="num">143</td><td class="num">103 voice</td><td class="num">22 voice</td></tr>
-              <tr><th scope="row">Total</th><td class="num">3,061</td><td class="num">2,970 messages</td><td class="num">73 duplicates</td></tr>
+              <tr><th scope="row">Recent (Telegram / Reddit / press)</th><td class="num">206</td><td class="num">181 voice</td><td class="num">22 voice</td></tr>
+              <tr><th scope="row">Total</th><td class="num">3,124</td><td class="num">3,026 messages</td><td class="num">73 duplicates</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="aside-note">The 3,061 source rows become 2,970 merged messages; 73 records carry a <span class="mono">MERGED SOURCE</span> note. The 18 recent non-voice rows are not messages — they become observations.</p>
+        <p class="aside-note">The 3,124 source rows become 3,026 merged messages; 73 records carry a <span class="mono">MERGED SOURCE</span> note. The 25 recent non-voice rows are not messages — they become observations.</p>
 
-        <p>The observation total reconciles as 2,970 message rows + 90 station events + 18 recent events − 11 station-event rows suppressed as prose copies of already-listed messages = <strong>3,067</strong>.</p>
+        <p>The observation total reconciles as 3,026 message rows + 90 station events + 25 recent events − 11 station-event rows suppressed as prose copies of already-listed messages = <strong>3,130</strong>.</p>
         <p>Two one-off reconciliations are applied by hand and documented in the <a href="../../data/">data notes</a>: the 2001-11-03 open-microphone incident (logged by Priyom as a <span class="mono">phone call</span> and by ENIGMA 2000 as an accidental open microphone) is a single row; the single 2006 event (FELAK) is logged twice with conflicting OCR digits, Priyom primary and the variant in <span class="mono">notes</span>.</p>
       </section>
 
@@ -214,9 +214,9 @@
             <caption class="sr-only">Certainty labels, row counts and meaning</caption>
             <thead><tr><th scope="col">Value</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Share</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><th scope="row">confirmed</th><td class="num">118</td><td class="num">4.0%</td><td>Multiple independent monitors logged the transmission.</td></tr>
-              <tr><th scope="row">reported</th><td class="num">2,767</td><td class="num">93.2%</td><td>A single monitoring source logged it.</td></tr>
-              <tr><th scope="row">unverified</th><td class="num">85</td><td class="num">2.9%</td><td>A single or community claim that could not be cross-checked.</td></tr>
+              <tr><th scope="row">confirmed</th><td class="num">181</td><td class="num">6.0%</td><td>Multiple independent monitors logged the transmission.</td></tr>
+              <tr><th scope="row">reported</th><td class="num">2,760</td><td class="num">91.2%</td><td>A single monitoring source logged it.</td></tr>
+              <tr><th scope="row">unverified</th><td class="num">85</td><td class="num">2.8%</td><td>A single or community claim that could not be cross-checked.</td></tr>
             </tbody>
           </table>
         </div>
@@ -264,9 +264,9 @@
           <li><strong>1995, 1996, 1998, 2004, 2005, 2007, 2008:</strong> no messages. These are source gaps, not proof of silence.</li>
           <li><strong>2006:</strong> one message after de-duplication (2006-02-21, FELAK). ENIGMA 2000 coverage for 2004–2005 and 2007–2008 is absent from the supplemental layer.</li>
           <li><strong>2013 (43 messages), 2018 (77), 2022 (82):</strong> pronounced dips against neighbouring years. Priyom's monthly pages exist for these months but carry few entries; it is not established whether traffic genuinely fell or logging did.</li>
-          <li><strong>2025–2026:</strong> Priyom has no pages after December 2024. The archive holds 24 rows for 2025 and 68 for 2026, against 357 messages logged in 2025 (RTVI: 346) and 364 dated posts in 2026. <strong>These are selected rows, not station totals.</strong></li>
+          <li><strong>2025–2026:</strong> Priyom has no pages after December 2024. The archive holds 24 rows for 2025 and 124 for 2026, against 357 messages logged in 2025 (RTVI: 346) and 398 dated posts in 2026 to 20 December. <strong>These are selected rows, not station totals.</strong></li>
         </ul>
-        <p class="aside-note">Blank fields are part of the record too: 14 messages have no transcript, 3 have no time, 2 have no frequency, 6 have no notes. A blank time means the source gave none — it does not mean midnight.</p>
+        <p class="aside-note">Blank fields are part of the record too: 14 messages have no transcript, 2 have no time, 2 have no frequency, 6 have no notes. A blank time means the source gave none — it does not mean midnight.</p>
       </section>
 
       <section id="conflicts" aria-labelledby="conflicts-title">
@@ -299,7 +299,7 @@
         <p>The build checks what it can check about itself:</p>
         <ol>
           <li>Every CSV exists, has the expected header and a plausible row count.</li>
-          <li>Message IDs are unique, sequential and gap-free (<span class="mono">UVB-0001</span> … <span class="mono">UVB-2970</span>).</li>
+          <li>Message IDs are unique, sequential and gap-free (<span class="mono">UVB-0001</span> … <span class="mono">UVB-3026</span>).</li>
           <li>No <span class="mono">source_url</span> is blank; every date parses as ISO <span class="mono">YYYY-MM-DD</span>; times are <span class="mono">HH:MM</span> or blank.</li>
           <li>Every generated page has a unique <span class="mono">&lt;title&gt;</span>, exactly one <span class="mono">&lt;h1&gt;</span>, a self-referencing canonical URL and a meta description.</li>
           <li>Every internal link and local asset resolves at build time.</li>
@@ -371,11 +371,11 @@ python -m http.server 8000         # inspect the result locally</code></pre>
   </div>
 
   <div class="footer__bottom">
-    <p class="footer__facts">2,970 messages · 3,067 observations · 34 signals · Last log 03 Dec 2026 · 16:02 UTC · 4625.0 kHz · USB · all times UTC</p>
-    <p class="footer__legal">Independent, non-commercial archive. Data and prose CC BY-NC-SA 4.0 · build code MIT. Last built 2026-12-07.</p>
+    <p class="footer__facts">3,026 messages · 3,130 observations · 34 signals · Last log 20 Dec 2026 · 18:27 UTC · 4625.0 kHz · USB · all times UTC</p>
+    <p class="footer__legal">Independent, non-commercial archive. Data and prose CC BY-NC-SA 4.0 · build code MIT. Last built 2026-12-20.</p>
   </div>
 </footer>
-<script defer src="../../assets/v2/js/shell.js?v=4b23550f74"></script>
+<script defer src="../../assets/v2/js/shell.js?v=0653dee782"></script>
 
 </body>
 </html>

@@ -123,7 +123,7 @@ DOORS = [
     {
         "title": "The archive",
         "text": "Every logged message, searchable by word, date, callsign and era.",
-        "meta": "2,970 messages",
+        "meta": "3,026 messages",
         "href": "archive/",
         "number": "02",
     },
@@ -1546,7 +1546,7 @@ SIGNAL_TITLES = {
 }
 
 MESSAGE_FIELDS = [
-    ("message_id", "string", "Permanent record ID, UVB-0001 … UVB-2970."),
+    ("message_id", "string", "Permanent record ID, UVB-0001 … UVB-3026."),
     ("date", "ISO date", "Date of the transmission in UTC."),
     ("time_utc", "HH:MM", "Time in UTC; empty when the source gave none."),
     ("callsign", "string", "Callsign exactly as printed by the source."),
@@ -1627,7 +1627,7 @@ FAQ = [
     {
         "slug": "how-complete-is-the-archive",
         "q": "How complete is the archive?",
-        "a": "Not complete. It holds 24 of the roughly 357 messages Russian press reported for 2025, and 68 for 2026. The gaps are labelled wherever the counts appear.",
+        "a": "Not complete. It holds 24 of the roughly 357 messages Russian press reported for 2025, and 124 of the 398 dated posts logged for 2026 to 20 December. The gaps are labelled wherever the counts appear.",
         "link": ("data/#limits", "Coverage and limits"),
     },
     {
@@ -1726,7 +1726,7 @@ SOURCE_FAMILIES = [
     ("Priyom.org", "Primary layer", "Station identity, callsign eras and the bulk of the message log.", "priyom", 2832),
     ("ENIGMA 2000", "Contemporaneous bulletins", "Early logs, the 1997 first message, and independent cross-checks.", None, None),
     ("Numbers & Oddities", "Newsletter", "Early observations and station events.", None, None),
-    ("Telegram monitoring", "Recent layer, 2023–2026", "Recent messages, including the 2025 and 2026 rows.", "recent", 103),
+    ("Telegram monitoring", "Recent layer, 2023–2026", "Recent messages, including the 2025 and 2026 rows.", "recent", 159),
     ("Supplemental logs", "Supplemental layer", "Rows that fill gaps in the primary log.", "supplemental", 35),
     ("Press", "Wired, BBC, Meduza, RT", "Site reporting, context and the public record of the station.", None, None),
 ]
